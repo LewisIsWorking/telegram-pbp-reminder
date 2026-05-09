@@ -118,3 +118,46 @@ _mock_tg.delete_message = _mock_delete
 
 # Register before any test module is imported
 sys.modules["telegram"] = _mock_tg
+
+
+# ---------------------------------------------------------------------------
+# Shared fixture: patch ``tg`` in every module the queue-posting flow
+# touches, routing all calls through one MagicMock instance.
+#
+# Background: production code lives across several modules
+#
+#   scheduled.gm_queue_history
+#   scheduled.topic_queue_poster
+#   posting.sender
+#   posting.message_batch
+#
+# Each does ``import telegram as tg`` and calls ``tg.foo(...)`` directly.
+# ``unittest.mock.patch("<module>.tg", …)`` only replaces the binding in
+# *that* module's namespace, so a single per-module patch misses the
+# others. Tests that span the full posting flow need to patch all four
+# locations or assertions go missed.
+#
+# This fixture installs the same ``MagicMock`` in every relevant module
+# so a single ``tg_mock.delete_message.assert_called_once(…)`` works
+# regardless of which module made the call.
+# ---------------------------------------------------------------------------
+import pytest
+from unittest.mock import MagicMock, patch
+
+
+@pytest.fixture
+def tg_mock():
+    """Yield a ``MagicMock`` patched into every module that imports
+    ``telegram as tg`` for queue-posting operations.
+
+    Use this fixture instead of per-module ``patch("<module>.tg")``
+    when a test exercises code paths that span the posting refactor
+    boundary (orchestrator + ``posting`` package).
+    """
+    mock = MagicMock()
+    with patch("scheduled.topic_queue_poster.tg", mock), \
+         patch("scheduled.gm_queue_history.tg", mock), \
+         patch("posting.sender.tg", mock), \
+         patch("posting.message_batch.tg", mock):
+        yield mock
+
