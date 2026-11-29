@@ -54,7 +54,8 @@ def test_real_config_puts_kibwe_first_at_six():
     with open(_CONFIG, encoding="utf-8") as fh:
         config = json.load(fh)
     kibwe = next(p for p in config["topic_pairs"] if p.get("code") == "C06")
+    # C01 sits below Kibwe since 2026-11-29 (test_recruit_c01_first.py).
     others = [p.get("recruit_tier", 0) for p in config["topic_pairs"]
-              if p.get("code") != "C06"]
+              if p.get("code") not in ("C06", "C01")]
     assert kibwe["roster_target"] == 6
     assert kibwe["recruit_tier"] < min(others)
