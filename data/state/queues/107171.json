@@ -1,16 +1,6 @@
 {
   "pid": "107171",
-  "unreplied": [
-    {
-      "message_id": 192800,
-      "thread_id": 107171,
-      "user_id": "8583905719",
-      "user_name": "Salaezar",
-      "time": "2026-11-24T16:51:32+00:00",
-      "preview": "Trinity sees the android staring and goes for cover. The custom rig starts glowing and blinking as the mines contained within prepare to be deployed.\n\n\u201cWhat do you want with me?\u201d Trinity says as he looks at the bartender.\n\n\u201cI came here hoping to maybe learn from the Professor and maybe make a few friends, not to cause trouble.\u201d",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -513,7 +503,9 @@
     "msg:192331",
     "2026-11-23 16:48:53",
     "msg:192799",
-    "2026-11-24 16:45:33"
+    "2026-11-24 16:45:33",
+    "msg:192800",
+    "2026-11-24 16:51:32"
   ],
   "reply_log": [
     {
@@ -2832,20 +2824,27 @@
       "player": "Salaezar",
       "preview": "\u201cYes that\u2019s him. He helped me avoid a rather unpleasant encounter with several r",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-29T08:00:48+00:00",
+      "pid": "107171",
+      "msg_id": "192800",
+      "thread_id": 107171,
+      "player": "Salaezar",
+      "preview": "Trinity sees the android staring and goes for cover. The custom rig starts glowi",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-11-24 16:51:32",
-      "msg_ids": [
-        193307
-      ],
-      "last_posted_at": "2026-11-29T06:43:23.539178+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193330,
       "pending_delete": [],
-      "caught_up_at": "2026-11-24T03:51:30.153255+00:00"
+      "caught_up_at": "2026-11-29T08:21:20.296059+00:00"
     },
     "142887": {
       "fingerprint": "",
