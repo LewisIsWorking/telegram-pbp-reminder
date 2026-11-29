@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.90.2] - 2026-11-29
+
+### Fixed
+
+**Missing 👀 reactions come back.** A post waiting for a GM reply could lose its 👀 while the bot still thought it was there. The bot now sets 👀 again every two days on posts still in the queue, so a missing one returns on its own.
+
 ## [4.90.1] - 2026-11-29
 
 ### Fixed
