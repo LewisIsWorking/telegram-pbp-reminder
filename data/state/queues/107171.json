@@ -1,6 +1,16 @@
 {
   "pid": "107171",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 193392,
+      "thread_id": 107171,
+      "user_id": "8701042661",
+      "user_name": "Diabla \"Bella\" Alzarin",
+      "time": "2026-11-29T20:18:03+00:00",
+      "preview": "\"Oh. . shit.\" \n\nBella inspects one of the drinks in her hand- though her expression is suddenly. . somber? Worried, definitely.\n\n\"It's like a. . Spy film. Not in a good way.\"",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -2839,10 +2849,12 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 193330,
+      "fingerprint": "2026-11-29 20:18:03",
+      "msg_ids": [
+        193395
+      ],
+      "last_posted_at": "2026-11-29T20:32:08.234006+00:00",
+      "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-29T08:21:20.296059+00:00"
     },
@@ -2856,6 +2868,6 @@
     }
   },
   "probed": {
-    "192800": "2026-11-29T03:50:57.754252+00:00"
+    "193392": "2026-11-29T20:32:00.541721+00:00"
   }
 }
