@@ -18,10 +18,31 @@ def _service(users, chat=-100):
     return {"message": {"chat": {"id": chat}, "new_chat_members": users}}
 
 
-def _join(update, state, ok=True, now=NOW):
+def _join(update, state, ok=True, now=NOW, linked=frozenset({"7"})):
     sent = []
-    n = on_join(update, CONFIG, state, now=now, send=lambda g, t, text, mode: sent.append((g, t, text, mode)) or ok)
+    n = on_join(update, CONFIG, state, now=now, send=lambda g, t, text, mode: sent.append((g, t, text, mode)) or ok,
+                linked=lambda: linked)
     return n, sent
+
+
+def test_an_unlinked_joiner_with_no_username_gets_ONE_welcome_with_both_asks():
+    state = {}
+    n, sent = _join(_cm(WYLLAM), state, linked=frozenset())
+    assert n == 1 and len(sent) == 1
+    text = sent[0][2]
+    assert "Settings -> Account -> Username" in text and "isn't linked to ComeOnOver" in text
+    assert state["coo_link_nudges"]["7"] == NOW.isoformat()  # so coo_link's first-post nudge stays quiet
+    assert _join(_service([WYLLAM]), state, linked=frozenset()) == (0, [])
+
+
+def test_an_unlinked_joiner_with_a_username_gets_the_link_steps_only():
+    n, sent = _join(_cm({**WYLLAM, "username": "wyl"}), {}, linked=frozenset())
+    assert n == 1 and "Username" not in sent[0][2] and "isn't linked" in sent[0][2]
+
+
+def test_unknown_linked_ids_mean_no_link_steps():
+    n, sent = _join(_cm({**WYLLAM, "username": "wyl"}), {}, linked=None)
+    assert (n, sent) == (0, [])
 
 
 def test_a_joiner_without_a_username_is_asked_in_main_chat_by_mention():
@@ -93,3 +114,16 @@ def test_a_group_post_from_someone_never_asked_sends_no_reminder():
     on_group_post(_post({"id": 8, "first_name": "Ana", "username": "ana"}), CONFIG, state, None,
                   linked=lambda: {"8"})
     assert STATE_KEY not in state
+
+
+def test_the_join_service_message_does_not_also_reach_the_group_post_nudge(monkeypatch):
+    """The second welcome came from here: the service message looked like a post outside every campaign."""
+    import players.group_members as gm
+    import players.username_ask as ua
+    from dispatch.router import process_updates
+    calls = []
+    monkeypatch.setattr(ua, "on_join", lambda u, c, s: calls.append("join"))
+    monkeypatch.setattr(gm, "on_group_post", lambda *a, **k: calls.append("post"))
+    msg = {"message_id": 5, "date": 1, "chat": {"id": -100}, "from": WYLLAM, "new_chat_members": [WYLLAM]}
+    process_updates([{"update_id": 1, "message": msg}], {**CONFIG, "topic_pairs": []}, {})
+    assert calls == ["join"]

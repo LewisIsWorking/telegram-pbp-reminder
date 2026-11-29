@@ -113,6 +113,8 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
             if update.get("chat_member") or (msg and msg.get("new_chat_members")):
                 from players.username_ask import on_join
                 on_join(update, config, state)
+                if msg and msg.get("new_chat_members"):
+                    continue  # a join is not a post: on_join already sent the one welcome
 
             # 🚪 2026-11-20: a player left the group; tell the campaigns they play in (players/left_notice.py).
             if update.get("chat_member") or (msg and msg.get("left_chat_member")):
