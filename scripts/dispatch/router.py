@@ -109,6 +109,11 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
                 process_reaction(update, config, state, maps)
                 continue
 
+            # 👋 2026-11-29: a joiner with no username is asked to set one, once (players/username_ask.py).
+            if update.get("chat_member") or (msg and msg.get("new_chat_members")):
+                from players.username_ask import on_join
+                on_join(update, config, state)
+
             # 🚪 2026-11-20: a player left the group; tell the campaigns they play in (players/left_notice.py).
             if update.get("chat_member") or (msg and msg.get("left_chat_member")):
                 from players.left_notice import on_telegram_leave

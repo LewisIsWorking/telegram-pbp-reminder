@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.90.0] - 2026-11-29
+
+### Added
+
+**New members are asked to set a Telegram username.** When someone joins the Path Wars group without a Telegram username, the bot welcomes them by name in Main Chat and shows where to set one (Settings -> Account -> Username), so GMs and the bot can tag them. Each person is asked once. If they post in the group a day or more later and still have none, they get one short reminder, and that is the last.
+
 ## [4.89.0] - 2026-11-23
 
 ### Changed
