@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.90.1] - 2026-11-29
+
+### Fixed
+
+**New members get one welcome, not two.** A new member who had no username and no linked ComeOnOver account was welcomed twice, once by each bot. They now get a single welcome in Main Chat that covers both: how to set a username, and how to link Telegram to ComeOnOver.
+
 ## [4.90.0] - 2026-11-29
 
 ### Added
