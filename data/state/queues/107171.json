@@ -2,15 +2,6 @@
   "pid": "107171",
   "unreplied": [
     {
-      "message_id": 192799,
-      "thread_id": 107171,
-      "user_id": "8583905719",
-      "user_name": "Salaezar",
-      "time": "2026-11-24T16:45:33+00:00",
-      "preview": "\u201cYes that\u2019s him. He helped me avoid a rather unpleasant encounter with several rogue types at Jesop\u2019s Tap Room. Well out side of it actually.\n\nYou see they didn\u2019t like a comment I made despite the fact they were not part of the conversation I was having with another patron at the bar. These ruffians hoisted me up and proceeded to dump me on the street with a look of violence in their eyes.\n\nNot wanting to cause trouble I tried to negotiate but they surrounded me. Next thing I know a car pulls up",
-      "media_group_id": null
-    },
-    {
       "message_id": 192800,
       "thread_id": 107171,
       "user_id": "8583905719",
@@ -520,7 +511,9 @@
     "msg:192339",
     "2026-11-23 16:52:46",
     "msg:192331",
-    "2026-11-23 16:48:53"
+    "2026-11-23 16:48:53",
+    "msg:192799",
+    "2026-11-24 16:45:33"
   ],
   "reply_log": [
     {
@@ -2830,17 +2823,26 @@
       "player": "Salaezar",
       "preview": "\u201cWell that\u2019s complicated I am both or at least that\u2019s what TALIE my tutor told m",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-29T06:30:02+00:00",
+      "pid": "107171",
+      "msg_id": "192799",
+      "thread_id": 107171,
+      "player": "Salaezar",
+      "preview": "\u201cYes that\u2019s him. He helped me avoid a rather unpleasant encounter with several r",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-11-24 16:45:33|2026-11-24 16:51:32",
+      "fingerprint": "2026-11-24 16:51:32",
       "msg_ids": [
-        193304
+        193307
       ],
-      "last_posted_at": "2026-11-29T06:17:59.893675+00:00",
+      "last_posted_at": "2026-11-29T06:43:23.539178+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-24T03:51:30.153255+00:00"
@@ -2855,7 +2857,6 @@
     }
   },
   "probed": {
-    "192799": "2026-11-29T03:50:57.754252+00:00",
     "192800": "2026-11-29T03:50:57.754252+00:00"
   }
 }
