@@ -1,45 +1,5 @@
 [
   {
-    "timestamp": "2026-10-30T22:13:25.973261+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 3770,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-10-30T22:43:30.482564+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 3771,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-10-30T23:13:27.531654+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 3772,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-10-30T23:43:28.156031+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 3773,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
     "timestamp": "2026-10-30T23:44:19.165691+00:00",
     "action": "delete",
     "chat_id": -1004303231713,
@@ -29998,5 +29958,45 @@
     "refused": false,
     "bot_owned": true,
     "site": "session_poll.py:122"
+  },
+  {
+    "timestamp": "2026-11-30T03:43:32.510856+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 193130,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "topic_queue_write.py:105"
+  },
+  {
+    "timestamp": "2026-11-30T03:43:32.816380+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 193130,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-11-30T03:43:33.657863+00:00",
+    "action": "pin",
+    "chat_id": -1001661053273,
+    "message_id": 193440,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-11-30T03:43:40.308559+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 193260,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "recruit_focus_post.py:171"
   }
 ]
