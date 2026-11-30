@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.91.0] - 2026-11-30
+
+### Changed
+
+**No Telegram username? The bot reminds you in your campaign chat.** Each time a player with no username posts in their campaign's RP or combat topic, the bot pings them in that campaign's chat topic with how to set one (Settings -> Account -> Username). A username lets the GM tag you.
+
 ## [4.90.3] - 2026-11-30
 
 ### Fixed

@@ -11,6 +11,11 @@ Once per member, ever: a join can arrive twice (a chat_member update and a new_c
 member who leaves and comes back is not asked again. If they still have no username when they next post outside the
 campaign topics, at least a day later, they get ONE short reminder there. Nothing more after that.
 
+Lewis, 2026-11-30, after Joseph (no username, a player since before the join ask existed) kept posting in C04 RP:
+"the nudge bot should be pinging him to set a username every time he messages (but in the campaign chat, not RP
+topic)". So EVERY campaign post (RP or combat) from a player with no username gets a short ping in that campaign's
+CHAT topic (``ping_campaign_post``). Not throttled: he asked for every time.
+
 The same welcome carries the ComeOnOver link steps when the joiner is not linked, so a joiner gets one message from
 one bot, not one from each (Lewis, 2026-11-29: "That got posted twice, between two different bots").
 """
@@ -128,3 +133,22 @@ def maybe_remind(msg: dict, config: dict, state: dict, now: datetime | None = No
         return False
     entry["reminded"] = now.isoformat()
     return True
+
+
+def campaign_ping_text(parsed: dict) -> str:
+    user = {"id": parsed["user_id"], "first_name": parsed.get("user_name") or ""}
+    return (f"👋 {_mention(user)}, please set a Telegram username so the GM can tag you in your campaign.\n"
+            "Settings -> Account -> Username")
+
+
+def ping_campaign_post(parsed: dict, config: dict, maps, send=None) -> bool:
+    """Ping a player with no username in the campaign's CHAT topic, on every RP or combat post. True when sent."""
+    if parsed.get("username") or (parsed.get("text") or "").startswith("/") or not parsed.get("user_id"):
+        return False
+    chat_topic = maps.to_chat.get(parsed.get("pid"))
+    if not chat_topic:
+        return False
+    if send is None:  # pragma: no cover - the real Telegram call
+        import telegram as tg
+        send = tg.send_message
+    return bool(send(config["group_id"], chat_topic, campaign_ping_text(parsed), "HTML"))
