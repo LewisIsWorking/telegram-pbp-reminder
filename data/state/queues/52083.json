@@ -2,15 +2,6 @@
   "pid": "52083",
   "unreplied": [
     {
-      "message_id": 192782,
-      "thread_id": 52083,
-      "user_id": "8097377199",
-      "user_name": "Terra",
-      "time": "2026-11-24T14:40:36+00:00",
-      "preview": "Lai squints \"what is that?\" He asks feeling the pressure again looking at the human",
-      "media_group_id": null
-    },
-    {
       "message_id": 192814,
       "thread_id": 52083,
       "user_id": "8583905719",
@@ -503,7 +494,9 @@
     "msg:190792",
     "2026-11-18 23:56:26",
     "msg:191050",
-    "2026-11-20 02:33:30"
+    "2026-11-20 02:33:30",
+    "msg:192782",
+    "2026-11-24 14:40:36"
   ],
   "reply_log": [
     {
@@ -2706,17 +2699,26 @@
       "player": "Salaezar",
       "preview": "The group is approached by a human in his late 20's whose eyes seem to show the ",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T09:21:35+00:00",
+      "pid": "52083",
+      "msg_id": "192782",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "Lai squints \"what is that?\" He asks feeling the pressure again looking at the hu",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-11-24 14:40:36|2026-11-24 18:49:28",
+      "fingerprint": "2026-11-24 18:49:28",
       "msg_ids": [
-        193320
+        193568
       ],
-      "last_posted_at": "2026-11-29T07:49:01.746135+00:00",
+      "last_posted_at": "2026-11-30T09:43:30.279094+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-11-24T05:40:00.142823+00:00"
     },
@@ -2735,7 +2737,6 @@
     }
   },
   "probed": {
-    "192782": "2026-11-30T08:58:05.331587+00:00",
     "192814": "2026-11-30T05:13:26.768848+00:00"
   }
 }
