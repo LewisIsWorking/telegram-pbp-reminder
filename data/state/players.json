@@ -61,16 +61,6 @@
       "last_post_time": "2026-11-23T01:03:41+00:00",
       "last_warned_week": 1
     },
-    "40585:7130942567": {
-      "user_id": "7130942567",
-      "first_name": "Buffet",
-      "last_name": "Raider",
-      "username": "buffetraider",
-      "campaign_name": "Kibwe",
-      "pbp_topic_id": "40585",
-      "last_post_time": "2026-11-02T23:30:13+00:00",
-      "last_warned_week": 3
-    },
     "1242:7820428748": {
       "user_id": "7820428748",
       "first_name": "Poo",
@@ -764,6 +754,12 @@
       "first_name": "Datfurryboi34",
       "username": "Furryboi34",
       "campaign_name": "Metal City"
+    },
+    "40585:7130942567": {
+      "removed_at": "2026-11-30T23:43:27.438865+00:00",
+      "first_name": "Buffet",
+      "username": "buffetraider",
+      "campaign_name": "Kibwe"
     }
   },
   "left_notices": {},
@@ -2553,6 +2549,14 @@
       "name": "Anthony",
       "username": "MrNegetZ",
       "at": "2026-11-23T02:47:42.349458+00:00"
+    },
+    {
+      "event": "leave",
+      "pid": "40585",
+      "user_id": "7130942567",
+      "name": "Buffet",
+      "username": "buffetraider",
+      "at": "2026-11-30T23:43:28.414688+00:00"
     }
   ],
   "player_boons": {
@@ -3283,10 +3287,6 @@
   },
   "gm_queue_size_log": [
     [
-      "2026-11-28T23:43:18.901609+00:00",
-      24
-    ],
-    [
       "2026-11-29T00:13:20.589749+00:00",
       24
     ],
@@ -3844,6 +3844,10 @@
     ],
     [
       "2026-11-30T23:13:31.903370+00:00",
+      13
+    ],
+    [
+      "2026-11-30T23:43:27.438865+00:00",
       13
     ]
   ]
