@@ -62,6 +62,8 @@ def track_message(parsed: dict, state: dict, config: dict,
         # No linked COO account means no Foundry login and no sheet (2026-10-08)
         from players.coo_link import nudge_if_unlinked
         nudge_if_unlinked(parsed, state, config, maps)
+        from players.username_ask import ping_campaign_post
+        ping_campaign_post(parsed, config, maps)  # 👋 no username: ping in the campaign CHAT topic, every post
         # Add to GM reply queue (non-command player posts need a GM reply)
         if not text.startswith("/"):
             msg_id = parsed.get("message_id")

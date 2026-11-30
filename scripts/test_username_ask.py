@@ -127,3 +127,31 @@ def test_the_join_service_message_does_not_also_reach_the_group_post_nudge(monke
     msg = {"message_id": 5, "date": 1, "chat": {"id": -100}, "from": WYLLAM, "new_chat_members": [WYLLAM]}
     process_updates([{"update_id": 1, "message": msg}], {**CONFIG, "topic_pairs": []}, {})
     assert calls == ["join"]
+
+
+class _Maps:
+    to_chat = {"76799": 75826}
+
+
+def _campaign_post(**over):
+    return {"pid": "76799", "user_id": "9", "user_name": "Joseph", "username": "", "text": "hello", **over}
+
+
+def _ping(parsed):
+    from players.username_ask import ping_campaign_post
+    sent = []
+    ok = ping_campaign_post(parsed, CONFIG, _Maps(), send=lambda g, t, text, mode: sent.append((g, t, text)) or True)
+    return ok, sent
+
+
+def test_every_campaign_post_with_no_username_pings_in_the_campaign_chat_topic():
+    for _ in range(3):  # every time, not once (Lewis, 2026-11-30)
+        ok, sent = _ping(_campaign_post())
+        assert ok and sent[0][:2] == (-100, 75826)
+        assert 'tg://user?id=9' in sent[0][2] and "Settings -> Account -> Username" in sent[0][2]
+
+
+def test_no_ping_with_a_username_a_command_or_no_chat_topic():
+    assert _ping(_campaign_post(username="joe")) == (False, [])
+    assert _ping(_campaign_post(text="/roll d20")) == (False, [])
+    assert _ping(_campaign_post(pid="1")) == (False, [])
