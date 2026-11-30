@@ -2,15 +2,6 @@
   "pid": "76799",
   "unreplied": [
     {
-      "message_id": 192774,
-      "thread_id": 76799,
-      "user_id": "9231217046",
-      "user_name": "Joseph",
-      "time": "2026-11-24T13:09:28+00:00",
-      "preview": "\"I somewhat doubt that the architecture of this place had any sway on the kobolds here. But, uh, the architecture of this building is very wrong. Not like a structure wrong, but more like a 'rift between realms' wrong. Like feeling the coolness of water from a lake on a hot day without touching the water. I don't know how else to describe this place.\"\n\nAvelik does not smile during this explanation. Instead his brows are furrowed and a glint of worry lingers in his eyes.\n\n\"Obviously, we should tr",
-      "media_group_id": null
-    },
-    {
       "message_id": 192823,
       "thread_id": 76799,
       "user_id": "1281212645",
@@ -695,7 +686,9 @@
     "msg:192766",
     "2026-11-24 12:37:58",
     "msg:192767",
-    "2026-11-24 12:41:19"
+    "2026-11-24 12:41:19",
+    "msg:192774",
+    "2026-11-24 13:09:28"
   ],
   "reply_log": [
     {
@@ -3618,17 +3611,26 @@
       "player": "Ryo",
       "preview": "\"I still think something or someone may have influenced the decisions they made ",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T09:07:25+00:00",
+      "pid": "76799",
+      "msg_id": "192774",
+      "thread_id": 76799,
+      "player": "Joseph",
+      "preview": "\"I somewhat doubt that the architecture of this place had any sway on the kobold",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-11-24 13:09:28|2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
+      "fingerprint": "2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
       "msg_ids": [
-        193547
+        193560
       ],
-      "last_posted_at": "2026-11-30T08:58:10.527723+00:00",
+      "last_posted_at": "2026-11-30T09:09:07.150771+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-24T03:30:03.415931+00:00"
@@ -3643,7 +3645,6 @@
     }
   },
   "probed": {
-    "192774": "2026-11-30T08:58:05.331587+00:00",
     "192823": "2026-11-30T08:58:05.331587+00:00",
     "192832": "2026-11-30T03:43:25.481915+00:00",
     "192871": "2026-11-30T08:58:05.331587+00:00",
