@@ -2,15 +2,6 @@
   "pid": "76799",
   "unreplied": [
     {
-      "message_id": 192767,
-      "thread_id": 76799,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-11-24T12:41:19+00:00",
-      "preview": "\"I still think something or someone may have influenced the decisions they made after Skerix's failed attempt to get their owed pay from Hoff, but the hostages come first then we search for potential masterminds once we gather the evidence. Every aspect that led to this tragedy must be properly looked into if we are to honor those who lost their lives because of it.\"",
-      "media_group_id": null
-    },
-    {
       "message_id": 192774,
       "thread_id": 76799,
       "user_id": "9231217046",
@@ -702,7 +693,9 @@
     "msg:192703",
     "2026-11-24 06:54:34",
     "msg:192766",
-    "2026-11-24 12:37:58"
+    "2026-11-24 12:37:58",
+    "msg:192767",
+    "2026-11-24 12:41:19"
   ],
   "reply_log": [
     {
@@ -3616,17 +3609,26 @@
       "player": "Ryo",
       "preview": "\"Like Doopa noted earlier, Skerix will likely want to talk. But Rakerek was the ",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T08:57:31+00:00",
+      "pid": "76799",
+      "msg_id": "192767",
+      "thread_id": 76799,
+      "player": "Ryo",
+      "preview": "\"I still think something or someone may have influenced the decisions they made ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-11-24 12:41:19|2026-11-24 13:09:28|2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
+      "fingerprint": "2026-11-24 13:09:28|2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
       "msg_ids": [
-        193541
+        193547
       ],
-      "last_posted_at": "2026-11-30T08:54:44.414777+00:00",
+      "last_posted_at": "2026-11-30T08:58:10.527723+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-24T03:30:03.415931+00:00"
@@ -3641,11 +3643,10 @@
     }
   },
   "probed": {
-    "192767": "2026-11-30T04:43:23.293207+00:00",
-    "192774": "2026-11-30T02:55:36.786543+00:00",
-    "192823": "2026-11-30T02:55:36.786543+00:00",
+    "192774": "2026-11-30T08:58:05.331587+00:00",
+    "192823": "2026-11-30T08:58:05.331587+00:00",
     "192832": "2026-11-30T03:43:25.481915+00:00",
-    "192871": "2026-11-30T02:55:36.786543+00:00",
+    "192871": "2026-11-30T08:58:05.331587+00:00",
     "192959": "2026-11-30T04:43:23.293207+00:00",
     "193448": "2026-11-30T05:13:26.768848+00:00"
   }
