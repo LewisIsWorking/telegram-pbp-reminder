@@ -2,15 +2,6 @@
   "pid": "76799",
   "unreplied": [
     {
-      "message_id": 192702,
-      "thread_id": 76799,
-      "user_id": "7454623139",
-      "user_name": "Cannon",
-      "time": "2026-11-24T06:52:10+00:00",
-      "preview": "\"I'm sure I'll end up doing the talking.\"\n\nNadya fishes out some flayleaf from her gear and begins to pack her pipe with the drug.\n\n\"I'm in a shitty mood right now but I'll be able to turn the charm on when we need it, and no offense to you kids, but...\"\n\nShe glances around again just to be sure, then shakes her head and lights the pipe.\n\n\"Nah. I'd better do it.\"",
-      "media_group_id": null
-    },
-    {
       "message_id": 192703,
       "thread_id": 76799,
       "user_id": "9180973223",
@@ -723,7 +714,9 @@
     "msg:192684",
     "2026-11-24 06:38:59",
     "msg:192694",
-    "2026-11-24 06:46:06"
+    "2026-11-24 06:46:06",
+    "msg:192702",
+    "2026-11-24 06:52:10"
   ],
   "reply_log": [
     {
@@ -3610,17 +3603,26 @@
       "player": "John",
       "preview": "Hmmm \"Okay then\" \"Among who has gathered here, who possesses a silver tongue, wh",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T08:26:50+00:00",
+      "pid": "76799",
+      "msg_id": "192702",
+      "thread_id": 76799,
+      "player": "Cannon",
+      "preview": "\"I'm sure I'll end up doing the talking.\"\n\nNadya fishes out some flayleaf from h",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-11-24 06:52:10|2026-11-24 06:54:34|2026-11-24 12:37:58|2026-11-24 12:41:19|2026-11-24 13:09:28|2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
+      "fingerprint": "2026-11-24 06:54:34|2026-11-24 12:37:58|2026-11-24 12:41:19|2026-11-24 13:09:28|2026-11-24 19:13:57|2026-11-24 20:58:05|2026-11-25 02:35:23|2026-11-25 18:45:56|2026-11-30 05:08:47",
       "msg_ids": [
-        193514
+        193526
       ],
-      "last_posted_at": "2026-11-30T08:16:41.268386+00:00",
+      "last_posted_at": "2026-11-30T08:27:28.291276+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-24T03:30:03.415931+00:00"
@@ -3635,7 +3637,6 @@
     }
   },
   "probed": {
-    "192702": "2026-11-30T02:55:36.786543+00:00",
     "192703": "2026-11-30T02:55:36.786543+00:00",
     "192766": "2026-11-30T04:43:23.293207+00:00",
     "192767": "2026-11-30T04:43:23.293207+00:00",
