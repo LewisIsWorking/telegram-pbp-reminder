@@ -9,6 +9,15 @@
       "time": "2026-11-24T18:49:28+00:00",
       "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard you\u2019re looking for a job. Might have something up your alley. Meet here\u201d and there is a location coordinates for this location below.\n\n\u201cAs you can see I don\u2019t know who sent me. I thought it was one of you, guess not. Not sure who it could be but in my previous line of work the shadows giving the orders never had names, plausible deniability. Services are still available if you need them, I got nothing better to do. Bes",
       "media_group_id": null
+    },
+    {
+      "message_id": 193589,
+      "thread_id": 52083,
+      "user_id": "8097377199",
+      "user_name": "Terra",
+      "time": "2026-11-30T11:36:02+00:00",
+      "preview": "\"I...feel something\" i said feeling the laser pistol hidden in my hip as a familiar weapon",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -2714,11 +2723,11 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-11-24 18:49:28",
+      "fingerprint": "2026-11-24 18:49:28|2026-11-30 11:36:02",
       "msg_ids": [
-        193568
+        193594
       ],
-      "last_posted_at": "2026-11-30T09:43:30.279094+00:00",
+      "last_posted_at": "2026-11-30T11:43:31.691068+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-11-24T05:40:00.142823+00:00"
     },
@@ -2737,6 +2746,7 @@
     }
   },
   "probed": {
-    "192814": "2026-11-30T11:21:02.660389+00:00"
+    "192814": "2026-11-30T11:21:02.660389+00:00",
+    "193589": "2026-11-30T11:43:21.406562+00:00"
   }
 }
