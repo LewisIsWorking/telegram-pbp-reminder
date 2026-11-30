@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.90.3] - 2026-11-30
+
+### Fixed
+
+**👀 reactions no longer vanish.** The bot's check for deleted posts was quietly removing the 👀 from posts waiting for a GM reply. That check now keeps the 👀 in place, so every waiting post shows it.
+
 ## [4.90.2] - 2026-11-29
 
 ### Fixed

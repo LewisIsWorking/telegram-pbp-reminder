@@ -108,7 +108,7 @@ def test_build_queue_hides_a_deleted_post(monkeypatch):
     monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x",
                         raising=False)
     monkeypatch.setattr(queue_prune, "message_exists",
-                        lambda api, chat, mid: mid != "183543")
+                        lambda api, chat, mid, **k: mid != "183543")
     text = queue.build_queue(CONFIG, {})
     assert "gone" not in text and "here" in text
 
@@ -143,3 +143,22 @@ def test_probe_network_error_is_unknown(monkeypatch):
         raise requests.ConnectionError("down")
     monkeypatch.setattr(message_probe.requests, "post", boom)
     assert message_probe.message_exists("https://x", -1, 5) is None
+
+
+def test_probe_keeps_the_queue_eyes_reaction(monkeypatch):
+    """The probe writes the bot's reaction; an empty list wiped the 👀 on queued posts (2026-11-30, C04 192702)."""
+    sent = []
+    monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x", raising=False)
+    monkeypatch.setattr(message_probe.requests, "post",
+                        lambda url, json, **k: sent.append(json) or _Resp({"ok": True, "result": True}))
+    drop_deleted(CONFIG, {}, _scanned(), NOW)
+    assert sent and all(p["reaction"] == [{"type": "emoji", "emoji": "👀"}] for p in sent)
+
+
+def test_probe_sends_no_reaction_when_queue_reactions_are_off(monkeypatch):
+    sent = []
+    monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x", raising=False)
+    monkeypatch.setattr(message_probe.requests, "post",
+                        lambda url, json, **k: sent.append(json) or _Resp({"ok": True, "result": True}))
+    drop_deleted({**CONFIG, "queue_reactions_enabled": False}, {}, _scanned(), NOW)
+    assert sent and all(p["reaction"] == [] for p in sent)
