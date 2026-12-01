@@ -27,6 +27,7 @@ from datetime import datetime
 
 from commands.queue_format import NO_PRIORITY, age_str
 from scheduled.queue_oldest_waiting import oldest_entry, wait_hours
+from scheduled.queue_pick_reason import priority_silent_reason, quiet_reason
 from scheduled.queue_silence_rows import (SILENCE_THRESHOLD_DAYS,
                                           callout_phrase, idle_campaigns)
 
@@ -58,12 +59,14 @@ def pick_idle_row(config: dict, state: dict, scanned: dict, reply_pid: str,
 
 
 def idle_focus_message(row, scanned: dict, pid: str, now: datetime,
-                       on_rank: bool = False) -> str:
+                       on_rank: bool = False,
+                       priority_map: dict | None = None) -> str:
     """The focus message when a silent or caught-up campaign goes first.
 
     ``on_rank`` is True when a prioritised silent campaign is the pick. It may
-    not have out-waited the oldest reply, so the age comparison is replaced
-    by the usual prioritised line.
+    not have out-waited the oldest reply, so it names the priority rule, not
+    the quiet-campaign rule. Either way a "💡 Why" line says which rule fired
+    (Lewis, 2026-12-01).
     """
     waiting = age_str(wait_hours(oldest_entry(scanned[pid]["entries"]), now))
     quiet = callout_phrase(row)
@@ -71,12 +74,13 @@ def idle_focus_message(row, scanned: dict, pid: str, now: datetime,
     lines = ["━━━━━━━━━━━━━━━━",
              f"🎯 Post here next: {row.icon} {row.prefix}{row.label}"]
     if on_rank:
-        lines += ["📌 Prioritised campaign, so it jumps the age queue.",
-                  f"⏳ {quiet}."]
+        lines += [priority_silent_reason(row.pid, priority_map or {}),
+                  f"⏳ {quiet}. Nobody is waiting on you there, so it needs "
+                  f"you to get it moving."]
     else:
-        lines.append(f"⏳ {quiet}, longer than the oldest reply owed "
-                     f"anywhere ({waiting}).")
-    lines.append("Nobody is waiting on you there, so it needs you to get it moving.")
+        lines += [quiet_reason(),
+                  f"⏳ {quiet}, longer than the oldest reply owed "
+                  f"anywhere ({waiting})."]
     if row.link.strip():
         lines.append(row.link.strip())
     return "\n".join(lines)

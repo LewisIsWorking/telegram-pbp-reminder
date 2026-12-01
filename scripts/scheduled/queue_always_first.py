@@ -38,6 +38,7 @@ the campaign ends and goes into sandbox mode (set the flag on C06 then).
 from datetime import datetime
 
 from commands.queue_format import build_priority_map
+from scheduled.queue_pick_reason import always_first_reason
 
 ALWAYS_FIRST_IDLE_HOURS = 48
 
@@ -78,7 +79,7 @@ def always_first_message(row) -> str:
     """The focus message for a quiet always-first campaign."""
     lines = ["━━━━━━━━━━━━━━━━",
              f"🎯 Post here next: {row.icon} {row.prefix}{row.label}",
-             f"📌 Always first, and quiet for {row.age}.",
+             always_first_reason(row.age),
              "Nothing there is marked unreplied, so check whether the next "
              "move is yours."]
     if row.link.strip():
