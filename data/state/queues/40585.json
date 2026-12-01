@@ -16,15 +16,6 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
-    },
-    {
-      "message_id": 193711,
-      "thread_id": 40585,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-01T01:45:57+00:00",
-      "preview": "Undeterred by the magical depths of space around him and its attempts to pull him, he charges ever forward til at last he reaches the one he believes is responsible for the state of the room. With a swift, brutal swing he brings his flail crashing down onto the man, roaring loudly as it makes devastating contact.",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1263,7 +1254,9 @@
     "msg:193618",
     "2026-11-30 14:33:40",
     "msg:193708",
-    "2026-12-01 01:40:13"
+    "2026-12-01 01:40:13",
+    "msg:193711",
+    "2026-12-01 01:45:57"
   ],
   "reply_log": [
     {
@@ -7059,6 +7052,15 @@
       "player": "Ryo",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:20:30+00:00",
+      "pid": "40585",
+      "msg_id": "193711",
+      "thread_id": 40585,
+      "player": "Ryo",
+      "preview": "Undeterred by the magical depths of space around him and its attempts to pull hi",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -7073,13 +7075,11 @@
       "caught_up_at": "2026-12-01T02:00:08.637459+00:00"
     },
     "40585": {
-      "fingerprint": "2026-12-01 01:45:57",
-      "msg_ids": [
-        193717
-      ],
-      "last_posted_at": "2026-12-01T01:52:20.008984+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193738,
+      "caught_up_at": "2026-12-01T02:21:41.337870+00:00"
     }
   },
   "probed": {
