@@ -1,16 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 192936,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-11-25T14:32:06+00:00",
-      "preview": "\"Can I... stay outside?\" asks Rin.\n\n\"What little Rin is saying is that he doesn't want to be near the gamblers. Because he feels bad whenever someone loses,\" said the shadow, tossing a coin he somehow acquired from Rin's pockets, \"Even if it's the house.\"\n\nRin nods.\n\n\"And he makes people reconsider their life choices if he hangs out near the bar. And so do I.\" The shadow smirked, and then slipped the coin back into Rin's pockets.\n\n\"I'll... go be in a quiet corner. Maybe where people sit and try ",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -354,7 +344,9 @@
     "msg:192685",
     "2026-11-24 06:39:26",
     "msg:192790",
-    "2026-11-24 15:52:09"
+    "2026-11-24 15:52:09",
+    "msg:192936",
+    "2026-11-25 14:32:06"
   ],
   "reply_log": [
     {
@@ -1925,20 +1917,27 @@
       "player": "Loren",
       "preview": "\"Grudge made it clear that everything stays in the bag.  And being pirates doesn",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T03:20:14+00:00",
+      "pid": "66154",
+      "msg_id": "192936",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "\"Can I... stay outside?\" asks Rin.\n\n\"What little Rin is saying is that he doesn'",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-11-25 14:32:06",
-      "msg_ids": [
-        193748
-      ],
-      "last_posted_at": "2026-12-01T02:32:33.009658+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193796,
       "pending_delete": [],
-      "caught_up_at": "2026-11-24T04:57:15.944634+00:00"
+      "caught_up_at": "2026-12-01T03:22:36.623733+00:00"
     }
   },
   "probed": {
