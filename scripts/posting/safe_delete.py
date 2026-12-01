@@ -44,6 +44,7 @@ from posting.sent_by_chat import is_bot_sent_in
 from posting.refusal_log import record_refusal
 from posting.pin_audit import record_action
 from posting.stuck_deletes import is_hopeless, note_failed_delete
+from posting.human_pins import is_human_pinned, keep_human_pin as _keep_human_pin
 
 # Re-exported for the call sites below and for existing importers. The
 # list, and the written justification for every entry, live in
@@ -98,6 +99,8 @@ def perform_guarded_delete(chat_id: int, message_id: int, post_fn) -> bool:
         # Already given up on. Skip the HTTP call, and keep returning
         # False so callers still treat the message as present - it is.
         return False
+    if is_human_pinned(chat_id, message_id):
+        return _keep_human_pin("delete", chat_id, message_id)
     if not is_bot_sent_in(chat_id, message_id):
         print(f"[delete_message] REFUSED chat={chat_id} mid={message_id}: "
               f"not in bot_sent_ids registry. The bot only deletes messages "
@@ -142,6 +145,8 @@ def perform_guarded_unpin(chat_id: int, message_id: int, post_fn) -> bool:
     is suppressed: Telegram auto-unpins expired polls, so the pin may
     already be gone and that is success, not failure.
     """
+    if is_human_pinned(chat_id, message_id):
+        return _keep_human_pin("unpin", chat_id, message_id)
     if not is_bot_sent_in(chat_id, message_id):
         print(f"[unpin_message] REFUSED chat={chat_id} mid={message_id}: "
               f"not in bot_sent_ids registry. The bot only unpins messages "

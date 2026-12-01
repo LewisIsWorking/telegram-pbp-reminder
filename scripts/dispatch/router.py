@@ -125,6 +125,12 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
             if not msg:
                 continue
 
+            # 📌 2026-12-01: a person pinned something. Remember it so the bot
+            # never unpins or deletes it (posting/human_pins.py). Not a post.
+            from posting.human_pins import record_from_update
+            if record_from_update(msg):
+                continue
+
             # Bot topic (main group only)
             bot_topic = config.get("bot_topic_id")
             msg_thread = msg.get("message_thread_id")

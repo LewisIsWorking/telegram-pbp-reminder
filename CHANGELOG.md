@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.92.1] - 2026-12-01
+
+### Fixed
+
+**The bot no longer takes away your pins.** If you pin one of the bot's own messages (a queue post, a poll, a map), the bot now remembers that you pinned it and will never unpin or delete it, so your pin stays. Before, the bot tidied away its old messages and the pin went with them. This works for pins made from now on.
+
+---
+
 ## [4.92.0] - 2026-12-01
 
 ### Changed
