@@ -16,15 +16,6 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
-    },
-    {
-      "message_id": 193618,
-      "thread_id": 137075,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-11-30T14:33:40+00:00",
-      "preview": "[media]",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1259,7 +1250,9 @@
     "msg:192758",
     "2026-11-24 11:30:01",
     "msg:193577",
-    "2026-11-30 10:59:04"
+    "2026-11-30 10:59:04",
+    "msg:193618",
+    "2026-11-30 14:33:40"
   ],
   "reply_log": [
     {
@@ -7037,20 +7030,27 @@
       "player": "Ryo",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T00:33:08+00:00",
+      "pid": "40585",
+      "msg_id": "193618",
+      "thread_id": 137075,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-11-30 14:33:40",
-      "msg_ids": [
-        193621
-      ],
-      "last_posted_at": "2026-11-30T14:43:35.193810+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193677,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2026-12-01T00:43:21.328452+00:00"
     },
     "40585": {
       "fingerprint": "",
