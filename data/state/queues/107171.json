@@ -1,16 +1,6 @@
 {
   "pid": "107171",
-  "unreplied": [
-    {
-      "message_id": 193646,
-      "thread_id": 107171,
-      "user_id": "8583905719",
-      "user_name": "Salaezar",
-      "time": "2026-11-30T18:48:17+00:00",
-      "preview": "Trinity sizes up Rhenna, peers down the mines and says \u201cApologies I am a bit on edge from the encounter earlier. It\u2019s nice to meet you. Is this drink one of your specialties?\u201d\n\nLooking at the 3 in the booth Trinity walks over and says \u201cMind if I take a seat? Since we all appear to be friends of the Professor\u201d",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -517,7 +507,9 @@
     "msg:192800",
     "2026-11-24 16:51:32",
     "msg:193392",
-    "2026-11-29 20:18:03"
+    "2026-11-29 20:18:03",
+    "msg:193646",
+    "2026-11-30 18:48:17"
   ],
   "reply_log": [
     {
@@ -2854,20 +2846,27 @@
       "player": "Diabla \"Bella\" Alzarin",
       "preview": "\"Oh. . shit.\" \n\nBella inspects one of the drinks in her hand- though her express",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T01:44:59+00:00",
+      "pid": "107171",
+      "msg_id": "193646",
+      "thread_id": 107171,
+      "player": "Salaezar",
+      "preview": "Trinity sizes up Rhenna, peers down the mines and says \u201cApologies I am a bit on ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-11-30 18:48:17",
-      "msg_ids": [
-        193648
-      ],
-      "last_posted_at": "2026-11-30T19:13:34.065285+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193719,
       "pending_delete": [],
-      "caught_up_at": "2026-11-30T06:23:30.413590+00:00"
+      "caught_up_at": "2026-12-01T01:52:11.830044+00:00"
     },
     "142887": {
       "fingerprint": "",
