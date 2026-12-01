@@ -2,15 +2,6 @@
   "pid": "52083",
   "unreplied": [
     {
-      "message_id": 192814,
-      "thread_id": 52083,
-      "user_id": "8583905719",
-      "user_name": "Salaezar",
-      "time": "2026-11-24T18:49:28+00:00",
-      "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard you\u2019re looking for a job. Might have something up your alley. Meet here\u201d and there is a location coordinates for this location below.\n\n\u201cAs you can see I don\u2019t know who sent me. I thought it was one of you, guess not. Not sure who it could be but in my previous line of work the shadows giving the orders never had names, plausible deniability. Services are still available if you need them, I got nothing better to do. Bes",
-      "media_group_id": null
-    },
-    {
       "message_id": 193589,
       "thread_id": 52083,
       "user_id": "8097377199",
@@ -505,7 +496,9 @@
     "msg:191050",
     "2026-11-20 02:33:30",
     "msg:192782",
-    "2026-11-24 14:40:36"
+    "2026-11-24 14:40:36",
+    "msg:192814",
+    "2026-11-24 18:49:28"
   ],
   "reply_log": [
     {
@@ -2717,17 +2710,26 @@
       "player": "Terra",
       "preview": "Lai squints \"what is that?\" He asks feeling the pressure again looking at the hu",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:46:53+00:00",
+      "pid": "52083",
+      "msg_id": "192814",
+      "thread_id": 52083,
+      "player": "Salaezar",
+      "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard yo",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-11-24 18:49:28|2026-11-30 11:36:02",
+      "fingerprint": "2026-11-30 11:36:02",
       "msg_ids": [
-        193594
+        193757
       ],
-      "last_posted_at": "2026-11-30T11:43:31.691068+00:00",
+      "last_posted_at": "2026-12-01T02:49:28.443564+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-11-24T05:40:00.142823+00:00"
     },
@@ -2746,7 +2748,6 @@
     }
   },
   "probed": {
-    "192814": "2026-11-30T23:43:27.438865+00:00",
     "193589": "2026-11-30T23:43:27.438865+00:00"
   }
 }
