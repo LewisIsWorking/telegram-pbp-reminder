@@ -1,25 +1,6 @@
 {
   "pid": "76799",
-  "unreplied": [
-    {
-      "message_id": 193604,
-      "thread_id": 76799,
-      "user_id": "9231217046",
-      "user_name": "Joseph",
-      "time": "2026-11-30T12:48:08+00:00",
-      "preview": "\"Agreed! It sounds like Doopa thinks Kitt would be a good option for the negotiating team. So that's one confirmed there. I'll go too just in case it turns into a fight, I can hold my own enough I think.\"\n\nWith that, Avelik makes his way to the stairs. He stands at the bottom of them waiting for the group to separate into teams.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 193793,
-      "thread_id": 76799,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-01T03:22:22+00:00",
-      "preview": "Kitt makes their way over to stand closer to the entrance as they are with the team planning to try and negotiate.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137670",
     "2026-03-16 20:06:25",
@@ -675,7 +656,13 @@
     "msg:193448",
     "2026-11-30 05:08:47",
     "msg:193588",
-    "2026-11-30 11:23:06"
+    "2026-11-30 11:23:06",
+    "msg:193604",
+    "2026-11-30 12:48:08",
+    "msg:193793",
+    "2026-12-01 03:22:22",
+    "msg:194047",
+    "2026-12-01 23:03:23"
   ],
   "reply_log": [
     {
@@ -3670,20 +3657,45 @@
       "player": "Ryo",
       "preview": "\"Everyone, please. We are wasting time and as much as I am normally for not rush",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T23:01:00+00:00",
+      "pid": "76799",
+      "msg_id": "193604",
+      "thread_id": 76799,
+      "player": "Joseph",
+      "preview": "\"Agreed! It sounds like Doopa thinks Kitt would be a good option for the negotia",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T23:01:21+00:00",
+      "pid": "76799",
+      "msg_id": "193793",
+      "thread_id": 76799,
+      "player": "Ryo",
+      "preview": "Kitt makes their way over to stand closer to the entrance as they are with the t",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T23:03:30+00:00",
+      "pid": "76799",
+      "msg_id": "194047",
+      "thread_id": 144765,
+      "player": "John",
+      "preview": "Is there a battle map in foundry?",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-11-30 12:48:08|2026-12-01 03:22:22",
-      "msg_ids": [
-        193995
-      ],
-      "last_posted_at": "2026-12-01T17:35:16.394934+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194042,
       "pending_delete": [],
-      "caught_up_at": "2026-11-24T03:30:03.415931+00:00"
+      "caught_up_at": "2026-12-01T23:02:26.454666+00:00"
     },
     "144765": {
       "fingerprint": "",
