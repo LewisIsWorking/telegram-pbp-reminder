@@ -2,15 +2,6 @@
   "pid": "76799",
   "unreplied": [
     {
-      "message_id": 192959,
-      "thread_id": 76799,
-      "user_id": "1281212645",
-      "user_name": "Felix",
-      "time": "2026-11-25T18:45:56+00:00",
-      "preview": "\"So someone distracts the leader with negotiation while others rescue the hostages? Sounds good to me.\"",
-      "media_group_id": null
-    },
-    {
       "message_id": 193448,
       "thread_id": 76799,
       "user_id": "7454623139",
@@ -43,7 +34,7 @@
       "user_id": "138025700",
       "user_name": "Ryo",
       "time": "2026-12-01T03:22:22+00:00",
-      "preview": "Kitt makes their over to stand closer to the entrance as they are with the team planning to try and negotiate.",
+      "preview": "Kitt makes their way over to stand closer to the entrance as they are with the team planning to try and negotiate.",
       "media_group_id": null
     }
   ],
@@ -694,7 +685,11 @@
     "msg:192832",
     "2026-11-24 20:58:05",
     "msg:192871",
-    "2026-11-25 02:35:23"
+    "2026-11-25 02:35:23",
+    "msg:192959",
+    "2026-11-25 18:45:56",
+    "msg:193802",
+    "2026-12-01 03:28:37"
   ],
   "reply_log": [
     {
@@ -3653,17 +3648,35 @@
       "player": "Alastair",
       "preview": "\"Giving them a chance to surrender is legally required, although dying is not. D",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T03:28:37+00:00",
+      "pid": "76799",
+      "msg_id": "192959",
+      "thread_id": 76799,
+      "player": "Felix",
+      "preview": "\"So someone distracts the leader with negotiation while others rescue the hostag",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T03:29:01+00:00",
+      "pid": "76799",
+      "msg_id": "193802",
+      "thread_id": "76799",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-11-25 18:45:56|2026-11-30 05:08:47|2026-11-30 11:23:06|2026-11-30 12:48:08|2026-12-01 03:22:22",
+      "fingerprint": "2026-11-30 05:08:47|2026-11-30 11:23:06|2026-11-30 12:48:08|2026-12-01 03:22:22",
       "msg_ids": [
-        193794
+        193807
       ],
-      "last_posted_at": "2026-12-01T03:22:39.730191+00:00",
+      "last_posted_at": "2026-12-01T03:30:18.367679+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-11-24T03:30:03.415931+00:00"
@@ -3678,7 +3691,6 @@
     }
   },
   "probed": {
-    "192959": "2026-11-30T23:43:27.438865+00:00",
     "193448": "2026-11-30T23:43:27.438865+00:00",
     "193588": "2026-11-30T23:43:27.438865+00:00",
     "193604": "2026-12-01T01:38:17.172984+00:00",
