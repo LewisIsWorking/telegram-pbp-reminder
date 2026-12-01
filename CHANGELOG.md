@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.92.0] - 2026-12-01
+
+### Changed
+
+**The GM queue's 🎯 pick now says why it was picked.** A new "💡 Why" line under the pick names the rule that chose it: the priority rule, the quiet-campaign rule (a campaign nobody is waiting on that has been quiet longer than the oldest reply has waited), the always-first rule, or the oldest-reply rule.
+
 ## [4.91.0] - 2026-11-30
 
 ### Changed
