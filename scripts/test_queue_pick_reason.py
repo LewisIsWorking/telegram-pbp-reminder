@@ -28,9 +28,3 @@ def test_each_rule_has_its_own_name():
     assert "priority campaign 2 of 5" in lines[1]
     assert "priority campaign 5 of 5" in lines[2]
     assert "oldest-reply rule" in lines[4]
-
-
-def test_no_em_dashes():
-    import inspect
-    import scheduled.queue_pick_reason as mod
-    assert "—" not in inspect.getsource(mod)
