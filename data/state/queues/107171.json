@@ -1,16 +1,6 @@
 {
   "pid": "107171",
-  "unreplied": [
-    {
-      "message_id": 193823,
-      "thread_id": 107171,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-01T03:51:50+00:00",
-      "preview": "\"Let's see what the hell we've gotten ourselves into then.\"\n\nWithout warning or ceremony Zels reaches over and hits the glowing button before adjusting back into the cushioned seat of the booth.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -519,7 +509,9 @@
     "msg:193392",
     "2026-11-29 20:18:03",
     "msg:193646",
-    "2026-11-30 18:48:17"
+    "2026-11-30 18:48:17",
+    "msg:193823",
+    "2026-12-01 03:51:50"
   ],
   "reply_log": [
     {
@@ -2865,20 +2857,27 @@
       "player": "Salaezar",
       "preview": "Trinity sizes up Rhenna, peers down the mines and says \u201cApologies I am a bit on ",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T08:04:29+00:00",
+      "pid": "107171",
+      "msg_id": "193823",
+      "thread_id": 107171,
+      "player": "Ryo",
+      "preview": "\"Let's see what the hell we've gotten ourselves into then.\"\n\nWithout warning or ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-12-01 03:51:50",
-      "msg_ids": [
-        193834
-      ],
-      "last_posted_at": "2026-12-01T04:04:29.048598+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 193878,
       "pending_delete": [],
-      "caught_up_at": "2026-12-01T01:52:11.830044+00:00"
+      "caught_up_at": "2026-12-01T08:13:21.111548+00:00"
     },
     "142887": {
       "fingerprint": "",
