@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from posting import bot_pins as bp
 from posting import bot_sent_registry as reg
 from posting import human_pins as hp
 from posting import pin_audit as pa
@@ -23,7 +24,7 @@ CHAT = -1001
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     store = StateStore(state_dir=tmp_path)
-    for mod in (reg, rl, pa, hp):
+    for mod in (reg, rl, pa, hp, bp):
         monkeypatch.setattr(mod, "_store", store)
     reg.reset_for_test()
     rl.reset_for_test()
@@ -71,6 +72,7 @@ def test_kept_actions_are_audited_not_alerted():
 def test_bot_own_pins_are_not_recorded():
     """The bot's own pin service message must not freeze its queue pin."""
     reg.record_sent(503)
+    bp.record_pinned(CHAT, 503)
     assert hp.record_from_update(_pin_update(503, is_bot=True)) is True
     post_fn = MagicMock(return_value={"ok": True})
     assert perform_guarded_unpin(CHAT, 503, post_fn) is True

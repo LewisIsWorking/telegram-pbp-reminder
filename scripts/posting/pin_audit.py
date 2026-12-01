@@ -78,7 +78,8 @@ def _caller_site() -> str:
 
 def record_action(action: str, chat_id: int, message_id: int, ok: bool,
                   *, refused: bool = False, bot_owned: bool | None = None,
-                  timestamp: str | None = None, site: str | None = None) -> None:
+                  timestamp: str | None = None, site: str | None = None,
+                  alert: str | None = None) -> None:
     """Append a pin/unpin/delete audit entry (bounded to the most recent rows).
 
     ``bot_owned`` records whether the target message was in the bot-sent
@@ -103,6 +104,8 @@ def record_action(action: str, chat_id: int, message_id: int, ok: bool,
             "bot_owned": bot_owned,
             "site": site or _caller_site(),
         }
+        if alert:
+            entry["alert"] = alert  # pin_report alerts on it (2026-12-01)
         with _LOCK:
             existing = _store.load_aux(_LOG_NAME, default=[])
             if not isinstance(existing, list):

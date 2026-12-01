@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from posting import bot_pins as bp
 from posting import bot_sent_registry as reg
 from posting import refusal_log as rl
 from posting import pin_audit as pa
@@ -23,6 +24,7 @@ def isolated_registry(tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "_store", test_store)
     monkeypatch.setattr(rl, "_store", test_store)
     monkeypatch.setattr(pa, "_store", test_store)
+    monkeypatch.setattr(bp, "_store", test_store)
     reg.reset_for_test()
     rl.reset_for_test()
     pa.reset_for_test()
@@ -120,6 +122,7 @@ def test_unpin_refused_call_prints_diagnostic(capsys):
 def test_unpin_known_id_passes_through_to_post():
     """A registered ID → unpinChatMessage is called with the right args."""
     reg.record_sent(12345)
+    bp.record_pinned(-1001, 12345)
     post_fn = MagicMock(return_value={"ok": True})
     result = perform_guarded_unpin(-1001, 12345, post_fn)
     assert result is True
@@ -132,6 +135,7 @@ def test_unpin_known_id_passes_through_to_post():
 def test_unpin_post_failure_returns_false():
     """When post_fn returns None (API failure) the result is False."""
     reg.record_sent(12345)
+    bp.record_pinned(-1001, 12345)
     post_fn = MagicMock(return_value=None)
     assert perform_guarded_unpin(-1001, 12345, post_fn) is False
 
@@ -139,6 +143,7 @@ def test_unpin_post_failure_returns_false():
 def test_unpin_suppress_errors_passed_through():
     """The unpin suppress_errors tuple should reach post_fn unchanged."""
     reg.record_sent(12345)
+    bp.record_pinned(-1001, 12345)
     post_fn = MagicMock(return_value={"ok": True})
     perform_guarded_unpin(-1001, 12345, post_fn)
     _, kwargs = post_fn.call_args

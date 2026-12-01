@@ -32,6 +32,11 @@ from pathlib import Path
 # Allow-list: files where ``unpinChatMessage`` may legitimately appear.
 # When adding a new entry, include a short comment explaining why.
 ALLOWED_UNPINMESSAGE_FILES = {
+    # Asserts the guarded unpin reached post_fn with this method name.
+    "scripts/test_bot_pins.py",
+    # Lists the banned bulk methods, some of whose names contain this one.
+    # Strings only, to test for them; no API call.
+    "scripts/test_no_bulk_pin_removal.py",
     # The single guarded call site.
     "scripts/posting/safe_delete.py",
     # Test that asserts the call site uses the right method name.

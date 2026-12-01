@@ -44,6 +44,7 @@ from posting.sent_by_chat import is_bot_sent_in
 from posting.refusal_log import record_refusal
 from posting.pin_audit import record_action
 from posting.stuck_deletes import is_hopeless, note_failed_delete
+from posting import bot_pins
 from posting.human_pins import is_human_pinned, keep_human_pin as _keep_human_pin
 
 # Re-exported for the call sites below and for existing importers. The
@@ -118,32 +119,23 @@ def perform_guarded_delete(chat_id: int, message_id: int, post_fn) -> bool:
     # if a human had pinned this (bot-sent) message, the pin vanishes here
     # with no unpin call. See posting.pin_audit for the full rationale.
     record_action("delete", chat_id, message_id, ok=ok, bot_owned=True)
-    if not ok:
+    if ok:
+        bot_pins.forget(chat_id, message_id)
+    else:
         note_failed_delete(chat_id, message_id)
     return ok
 
 
 def perform_guarded_unpin(chat_id: int, message_id: int, post_fn) -> bool:
-    """Unpin a message after verifying the bot sent it.
+    """Unpin a message only if the bot sent it, pinned it, and no person pinned it.
 
-    The same reality that makes ``perform_guarded_delete`` necessary
-    applies to *unpinning*: a bot with admin rights can unpin **any**
-    message in the group - not just its own - because Telegram has no
-    "only touch my own messages" flag. A stale or crossed message_id
-    reaching ``unpinChatMessage`` therefore silently clears a GM's or
-    player's manual pin. Every unpin call routes through this guard so
-    that can never happen, whatever the ID's origin.
-
-    Args mirror ``perform_guarded_delete``. ``post_fn`` is ``telegram._post``,
-    passed in to avoid a circular import and to keep tests mock-friendly.
-
-    Returns True only if the message was in the bot-sent registry AND
-    Telegram accepted the unpin. Returns False (no HTTP request made) if
-    the ID isn't ours - a diagnostic line names the offending caller and
-    the ``record_sent`` escape hatch for the rare legitimate-but-unrecorded
-    pin (e.g. one seeded from old state). The "message not found" family
-    is suppressed: Telegram auto-unpins expired polls, so the pin may
-    already be gone and that is success, not failure.
+    A bot with admin rights can unpin ANY message in the group, so every
+    unpin routes through here. Checks, in order (see ``posting.bot_pins``):
+    a person pinned it -> kept, True; the bot did not send it -> refused,
+    False, alerted; the bot never pinned it -> skipped, True (nothing of
+    ours to unpin); this run already unpinned ``MAX_UNPINS_PER_RUN`` ->
+    refused, False, alerted. ``post_fn`` is ``telegram._post``. The
+    "message not found" family is suppressed: an already-gone pin is success.
     """
     if is_human_pinned(chat_id, message_id):
         return _keep_human_pin("unpin", chat_id, message_id)
@@ -156,34 +148,48 @@ def perform_guarded_unpin(chat_id: int, message_id: int, post_fn) -> bool:
         record_action("unpin", chat_id, message_id, ok=False,
                       refused=True, bot_owned=False)
         return False
+    if not bot_pins.is_bot_pinned(chat_id, message_id):
+        print(f"[unpin_message] SKIPPED chat={chat_id} mid={message_id}: "
+              f"the bot never pinned it, so there is no pin of ours to remove")
+        record_action("skip_unpin", chat_id, message_id, ok=True,
+                      refused=True, bot_owned=True)
+        return True
+    if not bot_pins.take_unpin_slot():
+        print(f"[unpin_message] REFUSED chat={chat_id} mid={message_id}: more "
+              f"than {bot_pins.MAX_UNPINS_PER_RUN} unpins in one run")
+        record_action("unpin", chat_id, message_id, ok=False, refused=True,
+                      bot_owned=True, alert="unpin cap reached")
+        return False
     ok = post_fn("unpinChatMessage", {
         "chat_id": chat_id, "message_id": message_id,
     }, "unpin_message",
     suppress_errors=("message to unpin not found", "MESSAGE_ID_INVALID",
                      "message not found")) is not None
     record_action("unpin", chat_id, message_id, ok=ok, bot_owned=True)
+    if ok:
+        bot_pins.forget(chat_id, message_id)
     return ok
 
 
 def perform_pin(chat_id: int, message_id: int, post_fn,
                 *, disable_notification: bool = True) -> bool:
-    """Pin a message and record the action in the pin-audit trail.
+    """Pin a message the bot sent, and remember it as the bot's pin.
 
-    Pinning needs no registry guard - pinning a message the bot didn't
-    send is harmless (it doesn't remove anyone's content). But we still
-    log *what* the bot pins, because a pin recorded here that later
-    turns out to be a human's message is the smoking gun for how a
-    non-bot ID could ever enter a ``pin_id`` state field (and thus the
-    registry via backfill). ``post_fn`` is ``telegram._post``, passed in
-    to avoid a circular import. Returns True on Telegram acceptance.
+    Refused (False, no request, alerted) for a message the bot did not
+    send: that id would join ``posting.bot_pins`` and the bot could later
+    unpin a person's message. ``post_fn`` is ``telegram._post``.
     """
+    if not is_bot_sent_in(chat_id, message_id):
+        print(f"[pin_message] REFUSED chat={chat_id} mid={message_id}: "
+              f"the bot only pins messages it sent")
+        record_action("pin", chat_id, message_id, ok=False,
+                      refused=True, bot_owned=False)
+        return False
     ok = post_fn("pinChatMessage", {
         "chat_id": chat_id, "message_id": message_id,
         "disable_notification": disable_notification,
     }, "pin_message") is not None
-    # Pin is unguarded, so record whether the pinned id is the bot's own.
-    # bot_owned=False here would mean the bot pinned a message it never
-    # sent - the exact anomaly the non-bot alert exists to catch.
-    record_action("pin", chat_id, message_id, ok=ok,
-                  bot_owned=is_bot_sent_in(chat_id, message_id))
+    record_action("pin", chat_id, message_id, ok=ok, bot_owned=True)
+    if ok:
+        bot_pins.record_pinned(chat_id, message_id)
     return ok

@@ -62,6 +62,9 @@ _pa._store = _TEST_STORE
 # human_pins (2026-12-01) is read by every guarded unpin/delete.
 from posting import human_pins as _hp  # noqa: E402
 _hp._store = _TEST_STORE
+# bot_pins (2026-12-01): the ids the bot pinned, read by every guarded unpin.
+from posting import bot_pins as _bp  # noqa: E402
+_bp._store = _TEST_STORE
 # stuck_deletes, added 2026-08-16. Before that date a delete Telegram
 # refused wrote nothing anywhere, so no test could leak through this path
 # - the write did not exist. Making the failure real made it leakable: the

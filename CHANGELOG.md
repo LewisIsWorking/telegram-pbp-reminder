@@ -17,6 +17,8 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 **The bot no longer takes away your pins.** If you pin one of the bot's own messages (a queue post, a poll, a map), the bot now remembers that you pinned it and will never unpin or delete it, so your pin stays. Before, the bot tidied away its old messages and the pin went with them. This works for pins made from now on.
 
+**Pins are locked down further.** The bot now only pins messages it sent itself, and only ever unpins a pin it made itself, so it can never take down a pin someone else put up. If something ever made it try to unpin many messages at once, it stops after 20 in one go and warns the GM.
+
 ---
 
 ## [4.92.0] - 2026-12-01
