@@ -1,16 +1,6 @@
 {
   "pid": "52083",
-  "unreplied": [
-    {
-      "message_id": 193589,
-      "thread_id": 52083,
-      "user_id": "8097377199",
-      "user_name": "Terra",
-      "time": "2026-11-30T11:36:02+00:00",
-      "preview": "\"I...feel something\" i said feeling the laser pistol hidden in my hip as a familiar weapon",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -498,7 +488,9 @@
     "msg:192782",
     "2026-11-24 14:40:36",
     "msg:192814",
-    "2026-11-24 18:49:28"
+    "2026-11-24 18:49:28",
+    "msg:193589",
+    "2026-11-30 11:36:02"
   ],
   "reply_log": [
     {
@@ -2719,19 +2711,26 @@
       "player": "Salaezar",
       "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard yo",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-01T22:41:01+00:00",
+      "pid": "52083",
+      "msg_id": "193589",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "\"I...feel something\" i said feeling the laser pistol hidden in my hip as a famil",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-11-30 11:36:02",
-      "msg_ids": [
-        193757
-      ],
-      "last_posted_at": "2026-12-01T02:49:28.443564+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-11-24T05:40:00.142823+00:00"
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194033,
+      "caught_up_at": "2026-12-01T22:43:19.234398+00:00"
     },
     "145045": {
       "msg_ids": [],

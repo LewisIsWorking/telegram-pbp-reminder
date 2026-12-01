@@ -121,16 +121,6 @@
       "last_post_time": "2026-11-24T11:30:01+00:00",
       "last_warned_week": 1
     },
-    "25059:8255519522": {
-      "user_id": "8255519522",
-      "first_name": "Theaitetos",
-      "last_name": "",
-      "username": "Theaitetus",
-      "campaign_name": "Doomsday Funtime",
-      "pbp_topic_id": "25059",
-      "last_post_time": "2026-11-03T22:23:50+00:00",
-      "last_warned_week": 3
-    },
     "25059:6482311444": {
       "user_id": "6482311444",
       "first_name": "Moss",
@@ -760,6 +750,12 @@
       "first_name": "Buffet",
       "username": "buffetraider",
       "campaign_name": "Kibwe"
+    },
+    "25059:8255519522": {
+      "removed_at": "2026-12-01T22:43:19.234398+00:00",
+      "first_name": "Theaitetos",
+      "username": "Theaitetus",
+      "campaign_name": "Doomsday Funtime"
     }
   },
   "left_notices": {},
@@ -886,7 +882,7 @@
       },
       "1698524397": {
         "id": 0,
-        "name": "GM",
+        "name": "Path",
         "joined": "2026-03-29T16:09:32.414530+00:00"
       },
       "5443237599": {
@@ -2557,6 +2553,14 @@
       "name": "Buffet",
       "username": "buffetraider",
       "at": "2026-11-30T23:43:28.414688+00:00"
+    },
+    {
+      "event": "leave",
+      "pid": "25059",
+      "user_id": "8255519522",
+      "name": "Theaitetos",
+      "username": "Theaitetus",
+      "at": "2026-12-01T22:43:19.924219+00:00"
     }
   ],
   "player_boons": {
@@ -3297,10 +3301,6 @@
   },
   "gm_queue_size_log": [
     [
-      "2026-11-29T22:43:16.129487+00:00",
-      23
-    ],
-    [
       "2026-11-29T23:13:25.612428+00:00",
       23
     ],
@@ -3903,6 +3903,14 @@
     [
       "2026-12-01T22:13:24.879094+00:00",
       5
+    ],
+    [
+      "2026-12-01T22:43:19.234398+00:00",
+      4
+    ],
+    [
+      "2026-12-01T22:44:34.673769+00:00",
+      4
     ]
   ]
 }
