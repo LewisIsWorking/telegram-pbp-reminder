@@ -9,15 +9,6 @@
       "time": "2026-12-02T07:15:48+00:00",
       "preview": "Arktos' body language seems to show some kind of sorrow at the news, though it's hard to recognize if you aren't too familiar with Barathu.",
       "media_group_id": null
-    },
-    {
-      "message_id": 194115,
-      "thread_id": 107171,
-      "user_id": "8117756377",
-      "user_name": "Laetheron",
-      "time": "2026-12-02T07:17:15+00:00",
-      "preview": "With swift movements, they log the professor's last words and mission into their datapad, and start floating to a standing position, \"Well. The hunt begins.\"",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -540,7 +531,9 @@
     "msg:193902",
     "2026-12-01 09:27:58",
     "msg:193904",
-    "2026-12-01 09:35:59"
+    "2026-12-01 09:35:59",
+    "msg:194115",
+    "2026-12-02 07:17:15"
   ],
   "reply_log": [
     {
@@ -2940,17 +2933,26 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-02T10:45:10+00:00",
+      "pid": "107171",
+      "msg_id": "194115",
+      "thread_id": 107171,
+      "player": "Laetheron",
+      "preview": "With swift movements, they log the professor's last words and mission into their",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-12-02 07:15:48|2026-12-02 07:17:15",
+      "fingerprint": "2026-12-02 07:15:48",
       "msg_ids": [
-        194119
+        194135
       ],
-      "last_posted_at": "2026-12-02T07:43:32.033987+00:00",
+      "last_posted_at": "2026-12-02T10:47:33.974906+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-01T08:13:21.111548+00:00"
@@ -2965,7 +2967,6 @@
     }
   },
   "probed": {
-    "194114": "2026-12-02T07:43:23.944130+00:00",
-    "194115": "2026-12-02T07:43:23.944130+00:00"
+    "194114": "2026-12-02T07:43:23.944130+00:00"
   }
 }
