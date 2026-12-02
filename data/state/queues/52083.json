@@ -1,6 +1,16 @@
 {
   "pid": "52083",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 194162,
+      "thread_id": 52083,
+      "user_id": "8097377199",
+      "user_name": "Terra",
+      "time": "2026-12-02T13:27:27+00:00",
+      "preview": "\"I...yes yes, Forgive me, instinct I guess\" lai nods at the new addition to the team, *guess there are two newcomers now,* lai thoughts to himself and turns around watching the door again",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -2726,10 +2736,12 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 194033,
+      "fingerprint": "2026-12-02 13:27:27",
+      "msg_ids": [
+        194163
+      ],
+      "last_posted_at": "2026-12-02T13:43:25.213568+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-01T22:43:19.234398+00:00"
     },
     "145045": {
@@ -2747,6 +2759,6 @@
     }
   },
   "probed": {
-    "193589": "2026-12-01T18:43:30.397260+00:00"
+    "194162": "2026-12-02T13:43:18.601703+00:00"
   }
 }
