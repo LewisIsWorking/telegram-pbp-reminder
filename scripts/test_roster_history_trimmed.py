@@ -60,3 +60,13 @@ def test_lines_stay_in_date_order_across_people():
     ])
     assert [l.split()[0] for l in lines] == ["2026-01-01", "2026-02-01",
                                             "2026-04-01"]
+
+
+def test_old_entry_without_user_id_joins_the_same_person():
+    lines = _render([
+        _ev("leave", "", "Dal", "2026-08-31"),
+        _ev("join", "D", "Dal", "2026-09-05"),
+        _ev("leave", "D", "Dal", "2026-10-03"),
+    ])
+    assert lines == ["  2026-09-05 ➕ joined Dal",
+                     "  2026-10-03 ➖ left Dal"]

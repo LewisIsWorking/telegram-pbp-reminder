@@ -69,10 +69,15 @@ def _first_join_last_leave(events: list[dict]) -> list[dict]:
     nothing. A person is keyed by user_id, falling back to name for old
     entries that have none.
     """
+    # An old entry with no user_id still belongs to the same person as a
+    # later entry under the same name that has one.
+    uid_by_name = {e.get("name"): str(e["user_id"])
+                   for e in events if e.get("user_id")}
     first_join: dict[str, dict] = {}
     last_leave: dict[str, dict] = {}
     for e in events:
-        key = str(e.get("user_id") or e.get("name") or "?")
+        name = e.get("name")
+        key = str(e.get("user_id") or uid_by_name.get(name) or name or "?")
         at = e.get("at", "")
         if e.get("event") == "join":
             if key not in first_join or at < first_join[key].get("at", ""):
