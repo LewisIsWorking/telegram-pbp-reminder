@@ -61,6 +61,27 @@ def build_roster_overview(config: dict, state: dict, now: datetime | None = None
     return "\n".join(lines)
 
 
+def _first_join_last_leave(events: list[dict]) -> list[dict]:
+    """Keep each person's FIRST join and MOST RECENT leave, nothing else.
+
+    Lewis asked for this on 2026-12-02: the C01 history had grown to 17
+    lines of leave/rejoin churn, and the in-between events tell the GM
+    nothing. A person is keyed by user_id, falling back to name for old
+    entries that have none.
+    """
+    first_join: dict[str, dict] = {}
+    last_leave: dict[str, dict] = {}
+    for e in events:
+        key = str(e.get("user_id") or e.get("name") or "?")
+        at = e.get("at", "")
+        if e.get("event") == "join":
+            if key not in first_join or at < first_join[key].get("at", ""):
+                first_join[key] = e
+        elif key not in last_leave or at >= last_leave[key].get("at", ""):
+            last_leave[key] = e
+    return [*first_join.values(), *last_leave.values()]
+
+
 def build_roster_campaign(pair: dict, config: dict, state: dict,
                           now: datetime | None = None) -> str:
     code = pair.get("code", "")
@@ -102,7 +123,8 @@ def build_roster_campaign(pair: dict, config: dict, state: dict,
                                  _section("Perm", perm)) if s]
     roster_text = "\n".join(roster_blocks) or "Current:\n  (none)"
 
-    history = [e for e in state.get("player_history", []) if e.get("pid") == pid]
+    history = _first_join_last_leave(
+        [e for e in state.get("player_history", []) if e.get("pid") == pid])
     if history:
         hist_lines = []
         for e in sorted(history, key=lambda e: e.get("at", "")):
