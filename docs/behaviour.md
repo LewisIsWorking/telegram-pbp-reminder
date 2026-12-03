@@ -140,6 +140,16 @@ suspended until `/resume`.
 
 ---
 
+## Default Token Nudge
+
+Added in 4.96.0 (`scripts/players/token_nudge.py`). Once a day per campaign the bot reads the active Foundry scene from the COO server (`api/pathwars/scene/{code}`, as `/map`). Party tokens whose art is a default (`icons/svg/mystery-man.svg`, any `/default-icons/` path, any `icons/svg/` icon, or none) are listed in one message in the campaign's chat topic, each with its player's @username (or a mention by id) when the bot can match the token to a character. Tokenizer is the fix: open the character sheet in Foundry and click the portrait.
+
+| Setting | Value |
+|---------|-------|
+| Scene read | at most once every 24h per campaign (`token_nudges[pid].scanned`) |
+| Re-naming a character | every 3 days while the token stays default; dropped once it has art |
+| Off for a campaign | `combat` or `token_nudge` in `disabled_features` |
+
 ## GM Queue Nudge
 
 A separate gentler nudge (distinct from the full queue reminder) is sent

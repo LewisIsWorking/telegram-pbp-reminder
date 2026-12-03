@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.96.0] - 2026-12-03
+
+### Added
+
+**The bot names players whose Foundry character still has the default token.** Once a day it reads each campaign's active Foundry scene (the same view `/map` draws). Every party token there with default art (Foundry's hooded mystery man or a system's default icon) is listed in ONE message in that campaign's chat topic, with the player's @username (or a mention by id when they have none), and how to fix it: open the character sheet and click the portrait to use Tokenizer. A character is named again every 3 days until the token has art, then dropped. Campaigns with combat off are skipped, and `token_nudge` in `disabled_features` turns it off for one campaign. Only tokens on the active scene are checked; hidden tokens never leave the server.
+
 ## [4.95.2] - 2026-12-03
 
 ### Fixed

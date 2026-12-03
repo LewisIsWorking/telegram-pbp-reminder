@@ -69,6 +69,7 @@ _EVENT_DRIVEN = {
     "Foundry inventories": "saves each campaign's daily inventory snapshot for the wiki when the server has a new one; posts nothing",
     "Combat pings": "fires when a combat turn passes COMBAT_PING_HOURS",
     "Turn digest": "fires when a combat turn passes TURN_DIGEST_HOURS, at most once a day",
+    "Token nudge": "fires when a party token on a campaign's Foundry scene has default art; each scene read at most once a day",
     "Archive": "fires on the first tick of a new ISO week, at no set hour",
     "Conversation dying": "fires when a thread's gap crosses the threshold",
     "Timer expiry": "fires when a GM-set timer runs out",
