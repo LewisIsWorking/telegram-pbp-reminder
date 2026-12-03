@@ -227,6 +227,17 @@ jobs:
           QUEUE_REFIRE_RUN: ${{ inputs.refire }}
         run: cd scripts && python checker.py
 
+      # Lewis, 2026-12-03: cloud Claude drafts could not see players' roll
+      # screenshots (the transcript only says *[image]*). This saves each
+      # tagged image to data/media/<campaign>/<msg_id>.<ext> so anything
+      # reading the repo can open it. Never fails the run.
+      - name: Save posted images
+        if: steps.preflight.outputs.halt != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python scripts/save_media.py
+
       - name: Alert on delete refusals
         if: steps.preflight.outputs.halt != 'true'
         env:
@@ -330,6 +341,14 @@ jobs:
           GIST_ID: ${{ secrets.GIST_ID }}
           QUEUE_REFIRE_RUN: ${{ inputs.refire }}
         run: cd scripts && python checker.py --queue-only
+
+      # Same as the full run, so an image is readable within ~30 min.
+      - name: Save posted images
+        if: steps.preflight.outputs.halt != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python scripts/save_media.py
 
       - name: Commit data (archive + transcripts + state)
         run: |
