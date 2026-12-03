@@ -109,6 +109,13 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
                 process_reaction(update, config, state, maps)
                 continue
 
+            # 👋 2026-11-29: a joiner with no username is asked to set one, once (players/username_ask.py).
+            if update.get("chat_member") or (msg and msg.get("new_chat_members")):
+                from players.username_ask import on_join
+                on_join(update, config, state)
+                if msg and msg.get("new_chat_members"):
+                    continue  # a join is not a post: on_join already sent the one welcome
+
             # 🚪 2026-11-20: a player left the group; tell the campaigns they play in (players/left_notice.py).
             if update.get("chat_member") or (msg and msg.get("left_chat_member")):
                 from players.left_notice import on_telegram_leave
@@ -116,6 +123,12 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
                 continue
 
             if not msg:
+                continue
+
+            # 📌 2026-12-01: a person pinned something. Remember it so the bot
+            # never unpins or deletes it (posting/human_pins.py). Not a post.
+            from posting.human_pins import record_from_update
+            if record_from_update(msg):
                 continue
 
             # Bot topic (main group only)
@@ -129,6 +142,10 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
                 handle_bot_topic_cmd(msg, config, state, maps, group_id, bot_topic,
                                      _READ_CMDS, _HANDLERS)
                 continue
+
+            # 📘 2026-11-26: "how do I dual class?" gets the wiki guide (players/dual_class_help.py).
+            from players.dual_class_help import maybe_answer as _dual_class_help
+            _dual_class_help(msg, config, state)
 
             parsed = parse_message(msg, maps)
             if not parsed:

@@ -1,43 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 190791,
-      "thread_id": 66154,
-      "user_id": "7437909735",
-      "user_name": "Loren",
-      "time": "2026-11-18T23:56:17+00:00",
-      "preview": "Miracle Max looks down at Jorrik's outstretched palm, then fishes a silver piece from his purse and places it in the waiting hand.\n\n\"Well, I can't fault a man for charging for his services. Information is a valuable commodity, after all.\"\n\nHe gives his backpack a fond pat.\n\n\"Medicine, indeed. Remedies, tonics, experimental concoctions. A little something for whatever happens to ail you. You'd be surprised what a good potion can do. Sometimes even the mostly dead can make a comeback.\"\n\nHis eyes d",
-      "media_group_id": null
-    },
-    {
-      "message_id": 190841,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-11-19T03:26:05+00:00",
-      "preview": "Rin looks up for a moment, then shoots his gaze away before eye contact tingles the back of Davy's mind. \n\n\"He's got a lot of strong opinions. Mostly about food, generally about people who make mistakes because they've haven't thought things through because they don't have the... uh...\"\n\nHis voice trails off, before it's interrupted by Shadow's head popping out from the ground.\n\n\"He means stupid people,\" said Shadow, grinning with pearly white 'teeth'.\n\"Shadow, that's rude!\" retorted Rin, poutin",
-      "media_group_id": null
-    },
-    {
-      "message_id": 191838,
-      "thread_id": 66154,
-      "user_id": "8525518483",
-      "user_name": "Fuzzy",
-      "time": "2026-11-23T01:38:32+00:00",
-      "preview": "\"...man, paperwork to transfer ownership is such a DRAAAAG. Well, at least I'll get paid for the bar in... Uhh... 5 years or so. Yay. Bureaucracy.\"",
-      "media_group_id": null
-    },
-    {
-      "message_id": 191839,
-      "thread_id": 66154,
-      "user_id": "8525518483",
-      "user_name": "Fuzzy",
-      "time": "2026-11-23T01:39:07+00:00",
-      "preview": "\"I think this boredom took 5 years off my life.\"",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -369,7 +332,25 @@
     "msg:190507",
     "2026-11-17 20:50:25",
     "msg:190559",
-    "2026-11-18 04:58:31"
+    "2026-11-18 04:58:31",
+    "msg:190791",
+    "2026-11-18 23:56:17",
+    "msg:190841",
+    "2026-11-19 03:26:05",
+    "msg:191838",
+    "2026-11-23 01:38:32",
+    "msg:191839",
+    "2026-11-23 01:39:07",
+    "msg:192685",
+    "2026-11-24 06:39:26",
+    "msg:192790",
+    "2026-11-24 15:52:09",
+    "msg:192936",
+    "2026-11-25 14:32:06",
+    "msg:193850",
+    "2026-12-01 04:17:39",
+    "msg:194004",
+    "2026-12-01 20:03:15"
   ],
   "reply_log": [
     {
@@ -1886,26 +1867,102 @@
       "player": "Alastair",
       "preview": "Rin lowers his head. \"I'm sorry, I'll try to do better next time,\" he apologises",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-24T04:00:35+00:00",
+      "pid": "66154",
+      "msg_id": "190791",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Miracle Max looks down at Jorrik's outstretched palm, then fishes a silver piece",
+      "via": "reply"
+    },
+    {
+      "t": "2026-11-24T04:12:58+00:00",
+      "pid": "66154",
+      "msg_id": "190841",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "Rin looks up for a moment, then shoots his gaze away before eye contact tingles ",
+      "via": "reply"
+    },
+    {
+      "t": "2026-11-24T04:55:09+00:00",
+      "pid": "66154",
+      "msg_id": "191838",
+      "thread_id": 66154,
+      "player": "Fuzzy",
+      "preview": "\"...man, paperwork to transfer ownership is such a DRAAAAG. Well, at least I'll ",
+      "via": "reply"
+    },
+    {
+      "t": "2026-11-24T04:55:34+00:00",
+      "pid": "66154",
+      "msg_id": "191839",
+      "thread_id": 66154,
+      "player": "Fuzzy",
+      "preview": "\"I think this boredom took 5 years off my life.\"",
+      "via": "reply"
+    },
+    {
+      "t": "2026-11-30T08:23:13+00:00",
+      "pid": "66154",
+      "msg_id": "192685",
+      "thread_id": 66154,
+      "player": "Fuzzy",
+      "preview": "Her own bar that was her livelihood before deciding to change career to adventur",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:29:39+00:00",
+      "pid": "66154",
+      "msg_id": "192790",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "\"Grudge made it clear that everything stays in the bag.  And being pirates doesn",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T03:20:14+00:00",
+      "pid": "66154",
+      "msg_id": "192936",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "\"Can I... stay outside?\" asks Rin.\n\n\"What little Rin is saying is that he doesn'",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T23:39:47+00:00",
+      "pid": "66154",
+      "msg_id": "193850",
+      "thread_id": 66154,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:10:58+00:00",
+      "pid": "66154",
+      "msg_id": "194004",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Miracle Max notices the woman's attention settle on him. He pauses for just a mo",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-11-18 23:56:17|2026-11-19 03:26:05|2026-11-23 01:38:32|2026-11-23 01:39:07",
-      "msg_ids": [
-        191846
-      ],
-      "last_posted_at": "2026-11-23T01:40:19.898346+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194382,
       "pending_delete": [],
-      "caught_up_at": "2026-11-18T23:02:12.458558+00:00"
+      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
-    "190791": "2026-11-22T22:13:23.063754+00:00",
-    "190841": "2026-11-23T01:40:07.687768+00:00",
-    "191838": "2026-11-23T01:40:07.687768+00:00",
-    "191839": "2026-11-23T01:40:07.687768+00:00"
+    "194004": "2026-12-03T03:13:28.002271+00:00"
   }
 }

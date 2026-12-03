@@ -35,6 +35,9 @@ PARTITIONS: dict[str, list[str]] = {
         # and repost: the hourly-repost bug back again, with all the unit
         # tests passing because they never save.
         "gm_queue_texts",
+        # 👀/✍ the bot has set on each queued post (scheduled/queue_reactions.py).
+        # Undeclared, every run would re-send every reaction.
+        "queue_reactions",
         # Consecutive quick queue re-checks (scheduled/queue_refire.py). Must be
         # declared: an undeclared key is discarded on save, the chain would
         # never count past 1, and MAX_CHAIN would never stop anything.
@@ -143,6 +146,10 @@ PARTITIONS: dict[str, list[str]] = {
         # Added 2026-10-08: when each unlinked player was last told to link
         # COO (players/coo_link.py). Undeclared, every post would nudge again.
         "coo_link_nudges",
+        # Added 2026-11-26: when the dual class guide was last sent per
+        # topic and per player (players/dual_class_help.py). Undeclared,
+        # the cooldown would be forgotten and every ask answered.
+        "dual_class_help",
     ],
 }
 
