@@ -78,6 +78,11 @@ AUX_FILES = (
                    "messages. Owner: posting.human_pins. safe_delete "
                    "never unpins or deletes these. Optional - absent "
                    "until someone pins."),
+    ("bot_pins", "Message ids the bot pinned itself, per chat (at most "
+                 "500 each), so it only ever unpins its own pins. Owner: "
+                 "posting.bot_pins; seeded once from pin_audit_log, read "
+                 "and written by safe_delete's pin/unpin/delete paths. "
+                 "Optional - absent until the first run after 2026-12-01."),
     ("sent_messages", "Bounded description of what the bot recently sent "
                       "(preview, thread, kind) so a later failure can name "
                       "the message instead of reporting a bare ID. Owner: "

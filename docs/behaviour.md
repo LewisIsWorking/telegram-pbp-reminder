@@ -142,7 +142,7 @@ suspended until `/resume`.
 
 ## Default Token Nudge
 
-Added in 4.96.0 (`scripts/players/token_nudge.py`). Once a day per campaign the bot reads the active Foundry scene from the COO server (`api/pathwars/scene/{code}`, as `/map`). Party tokens whose art is a default (`icons/svg/mystery-man.svg`, any `/default-icons/` path, any `icons/svg/` icon, or none) are listed in one message in the campaign's chat topic, each with its player's @username (or a mention by id) when the bot can match the token to a character. Tokenizer is the fix: open the character sheet in Foundry and click the portrait.
+Added in 4.96.0 (`scripts/players/token_nudge.py`). Once a day per campaign the bot reads the active Foundry scene from the COO server (`api/pathwars/scene/{code}`, as `/map`). Party tokens whose art is a default (`icons/svg/mystery-man.svg`, any `/default-icons/` path, any `icons/svg/` icon, or none) are listed in one message in the campaign's chat topic, each with its player's @username (or a mention by id) when the bot can match the token to a character. Tokenizer 2 (`tokenizer-2`) is the fix: open the character sheet in Foundry and click the portrait.
 
 | Setting | Value |
 |---------|-------|
