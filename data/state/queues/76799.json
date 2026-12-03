@@ -1,16 +1,6 @@
 {
   "pid": "76799",
-  "unreplied": [
-    {
-      "message_id": 194214,
-      "thread_id": 76799,
-      "user_id": "7454623139",
-      "user_name": "Cannon",
-      "time": "2026-12-02T21:24:56+00:00",
-      "preview": "\"Hells.\"\n\nNadya mutters under her breath and checks the fastenings on her alchemy kit. She draws a small vial and hands it to Doopa.\n\n\"You wanna try something, drink this. And stay behind me.\"",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137670",
     "2026-03-16 20:06:25",
@@ -674,7 +664,9 @@
     "msg:194047",
     "2026-12-01 23:03:23",
     "msg:194093",
-    "2026-12-02 00:53:25"
+    "2026-12-02 00:53:25",
+    "msg:194214",
+    "2026-12-02 21:24:56"
   ],
   "reply_log": [
     {
@@ -3705,20 +3697,27 @@
       "player": "Joseph",
       "preview": "Avelik whispers very quietly with much concern drowning his usual tone.\n\n\"They'r",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:50:46+00:00",
+      "pid": "76799",
+      "msg_id": "194214",
+      "thread_id": 76799,
+      "player": "Cannon",
+      "preview": "\"Hells.\"\n\nNadya mutters under her breath and checks the fastenings on her alchem",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "76799": {
-      "fingerprint": "2026-12-02 21:24:56",
-      "msg_ids": [
-        194391
-      ],
-      "last_posted_at": "2026-12-03T08:16:19.949847+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194414,
       "pending_delete": [],
-      "caught_up_at": "2026-12-01T23:02:26.454666+00:00"
+      "caught_up_at": "2026-12-03T08:56:21.113748+00:00"
     },
     "144765": {
       "fingerprint": "",
