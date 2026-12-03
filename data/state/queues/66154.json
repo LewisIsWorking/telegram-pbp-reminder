@@ -1,16 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 194004,
-      "thread_id": 66154,
-      "user_id": "7437909735",
-      "user_name": "Loren",
-      "time": "2026-12-01T20:03:15+00:00",
-      "preview": "Miracle Max notices the woman's attention settle on him. He pauses for just a moment, then gives her a polite, almost genial smile.\nHe lifts his glass slightly in a small toast before turning his attention back to Jorrik.\n\"Well, there's a look that could curdle milk. You suppose I've done something to offend her, or is that just how she says hello?\"\nMax takes a leisurely sip, though his eyes briefly wander back toward the woman.\nInteresting indeed.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -358,7 +348,9 @@
     "msg:192936",
     "2026-11-25 14:32:06",
     "msg:193850",
-    "2026-12-01 04:17:39"
+    "2026-12-01 04:17:39",
+    "msg:194004",
+    "2026-12-01 20:03:15"
   ],
   "reply_log": [
     {
@@ -1947,20 +1939,27 @@
       "player": "Ryo",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:10:58+00:00",
+      "pid": "66154",
+      "msg_id": "194004",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Miracle Max notices the woman's attention settle on him. He pauses for just a mo",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-01 20:03:15",
-      "msg_ids": [
-        194061
-      ],
-      "last_posted_at": "2026-12-01T23:40:54.062753+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194382,
       "pending_delete": [],
-      "caught_up_at": "2026-12-01T03:22:36.623733+00:00"
+      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
