@@ -150,6 +150,9 @@ PARTITIONS: dict[str, list[str]] = {
         # topic and per player (players/dual_class_help.py). Undeclared,
         # the cooldown would be forgotten and every ask answered.
         "dual_class_help",
+        # 🎭 When each campaign's scene was last checked for default tokens, and when each character was last named
+        # (players/token_nudge.py). Undeclared, every run would read every scene and name everyone again.
+        "token_nudges",
     ],
 }
 
@@ -157,7 +160,7 @@ DEFAULT_STATE: dict = {
     "offset": 0, "topics": {}, "last_alerts": {}, "players": {},
     "removed_players": {}, "left_notices": {}, "player_history": [], "message_counts": {}, "last_roster": {},
     "post_timestamps": {}, "last_potw": {}, "last_pace": {},
-    "last_anniversary": {}, "combat": {}, "combat_maps": {}, "pending_potw_boons": {},
+    "last_anniversary": {}, "combat": {}, "combat_maps": {}, "token_nudges": {}, "pending_potw_boons": {},
     "pending_hero_points": {},
     "last_leaderboard": None, "last_recruitment_check": {}, "last_roster_nudge": None, "last_roster_snapshot": None, "gm_escalation": {},
     # Trackers (written by in-game commands)

@@ -10,9 +10,6 @@ Modules: telegram.py (API), state.py (persistence), helpers.py (utilities).
 
 import os
 import sys
-import json
-import re
-import random
 from datetime import datetime, timezone
 
 import helpers
@@ -56,6 +53,7 @@ from scheduled.diagnostic import run_daily_diagnostic
 from scheduled.pin_report import run_daily_pin_digest, alert_non_bot_pin_actions
 from boons.handler import expire_pending_boons
 from scheduled.roster_nudge import post_roster_nudge
+from players.token_nudge import check_default_tokens
 from scheduled.gm_escalation import check_gm_escalation
 from transcript.finalize import update_transcript_index
 
@@ -100,6 +98,7 @@ def _run_checks(config: dict, bot_state: dict, only: tuple = ()) -> None:
         ("Foundry encounters", sync_foundry_encounters),
         ("Foundry inventories", sync_foundry_inventories),
         ("Combat pings", check_combat_turns),
+        ("Token nudge", check_default_tokens),
         ("Turn digest", post_turn_digest),
         ("Leaderboard", post_campaign_leaderboard),
         ("Weekly digest", post_weekly_digest),
