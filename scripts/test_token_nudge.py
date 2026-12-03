@@ -62,7 +62,7 @@ def test_default_party_tokens_are_named_with_their_player():
     assert "Joseph (@joe)" in text
     assert 'Kitt | Ryo (<a href="tg://user?id=8">Ryo</a>)' in text
     assert "Nadya" not in text and "Kobold" not in text
-    assert "Tokenizer 2 opens" in text
+    assert "Set Foundry picture" in text and "tools/pf2e-character-viewer" in text and "Tokenizer 2" in text
 
 
 def test_scene_read_once_a_day_and_named_again_after_three_days():
