@@ -30,6 +30,9 @@ from pathlib import Path
 # Allow-list: files where ``deleteMessage`` may legitimately appear.
 # When adding a new entry, include a short comment explaining why.
 ALLOWED_DELETEMESSAGE_FILES = {
+    # Lists the banned bulk methods, some of whose names contain this one.
+    # Strings only, to test for them; no API call.
+    "scripts/test_no_bulk_pin_removal.py",
     # Documentation / comments only, no API calls
     "scripts/maintenance/purge_gm_queue_history.py",
     "scripts/posting/bot_sent_registry.py",

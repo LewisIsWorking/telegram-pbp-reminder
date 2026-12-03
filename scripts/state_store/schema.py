@@ -73,6 +73,11 @@ AUX_FILES = (
                       "safe_delete's guarded paths; read by humans "
                       "diagnosing a vanished pin. Optional - absent "
                       "until the first pin/unpin/delete."),
+    ("human_pins", "Messages a person pinned (chat, id, thread, who, "
+                   "when), from Telegram's pinned_message service "
+                   "messages. Owner: posting.human_pins. safe_delete "
+                   "never unpins or deletes these. Optional - absent "
+                   "until someone pins."),
     ("sent_messages", "Bounded description of what the bot recently sent "
                       "(preview, thread, kind) so a later failure can name "
                       "the message instead of reporting a bare ID. Owner: "
