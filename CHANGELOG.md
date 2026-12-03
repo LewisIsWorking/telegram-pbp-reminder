@@ -11,7 +11,7 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [4.89.2] - 2026-11-25
+## [4.95.1] - 2026-12-03
 
 ### Fixed
 
@@ -24,6 +24,76 @@ Versioning: [Semantic Versioning](https://semver.org/).
 - `test_known_production_migrations_are_registered` passed only in file order: the registry test fixture left the registry empty after it ran. It now restores the real registrations.
 
 Checked by running the whole suite at 22 faked dates and times (every few hours of a day, month and year ends, 29 February, both clock changes, years ahead) and in 10 random orders. All green.
+
+## [4.95.0] - 2026-12-03
+
+### Added
+
+**The bot answers "how do I dual class?" with the wiki guide.** When a player asks how to dual class in the group (for example "I can't figure out a way to dual class"), the bot replies with a link to the dual class guide on the Path Wars wiki and the short version of the steps. It answers at most once per topic every 6 hours and once per player a day, never answers bots or a message that already mentions the wiki or a guide, and answers an ask from an in-character topic in that campaign's chat topic. The link is `dual_class_guide_url` in config.
+
+## [4.94.1] - 2026-12-03
+
+### Fixed
+
+**The bot no longer takes away your pins.** If you pin one of the bot's own messages (a queue post, a poll, a map), the bot now remembers that you pinned it and will never unpin or delete it, so your pin stays. Before, the bot tidied away its old messages and the pin went with them. This works for pins made from now on.
+
+**Pins are locked down further.** The bot now only pins messages it sent itself, and only ever unpins a pin it made itself, so it can never take down a pin someone else put up. If something ever made it try to unpin many messages at once, it stops after 20 in one go and warns the GM.
+
+---
+
+## [4.94.0] - 2026-12-03
+
+### Added
+
+**Images players post are now saved in the repo.** Each run saves every image from this month's and last month's transcripts to `data/media/<campaign>/<message id>.jpg` (or `.png`), so anything reading the repo, such as a GM drafting a reply, can see a roll screenshot instead of just `[image]`. Message 194236 in Doomsday Funtime becomes `data/media/Doomsday_Funtime/194236.jpg`.
+
+## [4.93.1] - 2026-12-02
+
+### Fixed
+
+**The recruitment advert no longer says "the only campaign below target" when it isn't.** C01 is first in line on its own, so the advert only ever compared it with itself. It now counts every campaign that is short of players: "6 campaigns are below target, and this one is first in line for new players."
+
+## [4.93.0] - 2026-12-02
+
+### Changed
+
+**/roster History is shorter.** Each person now shows at most two lines: the first time they joined and the most recent time they left. The leave-and-rejoin churn in between is gone.
+
+## [4.92.0] - 2026-12-01
+
+### Changed
+
+**The GM queue's 🎯 pick now says why it was picked.** A new "💡 Why" line under the pick names the rule that chose it: the priority rule, the quiet-campaign rule (a campaign nobody is waiting on that has been quiet longer than the oldest reply has waited), the always-first rule, or the oldest-reply rule.
+
+## [4.91.0] - 2026-11-30
+
+### Changed
+
+**No Telegram username? The bot reminds you in your campaign chat.** Each time a player with no username posts in their campaign's RP or combat topic, the bot pings them in that campaign's chat topic with how to set one (Settings -> Account -> Username). A username lets the GM tag you.
+
+## [4.90.3] - 2026-11-30
+
+### Fixed
+
+**👀 reactions no longer vanish.** The bot's check for deleted posts was quietly removing the 👀 from posts waiting for a GM reply. That check now keeps the 👀 in place, so every waiting post shows it.
+
+## [4.90.2] - 2026-11-29
+
+### Fixed
+
+**Missing 👀 reactions come back.** A post waiting for a GM reply could lose its 👀 while the bot still thought it was there. The bot now sets 👀 again every two days on posts still in the queue, so a missing one returns on its own.
+
+## [4.90.1] - 2026-11-29
+
+### Fixed
+
+**New members get one welcome, not two.** A new member who had no username and no linked ComeOnOver account was welcomed twice, once by each bot. They now get a single welcome in Main Chat that covers both: how to set a username, and how to link Telegram to ComeOnOver.
+
+## [4.90.0] - 2026-11-29
+
+### Added
+
+**New members are asked to set a Telegram username.** When someone joins the Path Wars group without a Telegram username, the bot welcomes them by name in Main Chat and shows where to set one (Settings -> Account -> Username), so GMs and the bot can tag them. Each person is asked once. If they post in the group a day or more later and still have none, they get one short reminder, and that is the last.
 
 ## [4.89.0] - 2026-11-23
 

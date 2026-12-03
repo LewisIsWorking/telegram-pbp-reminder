@@ -2,21 +2,21 @@
   "pid": "52083",
   "unreplied": [
     {
-      "message_id": 192782,
+      "message_id": 194162,
       "thread_id": 52083,
       "user_id": "8097377199",
       "user_name": "Terra",
-      "time": "2026-11-24T14:40:36+00:00",
-      "preview": "Lai squints \"what is that?\" He asks feeling the pressure again looking at the human",
+      "time": "2026-12-02T13:27:27+00:00",
+      "preview": "\"I...yes yes, Forgive me, instinct I guess\" lai nods at the new addition to the team, *guess there are two newcomers now,* lai thoughts to himself and turns around watching the door again",
       "media_group_id": null
     },
     {
-      "message_id": 192814,
+      "message_id": 194233,
       "thread_id": 52083,
       "user_id": "8583905719",
       "user_name": "Salaezar",
-      "time": "2026-11-24T18:49:28+00:00",
-      "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard you\u2019re looking for a job. Might have something up your alley. Meet here\u201d and there is a location coordinates for this location below.\n\n\u201cAs you can see I don\u2019t know who sent me. I thought it was one of you, guess not. Not sure who it could be but in my previous line of work the shadows giving the orders never had names, plausible deniability. Services are still available if you need them, I got nothing better to do. Bes",
+      "time": "2026-12-02T23:45:50+00:00",
+      "preview": "\"Sorry for the surprise but I thought you all would have been told about my arrival. Never can find a reliable fixer these days, are they all crap or is it just my luck?\" Detonator adjust his gear. \"Any of you know a dwarven fixer? That what they sounded like.\" he pauses thinking.\n\n\"Most importantly...THANK YOU! For not shooting me, Lai was it. Had enough friendly fire.....\" he trails off with a distant look as if a memory flashed before his eyes for a brief moment.\n\n\"Anyways not sure what we ar",
       "media_group_id": null
     }
   ],
@@ -503,7 +503,13 @@
     "msg:190792",
     "2026-11-18 23:56:26",
     "msg:191050",
-    "2026-11-20 02:33:30"
+    "2026-11-20 02:33:30",
+    "msg:192782",
+    "2026-11-24 14:40:36",
+    "msg:192814",
+    "2026-11-24 18:49:28",
+    "msg:193589",
+    "2026-11-30 11:36:02"
   ],
   "reply_log": [
     {
@@ -2706,19 +2712,46 @@
       "player": "Salaezar",
       "preview": "The group is approached by a human in his late 20's whose eyes seem to show the ",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T09:21:35+00:00",
+      "pid": "52083",
+      "msg_id": "192782",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "Lai squints \"what is that?\" He asks feeling the pressure again looking at the hu",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:46:53+00:00",
+      "pid": "52083",
+      "msg_id": "192814",
+      "thread_id": 52083,
+      "player": "Salaezar",
+      "preview": "Detonator holds out his comm showing a message on the screen, it shows \u201cHeard yo",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T22:41:01+00:00",
+      "pid": "52083",
+      "msg_id": "193589",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "\"I...feel something\" i said feeling the laser pistol hidden in my hip as a famil",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-11-24 14:40:36|2026-11-24 18:49:28",
+      "fingerprint": "2026-12-02 13:27:27|2026-12-02 23:45:50",
       "msg_ids": [
-        192815
+        194240
       ],
-      "last_posted_at": "2026-11-24T18:52:48.928969+00:00",
+      "last_posted_at": "2026-12-03T00:13:45.517113+00:00",
       "caught_up_msg_id": null,
-      "caught_up_at": "2026-11-24T05:40:00.142823+00:00"
+      "caught_up_at": "2026-12-01T22:43:19.234398+00:00"
     },
     "145045": {
       "msg_ids": [],
@@ -2735,7 +2768,7 @@
     }
   },
   "probed": {
-    "192782": "2026-11-25T15:43:26.102830+00:00",
-    "192814": "2026-11-25T19:43:36.107827+00:00"
+    "194162": "2026-12-03T07:43:26.884374+00:00",
+    "194233": "2026-12-03T06:43:27.134707+00:00"
   }
 }

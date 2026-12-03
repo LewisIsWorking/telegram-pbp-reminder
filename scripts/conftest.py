@@ -130,3 +130,11 @@ def tg_mock():
     finally:
         for name, value in saved.items():
             setattr(tg_module, name, value)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_unpin_cap():
+    """Every test starts with an empty per-run unpin cap (posting.bot_pins)."""
+    from posting import bot_pins
+    bot_pins.reset_for_test()
+    yield

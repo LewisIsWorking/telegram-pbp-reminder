@@ -53,7 +53,7 @@ from scheduled.recruit_link import recruit_link
 # file length limit); imported back so every existing caller and patch of
 # ``recruit_focus.pick_recruit_pair`` / ``recruit_tier`` keeps working.
 from scheduled.recruit_pick import (  # noqa: F401
-    _eligible_pairs, _shortfall, pick_recruit_pair, recruit_tier)
+    _eligible_pairs, _short_pairs, _shortfall, pick_recruit_pair, recruit_tier)
 from scheduled.recruit_roster_line import current_players_line
 
 _GATE_HOURS = 24
@@ -120,9 +120,19 @@ def build_recruit_message(config: dict, state: dict) -> tuple[str, dict | None]:
         # "tier" nor the number - only that it is open now.
         lines.append("📌 Now open for new players - the campaigns ahead of "
                      "it are full.")
+    # "Only campaign below target" is checked against EVERY short campaign
+    # that recruits, not just the eligible tier (fixed 2026-12-02: C01 is
+    # alone in its tier, so the old check always said "only" while C06 and
+    # others were short too). Campaigns with recruitment off still don't
+    # count.
+    short_total = len(_short_pairs(config, state))
     if len(eligible) > 1:
         lines.append(f"↗ Know someone? This is the biggest gap of "
                      f"{len(eligible)} campaigns currently recruiting.")
+    elif short_total > 1:
+        lines.append(f"↗ Know someone? {short_total} campaigns are below "
+                     f"target, and this one is first in line for new "
+                     f"players.")
     else:
         lines.append("↗ Know someone? This is the only campaign currently "
                      "below target.")

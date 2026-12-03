@@ -77,9 +77,11 @@ def run_daily_pin_digest(config: dict, state: dict, *,
 def _format_alert(nonbot: list) -> str:
     """Build the real-time non-bot-action warning body."""
     lines = ["🚨 PIN GUARD ALERT",
-             f"The bot acted on {len(nonbot)} message(s) it did NOT send:"]
+             f"{len(nonbot)} pin action(s) need a look (a message the bot "
+             f"did NOT send, or a guard tripped):"]
     for e in nonbot[:20]:
-        lines.append(f"• {e.get('action')} mid={e.get('message_id')} "
+        why = f" ({e['alert']})" if e.get("alert") else ""
+        lines.append(f"• {e.get('action')}{why} mid={e.get('message_id')} "
                      f"chat={e.get('chat_id')} refused={e.get('refused')} "
                      f"@ {str(e.get('timestamp', ''))[:19]} [{e.get('site')}]")
     lines.append("This is the vanishing-pin signal - check pin_audit_log.json.")
@@ -97,7 +99,7 @@ def alert_non_bot_pin_actions(config: dict, state: dict, *,
     if not fresh:
         return
     newest = max(str(e.get("timestamp", "")) for e in fresh)
-    nonbot = [e for e in fresh if pin_audit.is_non_bot(e)]
+    nonbot = [e for e in fresh if pin_audit.is_non_bot(e) or e.get("alert")]
     if nonbot:
         if not tg.send_message(group_id, bot_topic, _format_alert(nonbot)):
             return  # leave marker unmoved so the alert retries next run

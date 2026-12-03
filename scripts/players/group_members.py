@@ -14,7 +14,7 @@ So a post anywhere else in the group now:
 
 from datetime import datetime, timezone
 
-from players import coo_link
+from players import coo_link, username_ask
 
 STATE_KEY = "group_members"
 
@@ -36,6 +36,7 @@ def on_group_post(msg: dict, config: dict, state: dict, maps,
     name = sender.get("first_name", "") or sender.get("username", "") or user_id
     state.setdefault(STATE_KEY, {})[user_id] = {
         "name": name, "username": sender.get("username", ""), "last": when}
+    username_ask.maybe_remind(msg, config, state)  # 👋 one reminder if they were asked and still have none
     text = msg.get("text") or msg.get("caption") or ""
     parsed = {"pid": None, "thread_id": msg.get("message_thread_id"),
               "user_id": user_id, "user_name": name,

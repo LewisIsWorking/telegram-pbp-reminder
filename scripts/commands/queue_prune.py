@@ -41,6 +41,12 @@ def _chat_ids(config: dict) -> dict[str, int]:
             for pid, _c, _n, pair in helpers.iter_campaigns(config)}
 
 
+def _kept_reaction(config: dict) -> str:
+    """The reaction a queued post must keep: the probe writes it (message_probe ⚠️)."""
+    from scheduled.queue_reactions import EYES
+    return EYES if config.get("queue_reactions_enabled", True) else ""
+
+
 def _fresh(stamp: str | None, now: datetime) -> bool:
     """True when an 'exists' answer from ``stamp`` is still trusted."""
     try:
@@ -63,7 +69,8 @@ def drop_deleted(config: dict, state: dict, scanned: dict,
         api = getattr(tg, "TELEGRAM_API", "")
         if not api:
             return scanned
-        probe = lambda chat, mid: message_exists(api, chat, mid)  # noqa: E731
+        keep = _kept_reaction(config)
+        probe = lambda chat, mid: message_exists(api, chat, mid, reaction=keep)  # noqa: E731
     now = now or datetime.now(timezone.utc)
     from commands.queue_io import load, save
     from commands.markdone import _clear_entries

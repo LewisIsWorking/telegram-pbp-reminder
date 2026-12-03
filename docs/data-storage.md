@@ -11,6 +11,7 @@
 | Emergency backup | GitHub Gist `pbp_state.json` | Written every run (read-only fallback) |
 | Legacy state backup | `data/state_backup.json` | Daily snapshot (superseded by state files) |
 | PBP transcripts | `data/pbp_logs/` | Per-campaign monthly markdown files |
+| Posted images | `data/media/<campaign>/<msg_id>.<ext>` | Player/GM images from the transcripts, saved by `scripts/save_media.py` each run (last 2 months; `failed.json` tracks dead file_ids) |
 | Weekly archive | `data/weekly_archive.json` | Leaderboard history |
 | Message ID lookup | `data/message_ids.json` | Backfilled message links |
 

@@ -1,34 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 192685,
-      "thread_id": 66154,
-      "user_id": "8525518483",
-      "user_name": "Fuzzy",
-      "time": "2026-11-24T06:39:26+00:00",
-      "preview": "Her own bar that was her livelihood before deciding to change career to adventuring",
-      "media_group_id": null
-    },
-    {
-      "message_id": 192790,
-      "thread_id": 66154,
-      "user_id": "7437909735",
-      "user_name": "Loren",
-      "time": "2026-11-24T15:52:09+00:00",
-      "preview": "\"Grudge made it clear that everything stays in the bag.  And being pirates doesnt make you a bad lot.  More interesting if you ask me.\"\n\nMiracle Max strokes his beard thoughtfully, glancing once more toward the sailor and then toward the one-eyed woman.\n\n\"Four of them, eh? And not a drop between them. Either they're remarkably disciplined drinkers, or remarkably poor pirates.\"\n\nHe gives Jorrik a knowing smile and settles back in his chair.\n\n\"Well, I suppose I'll keep my eyes open. Funny how the ",
-      "media_group_id": null
-    },
-    {
-      "message_id": 192936,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-11-25T14:32:06+00:00",
-      "preview": "\"Can I... stay outside?\" asks Rin.\n\n\"What little Rin is saying is that he doesn't want to be near the gamblers. Because he feels bad whenever someone loses,\" said the shadow, tossing a coin he somehow acquired from Rin's pockets, \"Even if it's the house.\"\n\nRin nods.\n\n\"And he makes people reconsider their life choices if he hangs out near the bar. And so do I.\" The shadow smirked, and then slipped the coin back into Rin's pockets.\n\n\"I'll... go be in a quiet corner. Maybe where people sit and try ",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -368,7 +340,17 @@
     "msg:191838",
     "2026-11-23 01:38:32",
     "msg:191839",
-    "2026-11-23 01:39:07"
+    "2026-11-23 01:39:07",
+    "msg:192685",
+    "2026-11-24 06:39:26",
+    "msg:192790",
+    "2026-11-24 15:52:09",
+    "msg:192936",
+    "2026-11-25 14:32:06",
+    "msg:193850",
+    "2026-12-01 04:17:39",
+    "msg:194004",
+    "2026-12-01 20:03:15"
   ],
   "reply_log": [
     {
@@ -1921,25 +1903,66 @@
       "player": "Fuzzy",
       "preview": "\"I think this boredom took 5 years off my life.\"",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T08:23:13+00:00",
+      "pid": "66154",
+      "msg_id": "192685",
+      "thread_id": 66154,
+      "player": "Fuzzy",
+      "preview": "Her own bar that was her livelihood before deciding to change career to adventur",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:29:39+00:00",
+      "pid": "66154",
+      "msg_id": "192790",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "\"Grudge made it clear that everything stays in the bag.  And being pirates doesn",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T03:20:14+00:00",
+      "pid": "66154",
+      "msg_id": "192936",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "\"Can I... stay outside?\" asks Rin.\n\n\"What little Rin is saying is that he doesn'",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T23:39:47+00:00",
+      "pid": "66154",
+      "msg_id": "193850",
+      "thread_id": 66154,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:10:58+00:00",
+      "pid": "66154",
+      "msg_id": "194004",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Miracle Max notices the woman's attention settle on him. He pauses for just a mo",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-11-24 06:39:26|2026-11-24 15:52:09|2026-11-25 14:32:06",
-      "msg_ids": [
-        192938
-      ],
-      "last_posted_at": "2026-11-25T14:43:24.357664+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194382,
       "pending_delete": [],
-      "caught_up_at": "2026-11-24T04:57:15.944634+00:00"
+      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
-    "192685": "2026-11-25T19:43:36.107827+00:00",
-    "192790": "2026-11-25T17:43:21.706421+00:00",
-    "192936": "2026-11-25T20:43:22.740854+00:00"
+    "194004": "2026-12-03T03:13:28.002271+00:00"
   }
 }

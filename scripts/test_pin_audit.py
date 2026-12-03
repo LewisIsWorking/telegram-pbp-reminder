@@ -9,6 +9,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from posting import bot_pins as bp
 from posting import bot_sent_registry as reg
 from posting import refusal_log as rl
 from posting import pin_audit as pa
@@ -21,6 +22,7 @@ from state_store import StateStore
 def isolated_store(tmp_path, monkeypatch):
     test_store = StateStore(state_dir=tmp_path)
     monkeypatch.setattr(pa, "_store", test_store)
+    monkeypatch.setattr(bp, "_store", test_store)
     monkeypatch.setattr(reg, "_store", test_store)
     monkeypatch.setattr(rl, "_store", test_store)
     pa.reset_for_test()
@@ -71,6 +73,7 @@ def test_caller_site_skips_wrapper_frames():
 
 
 def test_perform_pin_records_pin_and_returns_ok():
+    reg.record_sent(999)
     post_fn = MagicMock(return_value={"message_id": 999})
     result = perform_pin(555, 999, post_fn)
     assert result is True
@@ -103,6 +106,7 @@ def test_unpin_refused_records_refused_audit_entry():
 
 def test_unpin_performed_records_audit_entry():
     reg.record_sent(7777)
+    bp.record_pinned(555, 7777)
     post_fn = MagicMock(return_value={})
     assert perform_guarded_unpin(555, 7777, post_fn) is True
     e = pa.recent()[-1]
