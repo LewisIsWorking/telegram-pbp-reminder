@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.96.1] - 2026-12-03
+
+### Fixed
+
+**The default-token message names Tokenizer 2**, the module the Foundry worlds have, rather than "Tokenizer".
+
 ## [4.96.0] - 2026-12-03
 
 ### Added

@@ -1,8 +1,8 @@
 """🎭 Ping players whose Foundry character still has the default token (2026-12-03).
 
 Lewis, 2026-12-03, setting up a C04 fight where half the party were the hooded default icon: "Nudge bot needs to start
-pinging people when their token is the default." Players set one in Foundry with Tokenizer (click the portrait on the
-character sheet).
+pinging people when their token is the default." Players set one in Foundry with Tokenizer 2 (module id tokenizer-2,
+on in every world but C10 and the test worlds since 2026-12-03): click the portrait on the character sheet.
 
 How: once a day per campaign, read the campaign's active Foundry scene from the COO server (the same
 ``api/pathwars/scene/{code}`` view /map draws, combat/map_view.py). Every party token on it whose art is a default
@@ -71,7 +71,7 @@ def message_text(code: str, lines: list[str]) -> str:
             "These characters still have the default token in Foundry:\n"
             + "\n".join(f"• {line}" for line in lines)
             + "\n\nPlease give your character a token: in Foundry, open your character sheet and click the portrait. "
-              "Tokenizer opens, so you can upload your art and save it as your token. "
+              "Tokenizer 2 opens, so you can upload your art and save it as your token. "
               "Stuck? Ask in this chat and a GM will help.")
 
 
