@@ -1,6 +1,16 @@
 {
   "pid": "52083",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 194431,
+      "thread_id": 52083,
+      "user_id": "8097377199",
+      "user_name": "Terra",
+      "time": "2026-12-03T12:11:12+00:00",
+      "preview": "\"Our door is closing, if we want to keep our traces to a minimum\"",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -2748,10 +2758,12 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 194427,
+      "fingerprint": "2026-12-03 12:11:12",
+      "msg_ids": [
+        194433
+      ],
+      "last_posted_at": "2026-12-03T12:13:29.825645+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-03T10:13:22.804684+00:00"
     },
     "145045": {
@@ -2769,7 +2781,6 @@
     }
   },
   "probed": {
-    "194162": "2026-12-03T07:43:26.884374+00:00",
-    "194233": "2026-12-03T06:43:27.134707+00:00"
+    "194431": "2026-12-03T12:13:25.825898+00:00"
   }
 }
