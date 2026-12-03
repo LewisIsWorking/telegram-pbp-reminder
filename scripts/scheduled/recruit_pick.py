@@ -59,6 +59,20 @@ def recruit_tier(pair: dict, config: dict) -> int | None:
     return 0
 
 
+def _short_pairs(config: dict, state: dict) -> list[dict]:
+    """Every campaign that recruits at all (any tier) and is below target.
+
+    The advert's "only campaign below target" claim must be checked
+    against THIS list, not the eligible tier. C01 sits alone in tier -2,
+    so its tier always has one member, and on 2026-12-02 the advert told
+    players C01 was the only short campaign while C06 and others were
+    short too, just waiting their turn.
+    """
+    return [pair for pair in config.get("topic_pairs", [])
+            if recruit_tier(pair, config) is not None
+            and _shortfall(pair, state, config)[0] > 0]
+
+
 def _eligible_pairs(config: dict, state: dict) -> list[dict]:
     """Pairs in the lowest tier that still has a shortfall.
 

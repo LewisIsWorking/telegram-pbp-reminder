@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 194236,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-02T23:51:27+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -557,7 +547,11 @@
     "msg:193990",
     "2026-12-01 17:27:35",
     "msg:194225",
-    "2026-12-02 23:11:33"
+    "2026-12-02 23:11:33",
+    "msg:194238",
+    "2026-12-03 00:13:38",
+    "msg:194236",
+    "2026-12-02 23:51:27"
   ],
   "reply_log": [
     {
@@ -3016,6 +3010,24 @@
       "player": "Anthony",
       "preview": "Fuck the letter maker I use recall knowledge(occultism) to figure out how to tur",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:23:03+00:00",
+      "pid": "25059",
+      "msg_id": "194238",
+      "thread_id": "25059",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:00:48+00:00",
+      "pid": "25059",
+      "msg_id": "194236",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3027,13 +3039,11 @@
       "caught_up_at": null
     },
     "22566": {
-      "msg_ids": [
-        194238
-      ],
-      "fingerprint": "2026-12-02 23:51:27",
-      "last_posted_at": "2026-12-03T00:13:38.882062+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 194381,
+      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
