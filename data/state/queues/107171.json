@@ -2,15 +2,6 @@
   "pid": "107171",
   "unreplied": [
     {
-      "message_id": 194114,
-      "thread_id": 107171,
-      "user_id": "8117756377",
-      "user_name": "Laetheron",
-      "time": "2026-12-02T07:15:48+00:00",
-      "preview": "Arktos' body language seems to show some kind of sorrow at the news, though it's hard to recognize if you aren't too familiar with Barathu.",
-      "media_group_id": null
-    },
-    {
       "message_id": 194234,
       "thread_id": 107171,
       "user_id": "8583905719",
@@ -542,7 +533,9 @@
     "msg:193904",
     "2026-12-01 09:35:59",
     "msg:194115",
-    "2026-12-02 07:17:15"
+    "2026-12-02 07:17:15",
+    "msg:194114",
+    "2026-12-02 07:15:48"
   ],
   "reply_log": [
     {
@@ -2951,17 +2944,26 @@
       "player": "Laetheron",
       "preview": "With swift movements, they log the professor's last words and mission into their",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:34:19+00:00",
+      "pid": "107171",
+      "msg_id": "194114",
+      "thread_id": 107171,
+      "player": "Laetheron",
+      "preview": "Arktos' body language seems to show some kind of sorrow at the news, though it's",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-12-02 07:15:48|2026-12-02 23:47:55",
+      "fingerprint": "2026-12-02 23:47:55",
       "msg_ids": [
-        194242
+        194329
       ],
-      "last_posted_at": "2026-12-03T00:13:48.953393+00:00",
+      "last_posted_at": "2026-12-03T07:43:36.398401+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-01T08:13:21.111548+00:00"
@@ -2976,7 +2978,6 @@
     }
   },
   "probed": {
-    "194114": "2026-12-03T02:13:24.056916+00:00",
     "194234": "2026-12-03T06:43:27.134707+00:00"
   }
 }
