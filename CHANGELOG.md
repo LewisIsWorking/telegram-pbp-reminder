@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.93.1] - 2026-12-02
+
+### Fixed
+
+**The recruitment advert no longer says "the only campaign below target" when it isn't.** C01 is first in line on its own, so the advert only ever compared it with itself. It now counts every campaign that is short of players: "6 campaigns are below target, and this one is first in line for new players."
+
 ## [4.93.0] - 2026-12-02
 
 ### Changed
