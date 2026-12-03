@@ -32,6 +32,7 @@ WRITING = "\u270D"
 MAX_CALLS = 20
 MAX_FAILS = 3
 KEEP_DAYS = 30
+REASSERT_DAYS = 2
 PAUSE_SECONDS = 0.5
 
 
@@ -73,6 +74,16 @@ def _wanted(config: dict, tracked: dict, scanned: dict,
     return want
 
 
+def _stale_eyes(rec: dict, now: datetime) -> bool:
+    """👀 not set for REASSERT_DAYS: set it again, as Telegram can drop it while we think it is there.
+
+    Found 2026-11-29: msg 192800 (C09) had no 👀, though Telegram took the call on Nov 24 and the record still said
+    👀. Setting the same reaction again is harmless, so a missing one now comes back within REASSERT_DAYS.
+    """
+    at = rec.get("at")
+    return rec.get("emoji") == EYES and bool(at) and datetime.fromisoformat(at) < now - timedelta(days=REASSERT_DAYS)
+
+
 def sync_queue_reactions(config: dict, state: dict, scanned: dict,
                          now: datetime, *, react=None, replied=replied_set,
                          pause: float = PAUSE_SECONDS) -> int:
@@ -85,7 +96,7 @@ def sync_queue_reactions(config: dict, state: dict, scanned: dict,
     want = _wanted(config, tracked, scanned, replied)
     for key, (chat, mid, pid, emoji) in sorted(want.items(), key=lambda kv: kv[1][1]):
         rec = tracked.get(key, {})
-        if rec.get("emoji") == emoji and key in tracked:
+        if rec.get("emoji") == emoji and key in tracked and not _stale_eyes(rec, now):
             continue
         if rec.get("want") == emoji and rec.get("fails", 0) >= MAX_FAILS:
             continue

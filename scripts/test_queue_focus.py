@@ -108,7 +108,7 @@ def test_message_flags_a_prioritised_pick():
     scanned = {"25059": {"code": "C01", "campaign": "Doomsday Funtime",
                          "entries": [_entry("2026-07-27 10:00:00")]}}
     msg = build_focus_message(_cfg(), scanned, {"25059": 1}, NOW)
-    assert "Prioritised campaign" in msg
+    assert "💡 Why: priority rule" in msg
     assert "C01: Doomsday Funtime" in msg
 
 

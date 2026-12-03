@@ -35,6 +35,7 @@ from datetime import datetime
 from commands.queue_format import age_str, short_preview
 from scheduled.queue_idle_focus import (idle_focus_message, pick_idle_row,
                                       won_on_rank)
+from scheduled.queue_pick_reason import oldest_reply_reason, priority_reply_reason
 from scheduled.queue_always_first import always_first_message, pick_always_first
 from scheduled.queue_oldest_waiting import (  # noqa: F401 (re-exported)
     OLDEST_LABEL, SAME_POST_LINE, campaign_label as _campaign_label,
@@ -144,7 +145,8 @@ def focus_parts(config: dict, scanned: dict, priority_map: dict,
     row = pick_idle_focus(config, state, scanned, priority_map, now)
     if row:
         return (idle_focus_message(row, scanned, pid, now,
-                                   on_rank=won_on_rank(row, priority_map)),
+                                   on_rank=won_on_rank(row, priority_map),
+                                   priority_map=priority_map),
                 row.pid,
                 oldest_waiting_lines(config, scanned, now, silent=silent, focus_pid=row.pid))
 
@@ -158,8 +160,8 @@ def focus_parts(config: dict, scanned: dict, priority_map: dict,
 
     lines = ["━━━━━━━━━━━━━━━━",
              f"🎯 Reply to this next: {_campaign_label(config, data)}"]
-    if pid in priority_map:
-        lines.append("📌 Prioritised campaign, so it jumps the age queue.")
+    lines.append(priority_reply_reason(pid, priority_map) if pid in priority_map
+                 else oldest_reply_reason())
     lines.append(f"⏳ Oldest message waiting {waiting} "
                  f"({count} unreplied in this campaign).")
     lines.append(f"↗ {who}: {preview}")

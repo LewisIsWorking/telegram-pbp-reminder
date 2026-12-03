@@ -127,16 +127,18 @@ class TestTheFocusPick:
     def test_a_silent_campaign_older_than_every_reply_is_next(self):
         msg = self._msg(_config(), _scanned(slow_h=5 * 24), _state(quiet_days=6))
         assert "Post here next" in msg and "C03: Quiet" in msg
+        assert "💡 Why: quiet-campaign rule" in msg
 
     def test_an_older_reply_beats_a_younger_silent_campaign(self):
         msg = self._msg(_config(), _scanned(), _state(quiet_days=6))
         assert "Reply to this next" in msg and "Slow" in msg
+        assert "💡 Why: oldest-reply rule" in msg
 
     def test_a_prioritised_silent_campaign_beats_an_older_unprioritised_reply(self):
         msg = self._msg(_config(quiet_rank=4), _scanned(slow_h=20 * 24), _state(quiet_days=6))
         assert "Post here next" in msg and "C03: Quiet" in msg
-        assert "📌 Prioritised campaign" in msg
-        assert "longer than the oldest reply" not in msg
+        assert "💡 Why: priority rule" in msg
+        assert "quiet-campaign rule" not in msg
 
     def test_an_owed_reply_in_a_higher_ranked_campaign_still_wins(self):
         msg = self._msg(_config(quiet_rank=4, prio_rank=1), _scanned(prio_h=1),

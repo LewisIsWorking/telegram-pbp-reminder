@@ -1248,7 +1248,23 @@
     "msg:191007",
     "2026-11-20 01:00:09",
     "msg:192758",
-    "2026-11-24 11:30:01"
+    "2026-11-24 11:30:01",
+    "msg:193577",
+    "2026-11-30 10:59:04",
+    "msg:193618",
+    "2026-11-30 14:33:40",
+    "msg:193708",
+    "2026-12-01 01:40:13",
+    "msg:193711",
+    "2026-12-01 01:45:57",
+    "msg:194070",
+    "2026-12-02 00:18:36",
+    "msg:194078",
+    "2026-12-02 00:30:24",
+    "msg:194071",
+    "2026-12-02 00:23:24",
+    "msg:194349",
+    "2026-12-03 07:52:31"
   ],
   "reply_log": [
     {
@@ -7017,6 +7033,78 @@
       "player": "Alastair",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-11-30T14:28:29+00:00",
+      "pid": "40585",
+      "msg_id": "193577",
+      "thread_id": 137075,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T00:33:08+00:00",
+      "pid": "40585",
+      "msg_id": "193618",
+      "thread_id": 137075,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T01:59:50+00:00",
+      "pid": "40585",
+      "msg_id": "193708",
+      "thread_id": 137075,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-01T02:20:30+00:00",
+      "pid": "40585",
+      "msg_id": "193711",
+      "thread_id": 40585,
+      "player": "Ryo",
+      "preview": "Undeterred by the magical depths of space around him and its attempts to pull hi",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-02T00:24:20+00:00",
+      "pid": "40585",
+      "msg_id": "194070",
+      "thread_id": 137075,
+      "player": "Buffet",
+      "preview": "Tarsus will move into the room, feeling the distortion at the door. \n(1a stride,",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-02T00:37:24+00:00",
+      "pid": "40585",
+      "msg_id": "194078",
+      "thread_id": 137075,
+      "player": "Buffet",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:07:38+00:00",
+      "pid": "40585",
+      "msg_id": "194071",
+      "thread_id": 40585,
+      "player": "Buffet",
+      "preview": "Tarsus pushes through the distortion in the doorway.\n\"Better not spend any longe",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:53:02+00:00",
+      "pid": "40585",
+      "msg_id": "194349",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -7026,19 +7114,19 @@
       "fingerprint": "",
       "msg_ids": [],
       "last_posted_at": null,
-      "caught_up_msg_id": 193036,
+      "caught_up_msg_id": null,
       "pending_delete": [],
-      "caught_up_at": "2026-11-26T22:13:18.543856+00:00"
+      "caught_up_at": null
     },
     "40585": {
       "fingerprint": "",
       "msg_ids": [],
       "last_posted_at": null,
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "caught_up_msg_id": 194285,
+      "caught_up_at": "2026-12-03T07:13:29.624994+00:00"
     }
   },
   "probed": {
-    "192758": "2026-11-26T19:43:23.797652+00:00"
+    "194071": "2026-12-03T01:43:26.697107+00:00"
   }
 }
