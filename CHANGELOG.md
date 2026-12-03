@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.93.0] - 2026-12-03
+
+### Added
+
+**Images players post are now saved in the repo.** Each run saves every image from this month's and last month's transcripts to `data/media/<campaign>/<message id>.jpg` (or `.png`), so anything reading the repo, such as a GM drafting a reply, can see a roll screenshot instead of just `[image]`. Message 194236 in Doomsday Funtime becomes `data/media/Doomsday_Funtime/194236.jpg`.
+
 ## [4.92.0] - 2026-12-01
 
 ### Changed
