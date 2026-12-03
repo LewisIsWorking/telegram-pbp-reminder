@@ -1,6 +1,16 @@
 {
   "pid": "107171",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 194234,
+      "thread_id": 107171,
+      "user_id": "8583905719",
+      "user_name": "Salaezar",
+      "time": "2026-12-02T23:47:55+00:00",
+      "preview": "Trinity dives for cover, reaching for a weapon.",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -521,7 +531,11 @@
     "msg:193902",
     "2026-12-01 09:27:58",
     "msg:193904",
-    "2026-12-01 09:35:59"
+    "2026-12-01 09:35:59",
+    "msg:194115",
+    "2026-12-02 07:17:15",
+    "msg:194114",
+    "2026-12-02 07:15:48"
   ],
   "reply_log": [
     {
@@ -2921,16 +2935,36 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-02T10:45:10+00:00",
+      "pid": "107171",
+      "msg_id": "194115",
+      "thread_id": 107171,
+      "player": "Laetheron",
+      "preview": "With swift movements, they log the professor's last words and mission into their",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:34:19+00:00",
+      "pid": "107171",
+      "msg_id": "194114",
+      "thread_id": 107171,
+      "player": "Laetheron",
+      "preview": "Arktos' body language seems to show some kind of sorrow at the news, though it's",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 193878,
+      "fingerprint": "2026-12-02 23:47:55",
+      "msg_ids": [
+        194329
+      ],
+      "last_posted_at": "2026-12-03T07:43:36.398401+00:00",
+      "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-01T08:13:21.111548+00:00"
     },
@@ -2944,6 +2978,6 @@
     }
   },
   "probed": {
-    "193823": "2026-12-01T04:04:23.567141+00:00"
+    "194234": "2026-12-03T06:43:27.134707+00:00"
   }
 }
