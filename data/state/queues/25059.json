@@ -545,7 +545,13 @@
     "msg:193981",
     "2026-12-01 17:23:35",
     "msg:193990",
-    "2026-12-01 17:27:35"
+    "2026-12-01 17:27:35",
+    "msg:194225",
+    "2026-12-02 23:11:33",
+    "msg:194238",
+    "2026-12-03 00:13:38",
+    "msg:194236",
+    "2026-12-02 23:51:27"
   ],
   "reply_log": [
     {
@@ -2995,6 +3001,33 @@
       "player": "Anthony",
       "preview": "So another Haunt.",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-02T23:13:17+00:00",
+      "pid": "25059",
+      "msg_id": "194225",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Fuck the letter maker I use recall knowledge(occultism) to figure out how to tur",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T07:23:03+00:00",
+      "pid": "25059",
+      "msg_id": "194238",
+      "thread_id": "25059",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-03T08:00:48+00:00",
+      "pid": "25059",
+      "msg_id": "194236",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3009,12 +3042,11 @@
       "msg_ids": [],
       "fingerprint": "",
       "last_posted_at": null,
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "caught_up_msg_id": 194381,
+      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
-    "190432": "2026-11-17T18:42:50.718723+00:00",
-    "190436": "2026-11-17T18:42:50.718723+00:00"
+    "194236": "2026-12-03T06:43:27.134707+00:00"
   }
 }

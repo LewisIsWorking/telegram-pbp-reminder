@@ -11,7 +11,7 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [4.92.1] - 2026-12-01
+## [4.94.1] - 2026-12-03
 
 ### Fixed
 
@@ -20,6 +20,24 @@ Versioning: [Semantic Versioning](https://semver.org/).
 **Pins are locked down further.** The bot now only pins messages it sent itself, and only ever unpins a pin it made itself, so it can never take down a pin someone else put up. If something ever made it try to unpin many messages at once, it stops after 20 in one go and warns the GM.
 
 ---
+
+## [4.94.0] - 2026-12-03
+
+### Added
+
+**Images players post are now saved in the repo.** Each run saves every image from this month's and last month's transcripts to `data/media/<campaign>/<message id>.jpg` (or `.png`), so anything reading the repo, such as a GM drafting a reply, can see a roll screenshot instead of just `[image]`. Message 194236 in Doomsday Funtime becomes `data/media/Doomsday_Funtime/194236.jpg`.
+
+## [4.93.1] - 2026-12-02
+
+### Fixed
+
+**The recruitment advert no longer says "the only campaign below target" when it isn't.** C01 is first in line on its own, so the advert only ever compared it with itself. It now counts every campaign that is short of players: "6 campaigns are below target, and this one is first in line for new players."
+
+## [4.93.0] - 2026-12-02
+
+### Changed
+
+**/roster History is shorter.** Each person now shows at most two lines: the first time they joined and the most recent time they left. The leave-and-rejoin churn in between is gone.
 
 ## [4.92.0] - 2026-12-01
 
