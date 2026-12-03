@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.93.0] - 2026-12-02
+
+### Changed
+
+**/roster History is shorter.** Each person now shows at most two lines: the first time they joined and the most recent time they left. The leave-and-rejoin churn in between is gone.
+
 ## [4.92.0] - 2026-12-01
 
 ### Changed
