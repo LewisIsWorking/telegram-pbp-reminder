@@ -1,6 +1,16 @@
 {
   "pid": "107171",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 194497,
+      "thread_id": 107171,
+      "user_id": "8583905719",
+      "user_name": "Salaezar",
+      "time": "2026-12-04T03:54:27+00:00",
+      "preview": "Trinity says \"Well don't I have great timing, going from one situation to another. Looks like we got a lead, should we follow it and see where it goes?\"",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -2960,10 +2970,12 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 194380,
+      "fingerprint": "2026-12-04 03:54:27",
+      "msg_ids": [
+        194500
+      ],
+      "last_posted_at": "2026-12-04T04:13:34.368199+00:00",
+      "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     },
@@ -2977,6 +2989,6 @@
     }
   },
   "probed": {
-    "194234": "2026-12-03T06:43:27.134707+00:00"
+    "194497": "2026-12-04T04:13:25.422313+00:00"
   }
 }
