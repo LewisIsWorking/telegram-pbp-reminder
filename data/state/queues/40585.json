@@ -16,15 +16,6 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
-    },
-    {
-      "message_id": 194694,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-05T22:12:53+00:00",
-      "preview": "Daichi enters arcane cascade for his 2nd action.\nAnd takes cover near the door",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1273,7 +1264,11 @@
     "msg:194071",
     "2026-12-02 00:23:24",
     "msg:194349",
-    "2026-12-03 07:52:31"
+    "2026-12-03 07:52:31",
+    "msg:194694",
+    "2026-12-05 22:12:53",
+    "msg:194716",
+    "2026-12-05 22:15:59"
   ],
   "reply_log": [
     {
@@ -7114,20 +7109,36 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-05T22:14:08+00:00",
+      "pid": "40585",
+      "msg_id": "194694",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "Daichi enters arcane cascade for his 2nd action.\nAnd takes cover near the door",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-05T22:17:31+00:00",
+      "pid": "40585",
+      "msg_id": "194716",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-05 22:12:53",
-      "msg_ids": [
-        194703
-      ],
-      "last_posted_at": "2026-12-05T22:13:36.176564+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194725,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2026-12-05T22:21:18.093728+00:00"
     },
     "40585": {
       "fingerprint": "",
