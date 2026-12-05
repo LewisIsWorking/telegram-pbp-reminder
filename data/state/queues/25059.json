@@ -2,24 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 194455,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-03T15:14:15+00:00",
-      "preview": "Alisee will scramble the letters",
-      "media_group_id": null
-    },
-    {
-      "message_id": 194646,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-05T17:39:47+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
       "message_id": 194686,
       "thread_id": 25059,
       "user_id": "9063487705",
@@ -35,6 +17,15 @@
       "user_name": "Theaitetos",
       "time": "2026-12-05T22:01:02+00:00",
       "preview": "Lock us up!",
+      "media_group_id": null
+    },
+    {
+      "message_id": 194733,
+      "thread_id": 22566,
+      "user_id": "6482311444",
+      "user_name": "Moss",
+      "time": "2026-12-05T23:10:02+00:00",
+      "preview": "PROFESSOR HAROLD VERMIN THE LETTER MAKER",
       "media_group_id": null
     }
   ],
@@ -590,7 +581,11 @@
     "msg:194236",
     "2026-12-02 23:51:27",
     "msg:194663",
-    "2026-12-05 20:44:41"
+    "2026-12-05 20:44:41",
+    "msg:194455",
+    "2026-12-03 15:14:15",
+    "msg:194646",
+    "2026-12-05 17:39:47"
   ],
   "reply_log": [
     {
@@ -3076,6 +3071,24 @@
       "player": "Marco",
       "preview": "Vlad and Camilla are standing right in front of the Greywall Prison...\n\nthey her",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-05T23:08:33+00:00",
+      "pid": "25059",
+      "msg_id": "194455",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Alisee will scramble the letters",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-05T23:08:38+00:00",
+      "pid": "25059",
+      "msg_id": "194646",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3091,18 +3104,17 @@
     },
     "22566": {
       "msg_ids": [
-        194648
+        194736
       ],
-      "fingerprint": "2026-12-03 15:14:15|2026-12-05 17:39:47",
-      "last_posted_at": "2026-12-05T17:43:26.058467+00:00",
+      "fingerprint": "2026-12-05 23:10:02",
+      "last_posted_at": "2026-12-05T23:13:29.604298+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
     }
   },
   "probed": {
-    "194455": "2026-12-05T18:43:21.633498+00:00",
-    "194646": "2026-12-05T17:43:20.469992+00:00",
     "194686": "2026-12-05T22:13:23.941344+00:00",
-    "194690": "2026-12-05T22:13:23.941344+00:00"
+    "194690": "2026-12-05T22:13:23.941344+00:00",
+    "194733": "2026-12-05T23:13:24.596528+00:00"
   }
 }
