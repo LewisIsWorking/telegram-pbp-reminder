@@ -1,8 +1,9 @@
 """🎭 Ping players whose Foundry character still has the default token (2026-12-03).
 
 Lewis, 2026-12-03, setting up a C04 fight where half the party were the hooded default icon: "Nudge bot needs to start
-pinging people when their token is the default." Players set one in Foundry with Tokenizer 2 (module id tokenizer-2,
-on in every world but C10 and the test worlds since 2026-12-03): click the portrait on the character sheet.
+pinging people when their token is the default." Players set one in COO's PF2e Character Viewer ("Set Foundry picture",
+2026-12-03: COO makes the portrait and round token and writes them onto their own Foundry character), or in Foundry with
+Tokenizer 2 (module id tokenizer-2): click the portrait on the character sheet.
 
 How: once a day per campaign, read the campaign's active Foundry scene from the COO server (the same
 ``api/pathwars/scene/{code}`` view /map draws, combat/map_view.py). Every party token on it whose art is a default
@@ -25,6 +26,8 @@ STATE_KEY = "token_nudges"
 SCAN_EVERY = timedelta(hours=24)
 REMIND_DAYS = 3
 FEATURE = "token_nudge"
+# 🖼️ Where players set their Foundry picture without Foundry permissions (COO, 2026-12-03).
+VIEWER = "https://comeonover.netlify.app/tools/pf2e-character-viewer"
 _DEFAULT_MARKS = ("mystery-man", "/default-icons/", "icons/svg/")
 
 
@@ -70,8 +73,10 @@ def message_text(code: str, lines: list[str]) -> str:
     return (f"🎭 <b>{html.escape(code)} token check</b>\n"
             "These characters still have the default token in Foundry:\n"
             + "\n".join(f"• {line}" for line in lines)
-            + "\n\nPlease give your character a token: in Foundry, open your character sheet and click the portrait. "
-              "Tokenizer 2 opens, so you can upload your art and save it as your token. "
+            + "\n\nPlease give your character a token: open your character in the "
+              f'<a href="{VIEWER}">PF2e Character Viewer</a> and press "Set Foundry picture" under the portrait. '
+              "One picture becomes your portrait and your round token, no Foundry permissions needed. "
+              "Or, in Foundry, click the portrait on your character sheet to use Tokenizer 2. "
               "Stuck? Ask in this chat and a GM will help.")
 
 
