@@ -20,12 +20,21 @@
       "media_group_id": null
     },
     {
-      "message_id": 194663,
+      "message_id": 194686,
       "thread_id": 25059,
-      "user_id": "932890043",
-      "user_name": "Marco",
-      "time": "2026-12-05T20:44:41+00:00",
-      "preview": "Vlad and Camilla are standing right in front of the Greywall Prison...\n\nthey herd rumours at Tavern in Raven Grow about evil creature hunting the place, and some group of mad adventures making their way in...\n\nsome drunkards ware making bets if they were even making it out alive, chances seamed not in their favor by how the conversation was going...\n\nAfter glaring at the abandoned structure for a bit waiting for anything to happen they decide to make their way in.",
+      "user_id": "9063487705",
+      "user_name": "Rat",
+      "time": "2026-12-05T21:52:14+00:00",
+      "preview": "Yeah",
+      "media_group_id": null
+    },
+    {
+      "message_id": 194690,
+      "thread_id": 25059,
+      "user_id": "8255519522",
+      "user_name": "Theaitetos",
+      "time": "2026-12-05T22:01:02+00:00",
+      "preview": "Lock us up!",
       "media_group_id": null
     }
   ],
@@ -579,7 +588,9 @@
     "msg:194238",
     "2026-12-03 00:13:38",
     "msg:194236",
-    "2026-12-02 23:51:27"
+    "2026-12-02 23:51:27",
+    "msg:194663",
+    "2026-12-05 20:44:41"
   ],
   "reply_log": [
     {
@@ -3056,17 +3067,29 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-05T21:51:45+00:00",
+      "pid": "25059",
+      "msg_id": "194663",
+      "thread_id": 25059,
+      "player": "Marco",
+      "preview": "Vlad and Camilla are standing right in front of the Greywall Prison...\n\nthey her",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-05 20:44:41",
+      "fingerprint": "2026-12-05 21:52:14|2026-12-05 22:01:02",
       "msg_ids": [
-        194673
+        194701
       ],
-      "last_posted_at": "2026-12-05T21:13:22.293662+00:00",
+      "last_posted_at": "2026-12-05T22:13:32.964207+00:00",
       "caught_up_msg_id": null,
-      "caught_up_at": null
+      "caught_up_at": null,
+      "pending_delete": [
+        194673
+      ]
     },
     "22566": {
       "msg_ids": [
@@ -3081,6 +3104,7 @@
   "probed": {
     "194455": "2026-12-05T18:43:21.633498+00:00",
     "194646": "2026-12-05T17:43:20.469992+00:00",
-    "194663": "2026-12-05T21:13:18.016996+00:00"
+    "194686": "2026-12-05T22:13:23.941344+00:00",
+    "194690": "2026-12-05T22:13:23.941344+00:00"
   }
 }

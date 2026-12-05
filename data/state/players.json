@@ -38,8 +38,8 @@
       "username": "MrNegetZ",
       "campaign_name": "Kibwe",
       "pbp_topic_id": "40585",
-      "last_post_time": "2026-11-11T01:16:17+00:00",
-      "last_warned_week": 3
+      "last_post_time": "2026-12-05T22:12:53+00:00",
+      "last_warned_week": 0
     },
     "1242:6464119705": {
       "user_id": "6464119705",
@@ -410,6 +410,26 @@
       "pbp_topic_id": "25059",
       "last_post_time": "2026-12-05T20:44:41+00:00",
       "last_warned_week": 0
+    },
+    "25059:9063487705": {
+      "user_id": "9063487705",
+      "first_name": "Rat",
+      "last_name": "",
+      "username": "TheRatKingest",
+      "campaign_name": "Doomsday Funtime",
+      "pbp_topic_id": "25059",
+      "last_post_time": "2026-12-05T21:52:14+00:00",
+      "last_warned_week": 0
+    },
+    "25059:8255519522": {
+      "user_id": "8255519522",
+      "first_name": "Theaitetos",
+      "last_name": "",
+      "username": "Theaitetus",
+      "campaign_name": "Doomsday Funtime",
+      "pbp_topic_id": "25059",
+      "last_post_time": "2026-12-05T22:01:02+00:00",
+      "last_warned_week": 0
     }
   },
   "removed_players": {
@@ -755,12 +775,6 @@
       "username": "Furryboi34",
       "campaign_name": "Metal City"
     },
-    "25059:8255519522": {
-      "removed_at": "2026-12-01T22:43:19.234398+00:00",
-      "first_name": "Theaitetos",
-      "username": "Theaitetus",
-      "campaign_name": "Doomsday Funtime"
-    },
     "66154:8994358370": {
       "removed_at": "2026-12-02T11:43:22.094276+00:00",
       "first_name": "Peter",
@@ -810,7 +824,7 @@
     "40585": {
       "1698524397": {
         "id": 0,
-        "name": "GM",
+        "name": "Path",
         "joined": "2026-03-26T22:59:46.875788+00:00"
       },
       "7077683276": {
@@ -825,7 +839,7 @@
       },
       "6144366145": {
         "id": 3,
-        "name": "Anthony NegetZ",
+        "name": "Anthony",
         "joined": "2026-03-27T14:23:08.283060+00:00"
       },
       "7863964681": {
@@ -929,7 +943,7 @@
       },
       "1698524397": {
         "id": 0,
-        "name": "GM",
+        "name": "Path",
         "joined": "2026-03-27T17:19:50.742659+00:00"
       },
       "8241117341": {
@@ -996,6 +1010,11 @@
         "id": 14,
         "name": "Marco",
         "joined": "2026-12-05T21:13:18.011410+00:00"
+      },
+      "9063487705": {
+        "id": 15,
+        "name": "Rat",
+        "joined": "2026-12-05T22:13:21.550954+00:00"
       }
     },
     "66154": {
@@ -2615,6 +2634,22 @@
       "name": "Marco",
       "username": "mrc_f00",
       "at": "2026-12-05T21:13:16.683952+00:00"
+    },
+    {
+      "event": "join",
+      "pid": "25059",
+      "user_id": "9063487705",
+      "name": "Rat",
+      "username": "TheRatKingest",
+      "at": "2026-12-05T22:13:21.017686+00:00"
+    },
+    {
+      "event": "join",
+      "pid": "25059",
+      "user_id": "8255519522",
+      "name": "Theaitetos",
+      "username": "Theaitetus",
+      "at": "2026-12-05T22:13:21.551077+00:00"
     }
   ],
   "player_boons": {
@@ -3130,7 +3165,7 @@
     "138025700": {
       "name": "Ryo",
       "username": "RyoYamakawa",
-      "last": "2026-12-05T18:56:53+00:00"
+      "last": "2026-12-05T21:45:37+00:00"
     },
     "7454623139": {
       "name": "Cannon",
@@ -3354,18 +3389,6 @@
     }
   },
   "gm_queue_size_log": [
-    [
-      "2026-12-03T21:43:31.190418+00:00",
-      2
-    ],
-    [
-      "2026-12-03T21:47:08.085898+00:00",
-      2
-    ],
-    [
-      "2026-12-03T22:13:20.911995+00:00",
-      2
-    ],
     [
       "2026-12-03T22:43:27.125763+00:00",
       2
@@ -3761,6 +3784,10 @@
     [
       "2026-12-05T21:43:24.449137+00:00",
       8
+    ],
+    [
+      "2026-12-05T22:13:23.941344+00:00",
+      10
     ]
   ]
 }
