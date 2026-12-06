@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 194733,
-      "thread_id": 22566,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-05T23:10:02+00:00",
-      "preview": "PROFESSOR HAROLD VERMIN THE LETTER MAKER",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -573,7 +563,13 @@
     "msg:194690",
     "2026-12-05 22:01:02",
     "msg:194795",
-    "2026-12-06 03:04:01"
+    "2026-12-06 03:04:01",
+    "msg:194733",
+    "2026-12-05 23:10:02",
+    "msg:194804",
+    "2026-12-06 03:23:33",
+    "msg:194806",
+    "2026-12-06 03:24:00"
   ],
   "reply_log": [
     {
@@ -3104,6 +3100,33 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-06T03:23:20+00:00",
+      "pid": "25059",
+      "msg_id": "194733",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "PROFESSOR HAROLD VERMIN THE LETTER MAKER",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-06T03:23:43+00:00",
+      "pid": "25059",
+      "msg_id": "194804",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Should we farm him on respawn?",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-06T03:27:19+00:00",
+      "pid": "25059",
+      "msg_id": "194806",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Thought so.",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3116,13 +3139,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        194736
-      ],
-      "fingerprint": "2026-12-05 23:10:02",
-      "last_posted_at": "2026-12-05T23:13:29.604298+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 194808,
+      "caught_up_at": "2026-12-06T03:43:18.775693+00:00"
     }
   },
   "probed": {
