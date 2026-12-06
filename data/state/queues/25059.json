@@ -2,24 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 194686,
-      "thread_id": 25059,
-      "user_id": "9063487705",
-      "user_name": "Rat",
-      "time": "2026-12-05T21:52:14+00:00",
-      "preview": "Yeah",
-      "media_group_id": null
-    },
-    {
-      "message_id": 194690,
-      "thread_id": 25059,
-      "user_id": "8255519522",
-      "user_name": "Theaitetos",
-      "time": "2026-12-05T22:01:02+00:00",
-      "preview": "Lock us up!",
-      "media_group_id": null
-    },
-    {
       "message_id": 194733,
       "thread_id": 22566,
       "user_id": "6482311444",
@@ -585,7 +567,11 @@
     "msg:194455",
     "2026-12-03 15:14:15",
     "msg:194646",
-    "2026-12-05 17:39:47"
+    "2026-12-05 17:39:47",
+    "msg:194686",
+    "2026-12-05 21:52:14",
+    "msg:194690",
+    "2026-12-05 22:01:02"
   ],
   "reply_log": [
     {
@@ -3089,17 +3075,33 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-06T02:55:59+00:00",
+      "pid": "25059",
+      "msg_id": "194686",
+      "thread_id": 25059,
+      "player": "Rat",
+      "preview": "Yeah",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-06T02:56:19+00:00",
+      "pid": "25059",
+      "msg_id": "194690",
+      "thread_id": 25059,
+      "player": "Theaitetos",
+      "preview": "Lock us up!",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-05 21:52:14|2026-12-05 22:01:02",
-      "msg_ids": [
-        194701
-      ],
-      "last_posted_at": "2026-12-05T22:13:32.964207+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 194797,
+      "caught_up_at": "2026-12-06T03:13:19.127124+00:00",
       "pending_delete": []
     },
     "22566": {
@@ -3113,8 +3115,6 @@
     }
   },
   "probed": {
-    "194686": "2026-12-05T22:13:23.941344+00:00",
-    "194690": "2026-12-05T22:13:23.941344+00:00",
     "194733": "2026-12-05T23:13:24.596528+00:00"
   }
 }
