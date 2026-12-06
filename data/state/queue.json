@@ -196,8 +196,6 @@
       "2026-10-21T12:57:53.050309+00:00"
     ],
     "40585": [
-      "2026-04-14T21:18:47.710315+00:00",
-      "2026-04-14T21:18:47.718623+00:00",
       "2026-04-14T21:18:47.720255+00:00",
       "2026-04-14T21:18:47.724788+00:00",
       "2026-04-14T21:18:47.727781+00:00",
@@ -695,7 +693,9 @@
       "2026-12-03T08:14:00.353369+00:00",
       "2026-12-05T22:21:16.036935+00:00",
       "2026-12-05T22:21:18.085230+00:00",
-      "2026-12-06T10:43:19.930788+00:00"
+      "2026-12-06T10:43:19.930788+00:00",
+      "2026-12-06T11:43:18.242503+00:00",
+      "2026-12-06T11:43:18.253321+00:00"
     ],
     "107171": [
       "2026-03-21T21:07:13.858338+00:00",
@@ -2224,20 +2224,6 @@
   "queue_archive": [
     {
       "pid": "107171",
-      "time": "2026-11-07T15:48:14.556610+00:00",
-      "player": "Laetheron",
-      "preview": "\"I for one always appreciate another helping hand and mind.\"",
-      "msg_id": "187157"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-11-07T15:56:02.422943+00:00",
-      "player": "Laetheron",
-      "preview": "\"But we've kept the Professor waiting long enough, so let us",
-      "msg_id": "187158"
-    },
-    {
-      "pid": "107171",
       "time": "2026-11-07T16:03:39.441980+00:00",
       "player": "Datfurryboi34",
       "preview": "(Question, Who is in the game and is active? and who is play",
@@ -3621,6 +3607,20 @@
       "player": "Ryo Yamakawa",
       "preview": "First, what did they hit with? Like what was the result?",
       "msg_id": "194946"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-06T11:43:18.242503+00:00",
+      "player": "Ryo",
+      "preview": "[media]",
+      "msg_id": "194954"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-06T11:43:18.253321+00:00",
+      "player": "Ryo",
+      "preview": "Nope, it stays until he lands a hit.",
+      "msg_id": "194959"
     }
   ],
   "pending_potw_boons": {},
