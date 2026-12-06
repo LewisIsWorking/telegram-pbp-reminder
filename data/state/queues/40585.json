@@ -1268,7 +1268,9 @@
     "msg:194694",
     "2026-12-05 22:12:53",
     "msg:194716",
-    "2026-12-05 22:15:59"
+    "2026-12-05 22:15:59",
+    "msg:194946",
+    "2026-12-06 10:41:40"
   ],
   "reply_log": [
     {
@@ -7127,6 +7129,15 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-06T10:43:19.930788+00:00",
+      "pid": "40585",
+      "msg_id": "194946",
+      "thread_id": "40585",
+      "player": "Ryo Yamakawa",
+      "preview": "First, what did they hit with? Like what was the result?",
+      "via": "markdone"
     }
   ],
   "topic_msg_id": null,
@@ -7148,7 +7159,5 @@
       "caught_up_at": null
     }
   },
-  "probed": {
-    "194694": "2026-12-05T22:13:23.941344+00:00"
-  }
+  "probed": {}
 }
