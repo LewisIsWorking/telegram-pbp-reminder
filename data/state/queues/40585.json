@@ -16,24 +16,6 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
-    },
-    {
-      "message_id": 195067,
-      "thread_id": 137075,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-06T16:09:53+00:00",
-      "preview": "[media]",
-      "media_group_id": "14372587146463449"
-    },
-    {
-      "message_id": 195078,
-      "thread_id": 40585,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-06T16:17:57+00:00",
-      "preview": "Leopard glares downwards at the disgusting creature that dared to try and use the voice of someone he cared about against him, his body radiating phantasmal energies as he puts the fear of the spirits into them. Drawing back he swings his flail downward, smashing the side of its face just in time for his shield to crash into it from the other side, nearly sandwiching the creature.",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1292,7 +1274,17 @@
     "msg:194954",
     "2026-12-06 11:16:53",
     "msg:194959",
-    "2026-12-06 11:20:38"
+    "2026-12-06 11:20:38",
+    "msg:195067",
+    "2026-12-06 16:09:53",
+    "msg:195068",
+    "2026-12-06 16:09:54",
+    "msg:195069",
+    "2026-12-06 16:09:55",
+    "msg:195070",
+    "2026-12-06 16:09:56",
+    "msg:195078",
+    "2026-12-06 16:17:57"
   ],
   "reply_log": [
     {
@@ -7178,29 +7170,70 @@
       "player": "Ryo",
       "preview": "Nope, it stays until he lands a hit.",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-07T07:45:59+00:00",
+      "pid": "40585",
+      "msg_id": "195067",
+      "thread_id": 137075,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-07T07:46:16+00:00",
+      "pid": "40585",
+      "msg_id": "195068",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-07T07:46:28+00:00",
+      "pid": "40585",
+      "msg_id": "195069",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-07T07:46:38+00:00",
+      "pid": "40585",
+      "msg_id": "195070",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-07T07:47:35+00:00",
+      "pid": "40585",
+      "msg_id": "195078",
+      "thread_id": 40585,
+      "player": "Ryo",
+      "preview": "Leopard glares downwards at the disgusting creature that dared to try and use th",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-06 16:09:53|2026-12-06 16:09:54|2026-12-06 16:09:55|2026-12-06 16:09:56",
-      "msg_ids": [
-        195072
-      ],
-      "last_posted_at": "2026-12-06T16:13:26.759727+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 195150,
       "pending_delete": [],
-      "caught_up_at": "2026-12-05T22:21:18.093728+00:00"
+      "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
     },
     "40585": {
-      "fingerprint": "2026-12-06 16:17:57",
-      "msg_ids": [
-        195079
-      ],
-      "last_posted_at": "2026-12-06T16:21:14.988804+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 195151,
+      "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
     }
   },
   "probed": {
