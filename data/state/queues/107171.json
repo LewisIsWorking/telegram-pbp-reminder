@@ -1,16 +1,6 @@
 {
   "pid": "107171",
-  "unreplied": [
-    {
-      "message_id": 194546,
-      "thread_id": 107171,
-      "user_id": "8701042661",
-      "user_name": "Diabla \"Bella\" Alzarin",
-      "time": "2026-12-04T21:21:55+00:00",
-      "preview": "The oni stays quiet. From the first moment, there's a shine in the oni's eyes - and a glimmer of hope that quickly gets extinguished. She probably would have reacted like this to /anyone's/ death being spoken of but. . Knowing the deceased definitely makes it sting more.\n\nShe's not great at processing feelings. . !- She doesn't take the time to wipe the tears from her eyes as she stands up and bolts after whatever /that/ was. Violence is a promising distraction from Big Emotions.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:107171",
     "2025-09-04 20:53:13",
@@ -539,7 +529,9 @@
     "msg:194234",
     "2026-12-02 23:47:55",
     "msg:194497",
-    "2026-12-04 03:54:27"
+    "2026-12-04 03:54:27",
+    "msg:194546",
+    "2026-12-04 21:21:55"
   ],
   "reply_log": [
     {
@@ -2975,20 +2967,27 @@
       "player": "Salaezar",
       "preview": "Trinity says \"Well don't I have great timing, going from one situation to anothe",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-07T15:26:13+00:00",
+      "pid": "107171",
+      "msg_id": "194546",
+      "thread_id": 107171,
+      "player": "Diabla \"Bella\" Alzarin",
+      "preview": "The oni stays quiet. From the first moment, there's a shine in the oni's eyes - ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "107171": {
-      "fingerprint": "2026-12-04 21:21:55",
-      "msg_ids": [
-        195198
-      ],
-      "last_posted_at": "2026-12-07T15:13:31.792499+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 195210,
       "pending_delete": [],
-      "caught_up_at": "2026-12-03T08:14:00.878798+00:00"
+      "caught_up_at": "2026-12-07T15:42:31.423692+00:00"
     },
     "142887": {
       "fingerprint": "",
