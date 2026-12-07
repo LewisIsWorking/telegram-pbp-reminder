@@ -3623,7 +3623,34 @@
       "msg_id": "195078"
     }
   ],
-  "pending_potw_boons": {},
+  "pending_potw_boons": {
+    "25059": {
+      "message_id": 195176,
+      "winner_user_id": "6144366145",
+      "campaign_name": "Doomsday Funtime",
+      "boons": [
+        "Your backup torch was stored better than you thought. Lights immediately.",
+        "A letter from home arrives unexpectedly. The timing is perfect.",
+        "A temple acolyte blesses you in passing. It's minor, but genuine.",
+        "+1 circumstance bonus to your next saving throw."
+      ],
+      "base_message": "Player of the Week for Doomsday Funtime: Anthony NegetZ (@MrNegetZ)!\n(2026-11-30 (W49) to 2026-12-07 (W50))\n\n6 posts this week with an average gap of 21.2h between posts. The most consistent driver of the story.",
+      "posted_at": "2026-12-07T09:43:20.597699+00:00"
+    },
+    "40585": {
+      "message_id": 195177,
+      "winner_user_id": "138025700",
+      "campaign_name": "Kibwe",
+      "boons": [
+        "A hidden message in a painting is visible only in candlelight.",
+        "An alchemist gives you a free sample. It's not amazing, but it's not nothing.",
+        "A Keleshite merchant recognizes craftsmanship in your gear and offers a trade.",
+        "+1 circumstance bonus to your next saving throw."
+      ],
+      "base_message": "Player of the Week for Kibwe: Ryo Yamakawa (@RyoYamakawa)!\n(2026-11-30 (W49) to 2026-12-07 (W50))\n\n6 posts this week with an average gap of 29.8h between posts. The most consistent driver of the story.",
+      "posted_at": "2026-12-07T09:43:20.597699+00:00"
+    }
+  },
   "pending_hero_points": {
     "138025700": {
       "name": "Ryo Yamakawa"
