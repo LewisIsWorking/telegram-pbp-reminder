@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.96.2] - 2026-12-08
+
+### Fixed
+
+**Transcripts and the GM queue name each player with their @username**, as "Joseph (@Granoborn)" instead of "Joseph". With only a first name, Avelik's posts read as a different person from @Granoborn, who is the same player. A player with no username keeps their name alone, and a GM keeps their plain name.
+
 ## [4.96.1] - 2026-12-03
 
 ### Fixed

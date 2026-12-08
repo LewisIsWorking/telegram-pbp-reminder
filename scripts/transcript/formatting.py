@@ -74,12 +74,12 @@ def format_log_entry(parsed: dict, gm_ids: set, char_name: str | None = None) ->
     - Mechanical content (rolls, DCs) styled in italics
     """
     ts = parsed["msg_time_iso"][:19].replace("T", " ")  # 2026-02-26 14:30:05
-    name = parsed["user_name"]
-    last = parsed.get("user_last_name", "")
-    if last:
-        name = f"{name} {last}"
-
+    # 🪪 2026-12-08: the @handle too ("Joseph (@Granoborn)"). With only a first name, anyone reading the queue or a
+    #    transcript (a GM, another AI) took "Joseph" for a different person from @Granoborn, who is the same player.
+    #    A GM keeps their plain name, as before.
     is_gm = parsed["user_id"] in gm_ids
+    name = helpers.display_name(parsed["user_name"], "" if is_gm else parsed.get("username", ""),
+                                parsed.get("user_last_name", ""))
     role_tag = " [GM]" if is_gm else ""
     char_tag = f" ({char_name})" if char_name and not is_gm else ""
 
