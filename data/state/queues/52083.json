@@ -1,34 +1,6 @@
 {
   "pid": "52083",
-  "unreplied": [
-    {
-      "message_id": 194431,
-      "thread_id": 52083,
-      "user_id": "8097377199",
-      "user_name": "Terra",
-      "time": "2026-12-03T12:11:12+00:00",
-      "preview": "\"Our door is closing, if we want to keep our traces to a minimum\"",
-      "media_group_id": null
-    },
-    {
-      "message_id": 194496,
-      "thread_id": 52083,
-      "user_id": "8583905719",
-      "user_name": "Salaezar",
-      "time": "2026-12-04T03:51:17+00:00",
-      "preview": "\"You got it, Let's get paid\"",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195046,
-      "thread_id": 52083,
-      "user_id": "1281212645",
-      "user_name": "Felix",
-      "time": "2026-12-06T15:26:25+00:00",
-      "preview": "*you notice a tallish android in medium armor making his way towards the door. He stabs the cleaning drone from behind with an electrified spear. Seeing people already standing outside, he makes himself known*\n\n\"Seems there are other individuals interested in these funds. Don't mind me.\"",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -522,7 +494,13 @@
     "msg:194162",
     "2026-12-02 13:27:27",
     "msg:194233",
-    "2026-12-02 23:45:50"
+    "2026-12-02 23:45:50",
+    "msg:194431",
+    "2026-12-03 12:11:12",
+    "msg:194496",
+    "2026-12-04 03:51:17",
+    "msg:195046",
+    "2026-12-06 15:26:25"
   ],
   "reply_log": [
     {
@@ -2770,19 +2748,44 @@
       "player": "Salaezar",
       "preview": "\"Sorry for the surprise but I thought you all would have been told about my arri",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-08T06:25:23+00:00",
+      "pid": "52083",
+      "msg_id": "194431",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "\"Our door is closing, if we want to keep our traces to a minimum\"",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T06:28:33+00:00",
+      "pid": "52083",
+      "msg_id": "194496",
+      "thread_id": 52083,
+      "player": "Salaezar",
+      "preview": "\"You got it, Let's get paid\"",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T06:30:45+00:00",
+      "pid": "52083",
+      "msg_id": "195046",
+      "thread_id": 52083,
+      "player": "Felix",
+      "preview": "*you notice a tallish android in medium armor making his way towards the door. H",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-12-03 12:11:12|2026-12-04 03:51:17|2026-12-06 15:26:25",
-      "msg_ids": [
-        195281
-      ],
-      "last_posted_at": "2026-12-08T04:13:23.579466+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-03T10:13:22.804684+00:00"
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 195348,
+      "caught_up_at": "2026-12-08T06:34:46.131590+00:00"
     },
     "145045": {
       "msg_ids": [],
