@@ -191,16 +191,6 @@
       "last_post_time": "2026-12-01T03:51:50+00:00",
       "last_warned_week": 1
     },
-    "40585:6023408187": {
-      "user_id": "6023408187",
-      "first_name": "Caelum",
-      "last_name": "(Thi\u00ean)",
-      "username": "Thien_Ming",
-      "campaign_name": "Kibwe",
-      "pbp_topic_id": "40585",
-      "last_post_time": "2026-11-10T16:23:08+00:00",
-      "last_warned_week": 3
-    },
     "52083:138025700": {
       "user_id": "138025700",
       "first_name": "Ryo",
@@ -790,6 +780,12 @@
       "first_name": "Peter",
       "username": "Amazing316",
       "campaign_name": "Riddleport"
+    },
+    "40585:6023408187": {
+      "removed_at": "2026-12-08T16:43:24.953630+00:00",
+      "first_name": "Caelum",
+      "username": "Thien_Ming",
+      "campaign_name": "Kibwe"
     }
   },
   "left_notices": {
@@ -2675,6 +2671,14 @@
       "name": "Felix",
       "username": "FelixCited",
       "at": "2026-12-06T15:43:18.851519+00:00"
+    },
+    {
+      "event": "leave",
+      "pid": "40585",
+      "user_id": "6023408187",
+      "name": "Caelum",
+      "username": "Thien_Ming",
+      "at": "2026-12-08T16:43:26.082871+00:00"
     }
   ],
   "player_boons": {
@@ -3421,14 +3425,6 @@
   },
   "gm_queue_size_log": [
     [
-      "2026-12-06T16:21:09.873903+00:00",
-      11
-    ],
-    [
-      "2026-12-06T16:28:49.653141+00:00",
-      11
-    ],
-    [
       "2026-12-06T17:05:33.111208+00:00",
       11
     ],
@@ -3866,6 +3862,10 @@
     ],
     [
       "2026-12-08T16:13:33.313613+00:00",
+      11
+    ],
+    [
+      "2026-12-08T16:43:24.953630+00:00",
       11
     ]
   ]
