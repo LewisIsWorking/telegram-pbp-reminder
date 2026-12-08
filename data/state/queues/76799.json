@@ -1,16 +1,6 @@
 {
   "pid": "76799",
-  "unreplied": [
-    {
-      "message_id": 195428,
-      "thread_id": 144765,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-08T08:29:10+00:00",
-      "preview": "[media]",
-      "media_group_id": "14373748400990521"
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137670",
     "2026-03-16 20:06:25",
@@ -682,7 +672,17 @@
     "msg:195426",
     "2026-12-08 08:09:20",
     "msg:195431",
-    "2026-12-08 08:29:48"
+    "2026-12-08 08:29:48",
+    "msg:195429",
+    "2026-12-08 08:29:11",
+    "msg:195428",
+    "2026-12-08 08:29:10",
+    "msg:195449",
+    "2026-12-08 08:36:22",
+    "msg:195450",
+    "2026-12-08 08:36:43",
+    "msg:195453",
+    "2026-12-08 08:38:11"
   ],
   "reply_log": [
     {
@@ -3749,6 +3749,51 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-08T08:33:59+00:00",
+      "pid": "76799",
+      "msg_id": "195429",
+      "thread_id": "76799",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T08:34:08+00:00",
+      "pid": "76799",
+      "msg_id": "195428",
+      "thread_id": 144765,
+      "player": "Ryo",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T08:36:51+00:00",
+      "pid": "76799",
+      "msg_id": "195449",
+      "thread_id": 144765,
+      "player": "Ryo",
+      "preview": "It says it right in the text of the spell.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T08:36:54+00:00",
+      "pid": "76799",
+      "msg_id": "195450",
+      "thread_id": 144765,
+      "player": "Ryo",
+      "preview": "Because it is the same as failure but a longer duration.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T08:39:16+00:00",
+      "pid": "76799",
+      "msg_id": "195453",
+      "thread_id": 144765,
+      "player": "Ryo",
+      "preview": "And even success is bad because if they attack we're treated as if having concea",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -3763,14 +3808,12 @@
       "caught_up_at": null
     },
     "144765": {
-      "fingerprint": "2026-12-08 08:29:10|2026-12-08 08:29:11",
-      "msg_ids": [
-        195436
-      ],
-      "last_posted_at": "2026-12-08T08:33:18.334812+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 195461,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2026-12-08T08:41:02.241615+00:00"
     }
   },
   "probed": {

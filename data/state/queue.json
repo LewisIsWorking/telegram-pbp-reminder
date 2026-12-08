@@ -1642,7 +1642,12 @@
       "2026-12-03T08:56:20.768322+00:00",
       "2026-12-08T08:33:13.877431+00:00",
       "2026-12-08T08:33:14.573115+00:00",
-      "2026-12-08T08:33:14.578321+00:00"
+      "2026-12-08T08:33:14.578321+00:00",
+      "2026-12-08T08:41:01.530361+00:00",
+      "2026-12-08T08:41:01.878838+00:00",
+      "2026-12-08T08:41:02.232789+00:00",
+      "2026-12-08T08:41:02.235587+00:00",
+      "2026-12-08T08:41:02.240736+00:00"
     ],
     "66154": [
       "2026-03-23T11:18:51.030037+00:00",
@@ -2238,41 +2243,6 @@
     ]
   },
   "queue_archive": [
-    {
-      "pid": "52083",
-      "time": "2026-11-14T10:13:19.123740+00:00",
-      "player": "Terra",
-      "preview": "Lai stands there and waits for orders",
-      "msg_id": "189034"
-    },
-    {
-      "pid": "52083",
-      "time": "2026-11-14T10:13:19.143988+00:00",
-      "player": "Anthony",
-      "preview": "\"Wait... Are we \u2605LIVE\u2605!?\"\n\nLivy checks the camerabot she was",
-      "msg_id": "189922"
-    },
-    {
-      "pid": "52083",
-      "time": "2026-11-14T10:30:09.029517+00:00",
-      "player": "Anthony",
-      "preview": "Livy's then going to do some hand signals/sign language towa",
-      "msg_id": "189923"
-    },
-    {
-      "pid": "66154",
-      "time": "2026-11-14T10:30:09.034431+00:00",
-      "player": "Alastair",
-      "preview": "For a moment, Rin's shadow doesn't move, before he seems to ",
-      "msg_id": "189081"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-11-17T18:42:50.693815+00:00",
-      "player": "Horia",
-      "preview": "[media]",
-      "msg_id": "190177"
-    },
     {
       "pid": "25059",
       "time": "2026-11-17T18:42:50.699343+00:00",
@@ -3637,6 +3607,41 @@
       "player": "",
       "preview": "",
       "msg_id": "195431"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-08T08:41:01.530361+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "195429"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-08T08:41:01.878838+00:00",
+      "player": "Ryo",
+      "preview": "[media]",
+      "msg_id": "195428"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-08T08:41:02.232789+00:00",
+      "player": "Ryo",
+      "preview": "It says it right in the text of the spell.",
+      "msg_id": "195449"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-08T08:41:02.235587+00:00",
+      "player": "Ryo",
+      "preview": "Because it is the same as failure but a longer duration.",
+      "msg_id": "195450"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-08T08:41:02.240736+00:00",
+      "player": "Ryo",
+      "preview": "And even success is bad because if they attack we're treated",
+      "msg_id": "195453"
     }
   ],
   "pending_potw_boons": {
