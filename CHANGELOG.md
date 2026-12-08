@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.97.0] - 2026-12-03
+
+### Changed
+
+**The default-token message points players to COO's PF2e Character Viewer** first: "Set Foundry picture" under the
+portrait makes the portrait and round token and writes them onto the player's own Foundry character, with no Foundry
+upload permission or GM approval. Tokenizer 2 stays in the message as the in-Foundry alternative.
+
 ## [4.96.1] - 2026-12-03
 
 ### Fixed
