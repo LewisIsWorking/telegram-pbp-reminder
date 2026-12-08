@@ -16,6 +16,33 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
+    },
+    {
+      "message_id": 195509,
+      "thread_id": 40585,
+      "user_id": "1358791105",
+      "user_name": "Alastair",
+      "time": "2026-12-08T14:06:49+00:00",
+      "preview": "\"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest with a fist, then soars through the air to at least not have to slide on the floor. Then, with the little bulette eidolon doing his not to slide as well, the pair approach Xeric now.",
+      "media_group_id": null
+    },
+    {
+      "message_id": 195510,
+      "thread_id": 137075,
+      "user_id": "1358791105",
+      "user_name": "Alastair",
+      "time": "2026-12-08T14:09:40+00:00",
+      "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (Zerius 5ft up, 20 ft SE, 5 ft S. Little Dread 30ft SE, 5 ft S)",
+      "media_group_id": null
+    },
+    {
+      "message_id": 195511,
+      "thread_id": 137075,
+      "user_id": "1358791105",
+      "user_name": "Alastair",
+      "time": "2026-12-08T14:10:06+00:00",
+      "preview": "[media]",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -7221,26 +7248,31 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 195150,
+      "fingerprint": "2026-12-08 14:09:40|2026-12-08 14:10:06",
+      "msg_ids": [
+        195518
+      ],
+      "last_posted_at": "2026-12-08T14:13:45.303336+00:00",
+      "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
     },
     "40585": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 195151,
-      "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
+      "fingerprint": "2026-12-08 14:06:49",
+      "msg_ids": [
+        195516
+      ],
+      "last_posted_at": "2026-12-08T14:13:41.359109+00:00",
+      "caught_up_msg_id": null,
+      "caught_up_at": "2026-12-07T08:02:01.092029+00:00",
+      "pending_delete": [
+        195151
+      ]
     }
   },
   "probed": {
-    "195067": "2026-12-07T04:13:25.409804+00:00",
-    "195068": "2026-12-07T04:13:25.409804+00:00",
-    "195069": "2026-12-07T04:13:25.409804+00:00",
-    "195070": "2026-12-07T04:13:25.409804+00:00",
-    "195078": "2026-12-07T04:43:28.963567+00:00"
+    "195509": "2026-12-08T14:13:24.339561+00:00",
+    "195510": "2026-12-08T14:13:24.339561+00:00",
+    "195511": "2026-12-08T14:13:24.339561+00:00"
   }
 }
