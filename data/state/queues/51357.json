@@ -1,6 +1,16 @@
 {
   "pid": "51357",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 195388,
+      "thread_id": 145040,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-08T07:26:09+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137595",
     "2026-03-16 16:01:09",
@@ -389,7 +399,17 @@
     "msg:195320",
     "2026-12-08 05:33:42",
     "msg:195319",
-    "2026-12-08 05:33:41"
+    "2026-12-08 05:33:41",
+    "msg:195382",
+    "2026-12-08 07:20:06",
+    "msg:195384",
+    "2026-12-08 07:25:16",
+    "msg:195402",
+    "2026-12-08 07:34:36",
+    "msg:195405",
+    "2026-12-08 07:37:26",
+    "msg:195385",
+    "2026-12-08 07:25:22"
   ],
   "reply_log": [
     {
@@ -2108,6 +2128,51 @@
       "player": "Ryo",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-08T07:32:55+00:00",
+      "pid": "51357",
+      "msg_id": "195382",
+      "thread_id": 145040,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T07:33:21+00:00",
+      "pid": "51357",
+      "msg_id": "195384",
+      "thread_id": 145040,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T07:35:36+00:00",
+      "pid": "51357",
+      "msg_id": "195402",
+      "thread_id": 145040,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T07:37:42+00:00",
+      "pid": "51357",
+      "msg_id": "195405",
+      "thread_id": 145040,
+      "player": "Anthony",
+      "preview": "I'll need to reroll the attack again F u lewis...",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-08T07:40:11.729221+00:00",
+      "pid": "51357",
+      "msg_id": "195385",
+      "thread_id": "145040",
+      "player": "Anthony NegetZ",
+      "preview": "*[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvs5axew4jspAoym6MtE0kT8ceNqjasAAkUVaxu1F",
+      "via": "markdone"
     }
   ],
   "topic_msg_id": null,
@@ -2122,9 +2187,11 @@
       "pending_delete": []
     },
     "145040": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
+      "msg_ids": [
+        195408
+      ],
+      "fingerprint": "2026-12-08 07:26:09",
+      "last_posted_at": "2026-12-08T07:40:15.874959+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": null
@@ -2139,7 +2206,6 @@
     }
   },
   "probed": {
-    "185542": "2026-10-21T12:46:03.845805+00:00",
-    "186968": "2026-10-21T12:38:18.617928+00:00"
+    "195388": "2026-12-08T07:40:11.729221+00:00"
   }
 }
