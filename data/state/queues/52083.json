@@ -1,6 +1,25 @@
 {
   "pid": "52083",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 195670,
+      "thread_id": 52083,
+      "user_id": "8097377199",
+      "user_name": "Terra",
+      "time": "2026-12-10T10:03:26+00:00",
+      "preview": "Lai squints \"So it does check it, or atleast records it rats, is rune ready?\"",
+      "media_group_id": null
+    },
+    {
+      "message_id": 195671,
+      "thread_id": 52083,
+      "user_id": "138025700",
+      "user_name": "Ryo",
+      "time": "2026-12-10T10:20:09+00:00",
+      "preview": "Rune, standing there and observing the chaos unfolding just puts a paw to his forehead and drags it down his muzzle. Taking a deep breath he puts out his keycard with one paw as he walks over to Nikk-Nakk and pokes him on the shoulder to get his attention.",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -2781,9 +2800,11 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
+      "fingerprint": "2026-12-10 10:03:26|2026-12-10 10:20:09",
+      "msg_ids": [
+        195678
+      ],
+      "last_posted_at": "2026-12-10T10:43:58.848088+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": null
     },
@@ -2802,8 +2823,7 @@
     }
   },
   "probed": {
-    "194431": "2026-12-08T04:43:29.948835+00:00",
-    "194496": "2026-12-08T03:13:24.030832+00:00",
-    "195046": "2026-12-08T04:43:29.948835+00:00"
+    "195670": "2026-12-10T10:43:26.487442+00:00",
+    "195671": "2026-12-10T10:43:26.487442+00:00"
   }
 }
