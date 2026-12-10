@@ -31,15 +31,15 @@
       "campaign_name": "Metal City"
     },
     "40585": {
-      "last_message_time": "2026-12-08T14:10:06+00:00",
-      "last_user": "Alastair",
-      "last_user_id": "1358791105",
+      "last_message_time": "2026-12-10T02:59:53+00:00",
+      "last_user": "Path",
+      "last_user_id": "1698524397",
       "campaign_name": "Kibwe"
     },
     "76799": {
-      "last_message_time": "2026-12-08T20:21:07+00:00",
-      "last_user": "Chase",
-      "last_user_id": "8353586922",
+      "last_message_time": "2026-12-09T20:58:39+00:00",
+      "last_user": "Felix",
+      "last_user_id": "1281212645",
       "campaign_name": "Magni Guard"
     },
     "107151": {
@@ -68,16 +68,16 @@
     }
   },
   "last_alerts": {
-    "52083": "2026-12-07T15:42:31.423692+00:00",
-    "66154": "2026-12-08T02:13:24.209054+00:00",
-    "51357": "2026-12-08T01:43:25.498227+00:00",
-    "25059": "2026-12-08T07:13:22.591518+00:00",
-    "107171": "2026-12-08T15:43:25.588782+00:00",
-    "40585": "2026-12-08T08:41:02.241615+00:00",
-    "76799": "2026-12-07T10:13:20.682476+00:00",
-    "107151": "2026-12-09T05:13:29.153722+00:00",
+    "52083": "2026-12-09T06:43:23.646212+00:00",
+    "66154": "2026-12-09T14:13:23.745295+00:00",
+    "51357": "2026-12-09T08:13:31.875931+00:00",
+    "25059": "2026-12-09T07:43:25.926324+00:00",
+    "107171": "2026-12-09T15:43:29.035947+00:00",
+    "40585": "2026-12-09T14:13:23.745295+00:00",
+    "76799": "2026-12-09T20:43:27.227430+00:00",
+    "107151": "2026-12-10T05:43:24.389363+00:00",
     "1242": "2026-07-06T21:42:01.884061+00:00",
-    "146645": "2026-12-09T02:13:29.482958+00:00"
+    "146645": "2026-12-10T02:43:22.727152+00:00"
   },
   "last_roster": {
     "25059": "2026-12-07T10:13:20.682476+00:00",
@@ -125,12 +125,12 @@
   },
   "combat": {},
   "combat_maps": {},
-  "last_leaderboard": "2026-12-03T05:13:17.966813+00:00",
+  "last_leaderboard": "2026-12-10T05:13:23.760572+00:00",
   "last_roster_nudge": "2026-12-08T16:43:24.953630+00:00",
   "last_roster_snapshot": "C01:6/6|C00:5/6|C04:11/6|C05:4/6|C06:5/6|C07:5/6|C09:4/6|C10:0/6|C08:0/6",
   "gm_escalation": {
     "level": 1,
-    "last_at": "2026-12-09T03:13:26.215230+00:00"
+    "last_at": "2026-12-10T03:21:14.269392+00:00"
   },
   "last_recruitment_check": {
     "25059": "2026-12-05T22:13:23.941344+00:00",
@@ -160,7 +160,7 @@
     "global": 15000
   },
   "last_weekly_digest": "2026-12-06T04:13:20.040542+00:00",
-  "last_daily_tip": "2026-12-08T17:43:27.172790+00:00",
+  "last_daily_tip": "2026-12-09T15:43:29.035947+00:00",
   "used_tip_indices": [
     38,
     39,
@@ -170,12 +170,15 @@
     6,
     35,
     32,
-    10
+    10,
+    0
   ],
   "last_pace_drop_check": "2026-12-06T04:13:20.040542+00:00",
   "dying_alerts_sent": {
     "1242": "active",
-    "107151": "active"
+    "107151": "active",
+    "107171": "active",
+    "146645": "active"
   },
   "last_campaign_table": "2026-12-06T23:43:28.563385+00:00",
   "session_poll": {
@@ -194,7 +197,7 @@
         "8255519522",
         "932890043"
       ],
-      "last_ping_day": 739959,
+      "last_ping_day": 739960,
       "votes": {
         "2": [
           "1698524397",
@@ -225,9 +228,9 @@
       "votes": {}
     }
   },
-  "last_state_backup": "2026-12-08T04:43:29.948835+00:00",
-  "last_queue_daily": "2026-12-08",
-  "last_queue_fingerprint": "40585:2026-12-08 14:06:49|40585:2026-12-08 14:09:40|40585:2026-12-08 14:10:06|51357:2026-12-08 07:26:09|51357:2026-12-08 07:43:38|51357:2026-12-08 07:44:54|51357:2026-12-08 07:45:31|51357:2026-12-08 07:45:53|51357:2026-12-08 07:46:40|66154:2026-12-05 01:22:37|66154:2026-12-08 14:03:48|76799:2026-12-08 20:18:48|76799:2026-12-08 20:20:27|76799:2026-12-08 20:21:07",
+  "last_state_backup": "2026-12-09T05:13:29.153722+00:00",
+  "last_queue_daily": "2026-12-09",
+  "last_queue_fingerprint": "40585:2026-12-08 14:06:49|40585:2026-12-08 14:09:40|51357:2026-12-08 07:26:09|51357:2026-12-08 07:43:38|51357:2026-12-08 07:44:54|51357:2026-12-08 07:45:31|51357:2026-12-08 07:45:53|51357:2026-12-08 07:46:40|66154:2026-12-05 01:22:37|66154:2026-12-08 14:03:48|76799:2026-12-08 20:18:48|76799:2026-12-08 20:20:27|76799:2026-12-08 20:21:07|76799:2026-12-09 20:58:39",
   "queue_nudged": {
     "52083:Dima": "2026-03-26T19:26:56.571436+00:00",
     "52083:Bruce": "2026-03-26T19:26:56.571436+00:00",
@@ -318,8 +321,6 @@
   "poll_unknown_voters": {},
   "last_week_welcome": "sun2026-12-06",
   "last_queue_daily_slots": [
-    "2026-12-02:09",
-    "2026-12-02:21",
     "2026-12-03:09",
     "2026-12-03:21",
     "2026-12-04:09",
@@ -331,7 +332,9 @@
     "2026-12-07:09",
     "2026-12-07:21",
     "2026-12-08:09",
-    "2026-12-08:21"
+    "2026-12-08:21",
+    "2026-12-09:09",
+    "2026-12-09:21"
   ],
   "swimming_poll": {
     "week_iso": "sun2026-06-28",
@@ -342,23 +345,23 @@
     "session_happened": true
   },
   "queue_scan_floor": null,
-  "last_diagnostic": "2026-12-08",
-  "last_queue_pin_id": 195552,
-  "queue_post_count": 2465,
+  "last_diagnostic": "2026-12-09",
+  "last_queue_pin_id": 195637,
+  "queue_post_count": 2470,
   "gm_queue_history": [
     {
       "msg_ids": [
-        195552,
-        195553,
-        195554
+        195637,
+        195638,
+        195639
       ],
-      "pin_id": 195552
+      "pin_id": 195637
     }
   ],
   "gm_queue_texts": [
-    "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udccb GM Queue #2465 - Unreplied: 14 | \ud83c\udfc6 2281 all-time\nC06:3 C00:2 C05:6 C04:3\nAge: \ud83c\udd95<1h \ud83c\udf316h \ud83c\udf3f12h \ud83c\udf331d \ud83d\udfe22d \ud83d\udfe93d \ud83d\udfe14d \ud83d\udfe85d \ud83d\udfe06d \ud83d\udfe77d \ud83d\udd348d \ud83d\udfe59d \ud83d\udfe310d \ud83d\udfea11d \ud83d\udd3512d \ud83d\udfe613d \ud83d\udfe414d \ud83d\udfeb15d \u26ab16d \u2b1b17d \ud83d\udc8021d \u2620\ufe0f25d\n\ud83d\udd52 Checked 05:13 GMT\n\u23ed Next check ~05:43 GMT\n\u270d\ufe0f GM posts: 0 today | 74 yesterday | 39.0/day (7d)\n\ud83d\udcc8 Queue 4 -> 14 since yesterday (10 more)\n\u23f1 ETA to clear: ~1.8 days (14 unreplied, ~7.9 cleared/day)\n\u2501\u2501 \ud83d\udccc \ud83e\udda0 C06: Kibwe (3) \ud83d\udc65 5/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Anthony (~0h)\n01 [195509] \ud83c\udf33 15h. Alastair Tan (@altan19931993): \"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest... \ud83d\udd17 https://t.me/Path_Wars/40585/195509\n02 [195510] \ud83c\udf33 15h. Alastair Tan (@altan19931993): Actions: Zerius: 1/2: Fly cast on self 3: Tandem Movement (Zerius 5ft up, 20 ft... \ud83d\udd17 https://t.me/Path_Wars/137075/195510\n03 [195511] \ud83c\udf33 15h. Alastair Tan (@altan19931993): *[image]*<!-- file:AgACAgUAAx0CYwGpWQABAvu3axgPvjlQ05Atdu_T8dj5TqM_uu4AAm8XaxsNFsFU0cjzKxONorUBAAMCAAN4AAM9BA --> \ud83d\udd17 https://t.me/Path_Wars/137075/195511\n\u2501\u2501 \ud83d\udcb0 C00: Riddleport (2) \ud83d\udc65 5/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Ryo (~1h)\n04 [194599] \ud83d\udfe8 4d 3h. Loren: Miracle Max watches Jorrik move down the bar, then glances at the freshly poured drink.... \ud83d\udd17 https://t.me/Path_Wars/66154/194599\n05 [195508] \ud83c\udf33 15h. Alastair Tan (@altan19931993): Rin bows his head apologetically towards the old man. \"I'm sorry for your loss,\" he... \ud83d\udd17 https://t.me/Path_Wars/66154/195508\n\u2501\u2501 \ud83d\udd2d C05: Grand Explorers (6) \ud83d\udc65 4/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Ryo (~0h)\n06 [195388] \ud83c\udf33 21h. Anthony NegetZ: *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvs8axexEd4Su-JSIZdmtl9DXWoM6bUAAkYVaxu1FLlQX-Eq7OnADs4BAAMCAANtAAM9BA --> 12 dmg (Had to freaking reroll it 10 x cause i was... \ud83d\udd17 https://t.me/Path_Wars/145040/195388\n07 [195413] \ud83c\udf33 21h. Anthony NegetZ (@MrNegetZ): So: A1: I stride in the opposite direction than the one i want A2: Diversion... \ud83d\udd17 https://t.me/Path_Wars/145040/195413\n08 [195414] \ud83c\udf33 21h. Anthony NegetZ (@MrNegetZ): I'll keep the flat check success though. \ud83d\udd17 https://t.me/Path_Wars/145040/195414\n09 [195415] \ud83c\udf33 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtXaxe1mxO7fJBXr6vHDz-t0RtnTDgAAkoVaxu1FLlQrhTR857TDy0BAAMCAAN4AAM9BA --> I'll miss but play Reverse Strike to hit anyways. (Should have not... \ud83d\udd17 https://t.me/Path_Wars/145040/195415\n10 [195416] \ud83c\udf33 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtYaxe1sRmRAAEBxE5zQ-VOqAZcMOwAA0sVaxu1FLlQlJGrk7iqaQMBAAMCAANtAAM9BA --> 5 dmg \ud83d\udd17 https://t.me/Path_Wars/145040/195416\n11 [195417] \ud83c\udf33 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtZaxe14N6VST9jU0n6oLNK506UXYYAAkwVaxu1FLlQfOGxUKZaXswBAAMCAAN4AAM9BA --> I'll activate guiding star to deal damage at the start of my... \ud83d\udd17 https://t.me/Path_Wars/145040/195417\n\u2501\u2501 \ud83d\udd0d C04: Magni Guard (3) \ud83d\udc65 11/6 \u2501\u2501 @PathWars \u26a1John (~0h)\n12 [195540] \ud83c\udf3f 8h. Chase Darkthorne (@ChaseDarkthorne): The detective takes aim at what appears to be one of the kobolds in charge.... \ud83d\udd17 https://t.me/Path_Wars/144765/195540\n13 [195542] \ud83c\udf3f 8h. Chase Darkthorne (@ChaseDarkthorne): *[image]*<!-- file:AgACAgEAAx0CYwGpWQABAvvWaxhmizE31ULGgmsgQvS7_iDVTLsAAqwMaxuaU8BE7DnHXzmiXl0BAAMCAAN5AAM9BA --> \ud83d\udd17 https://t.me/Path_Wars/144765/195542\n14 [195543] \ud83c\udf3f 8h. Chase Darkthorne (@ChaseDarkthorne): *[image]*<!-- file:AgACAgEAAx0CYwGpWQABAvvXaxhmsgQWS8CzhNzdMOpaiODzUF8AAq0MaxuaU8BEN8RyphEwrcIBAAMCAAN4AAM9BA --> \ud83d\udd17 https://t.me/Path_Wars/144765/195543\n\u2501\u2501 \u2705 Caught up \u2501\u2501\n  \ud83d\udfe2 \ud83c\udf11 C11: Dark Pockets \ud83d\udc65 0 - last post 1d 15h ago \ud83d\udd17 https://t.me/c/3496373617/1242\n  \ud83d\udfe2 \ud83e\udd16 C09: Metal City \ud83d\udc65 4/6 \u26a0\ufe0f - last post 1d 13h ago \ud83d\udd17 https://t.me/Path_Wars/107171\n  \ud83d\udfe2 \ud83d\udea6 C10: The Junction \ud83d\udc65 0/6 \u26a0\ufe0f - last post 1d 3h ago \ud83d\udd17 https://t.me/Path_Wars/146645\n  \ud83c\udf33 \u2b50\ufe0f C07: Hopeful End-Times \ud83d\udc65 5/6 \u26a0\ufe0f - last post 22h ago \ud83d\udd17 https://t.me/Path_Wars/52083\n  \ud83c\udf33 \ud83d\udcc6 C01: Doomsday Funtime \ud83d\udc65 6/6 - last post 21h ago \ud83d\udd17 https://t.me/Path_Wars/25059",
-    "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83c\udfaf Reply to this next: \ud83e\udda0 C06: Kibwe\n\ud83d\udca1 Why: priority rule. This is priority campaign 1 of 4, so its replies go before older ones in other campaigns.\n\u23f3 Oldest message waiting 15h (3 unreplied in this campaign).\n\u2197 Alastair Tan (@altan19931993): \"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest with a fist,...\n\ud83d\udd17 https://t.me/Path_Wars/40585/195509",
-    "\u23f3 Oldest waiting: \ud83d\udcb0 C00: Riddleport, Loren, 4d 3h\n\ud83d\udd17 https://t.me/Path_Wars/66154/194599"
+    "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udccb GM Queue #2470 - Unreplied: 14 | \u2705 1 today | \ud83c\udfc6 2282 all-time\nC06:2 C00:2 C05:6 C04:4\nAge: \ud83c\udd95<1h \ud83c\udf316h \ud83c\udf3f12h \ud83c\udf331d \ud83d\udfe22d \ud83d\udfe93d \ud83d\udfe14d \ud83d\udfe85d \ud83d\udfe06d \ud83d\udfe77d \ud83d\udd348d \ud83d\udfe59d \ud83d\udfe310d \ud83d\udfea11d \ud83d\udd3512d \ud83d\udfe613d \ud83d\udfe414d \ud83d\udfeb15d \u26ab16d \u2b1b17d \ud83d\udc8021d \u2620\ufe0f25d\n\ud83d\udd52 Checked 05:43 GMT\n\u23ed Next check ~06:13 GMT\n\u270d\ufe0f GM posts: 1 today | 0 yesterday | 37.9/day (7d)\n\u2796 Queue 14, same as yesterday\n\u23f1 ETA to clear: ~1.9 days (14 unreplied, ~7.3 cleared/day)\n\u2501\u2501 \ud83d\udccc \ud83e\udda0 C06: Kibwe (2) \ud83d\udc65 5/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Anthony (~0h)\n01 [195509] \ud83d\udfe2 1d 15h. Alastair Tan (@altan19931993): \"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest... \ud83d\udd17 https://t.me/Path_Wars/40585/195509\n02 [195510] \ud83d\udfe2 1d 15h. Alastair Tan (@altan19931993): Actions: Zerius: 1/2: Fly cast on self 3: Tandem Movement (Zerius 5ft up, 20 ft... \ud83d\udd17 https://t.me/Path_Wars/137075/195510\n\u2501\u2501 \ud83d\udcb0 C00: Riddleport (2) \ud83d\udc65 5/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Ryo (~1h)\n03 [194599] \ud83d\udfe0 5d 4h. Loren: Miracle Max watches Jorrik move down the bar, then glances at the freshly poured drink.... \ud83d\udd17 https://t.me/Path_Wars/66154/194599\n04 [195508] \ud83d\udfe2 1d 15h. Alastair Tan (@altan19931993): Rin bows his head apologetically towards the old man. \"I'm sorry for your loss,\" he... \ud83d\udd17 https://t.me/Path_Wars/66154/195508\n\u2501\u2501 \ud83d\udd2d C05: Grand Explorers (6) \ud83d\udc65 4/6 \u26a0\ufe0f \u2501\u2501 @PathWars \u26a1Ryo (~0h)\n05 [195388] \ud83d\udfe2 1d 22h. Anthony NegetZ: *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvs8axexEd4Su-JSIZdmtl9DXWoM6bUAAkYVaxu1FLlQX-Eq7OnADs4BAAMCAANtAAM9BA --> 12 dmg (Had to freaking reroll it 10 x cause i was... \ud83d\udd17 https://t.me/Path_Wars/145040/195388\n06 [195413] \ud83d\udfe2 1d 21h. Anthony NegetZ (@MrNegetZ): So: A1: I stride in the opposite direction than the one i want A2: Diversion... \ud83d\udd17 https://t.me/Path_Wars/145040/195413\n07 [195414] \ud83d\udfe2 1d 21h. Anthony NegetZ (@MrNegetZ): I'll keep the flat check success though. \ud83d\udd17 https://t.me/Path_Wars/145040/195414\n08 [195415] \ud83d\udfe2 1d 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtXaxe1mxO7fJBXr6vHDz-t0RtnTDgAAkoVaxu1FLlQrhTR857TDy0BAAMCAAN4AAM9BA --> I'll miss but play Reverse Strike to hit anyways. (Should have not... \ud83d\udd17 https://t.me/Path_Wars/145040/195415\n09 [195416] \ud83d\udfe2 1d 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtYaxe1sRmRAAEBxE5zQ-VOqAZcMOwAA0sVaxu1FLlQlJGrk7iqaQMBAAMCAANtAAM9BA --> 5 dmg \ud83d\udd17 https://t.me/Path_Wars/145040/195416\n10 [195417] \ud83d\udfe2 1d 21h. Anthony NegetZ (@MrNegetZ): *[image]*<!-- file:AgACAgQAAx0CYwGpWQABAvtZaxe14N6VST9jU0n6oLNK506UXYYAAkwVaxu1FLlQfOGxUKZaXswBAAMCAAN4AAM9BA --> I'll activate guiding star to deal damage at the start of my... \ud83d\udd17 https://t.me/Path_Wars/145040/195417\n\u2501\u2501 \ud83d\udd0d C04: Magni Guard (4) \ud83d\udc65 11/6 \u2501\u2501 @PathWars \u26a1John (~0h)\n11 [195540] \ud83d\udfe2 1d 9h. Chase Darkthorne (@ChaseDarkthorne): The detective takes aim at what appears to be one of the kobolds in charge.... \ud83d\udd17 https://t.me/Path_Wars/144765/195540\n12 [195542] \ud83d\udfe2 1d 9h. Chase Darkthorne (@ChaseDarkthorne): *[image]*<!-- file:AgACAgEAAx0CYwGpWQABAvvWaxhmizE31ULGgmsgQvS7_iDVTLsAAqwMaxuaU8BE7DnHXzmiXl0BAAMCAAN5AAM9BA --> \ud83d\udd17 https://t.me/Path_Wars/144765/195542\n13 [195543] \ud83d\udfe2 1d 9h. Chase Darkthorne (@ChaseDarkthorne): *[image]*<!-- file:AgACAgEAAx0CYwGpWQABAvvXaxhmsgQWS8CzhNzdMOpaiODzUF8AAq0MaxuaU8BEN8RyphEwrcIBAAMCAAN4AAM9BA --> \ud83d\udd17 https://t.me/Path_Wars/144765/195543\n14 [195604] \ud83c\udf3f 8h. Felix Cited (@FelixCited): *Tekuam gets into a better position to see everything and casts Guidance on Kitt* \ud83d\udd17 https://t.me/Path_Wars/144765/195604\n\u2501\u2501 \u2705 Caught up \u2501\u2501\n  \ud83d\udfe9 \ud83c\udf11 C11: Dark Pockets \ud83d\udc65 0 - last post 2d 15h ago \ud83d\udd17 https://t.me/c/3496373617/1242\n  \ud83d\udfe9 \ud83e\udd16 C09: Metal City \ud83d\udc65 4/6 \u26a0\ufe0f - last post 2d 14h ago \ud83d\udd17 https://t.me/Path_Wars/107171\n  \ud83d\udfe9 \ud83d\udea6 C10: The Junction \ud83d\udc65 0/6 \u26a0\ufe0f - last post 2d 3h ago \ud83d\udd17 https://t.me/Path_Wars/146645\n  \ud83d\udfe2 \u2b50\ufe0f C07: Hopeful End-Times \ud83d\udc65 5/6 \u26a0\ufe0f - last post 1d 23h ago \ud83d\udd17 https://t.me/Path_Wars/52083\n  \ud83d\udfe2 \ud83d\udcc6 C01: Doomsday Funtime \ud83d\udc65 6/6 - last post 1d 22h ago \ud83d\udd17 https://t.me/Path_Wars/25059",
+    "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83c\udfaf Reply to this next: \ud83e\udda0 C06: Kibwe\n\ud83d\udca1 Why: priority rule. This is priority campaign 1 of 4, so its replies go before older ones in other campaigns.\n\u23f3 Oldest message waiting 1d 15h (2 unreplied in this campaign).\n\u2197 Alastair Tan (@altan19931993): \"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest with a fist,...\n\ud83d\udd17 https://t.me/Path_Wars/40585/195509",
+    "\u23f3 Oldest waiting: \ud83d\udcb0 C00: Riddleport, Loren, 5d 4h\n\ud83d\udd17 https://t.me/Path_Wars/66154/194599"
   ],
   "queue_reactions": {
     "-1001661053273:190640": {
@@ -1067,9 +1070,9 @@
       "at": "2026-12-08T14:13:24.339561+00:00"
     },
     "-1001661053273:195511": {
-      "emoji": "\ud83d\udc40",
+      "emoji": "\u270d",
       "pid": "40585",
-      "at": "2026-12-08T14:13:24.339561+00:00"
+      "at": "2026-12-10T03:13:22.758639+00:00"
     },
     "-1001661053273:195540": {
       "emoji": "\ud83d\udc40",
@@ -1085,6 +1088,11 @@
       "emoji": "\ud83d\udc40",
       "pid": "76799",
       "at": "2026-12-08T20:22:42.152367+00:00"
+    },
+    "-1001661053273:195604": {
+      "emoji": "\ud83d\udc40",
+      "pid": "76799",
+      "at": "2026-12-09T21:13:20.989012+00:00"
     }
   },
   "queue_refire_chain": 0,
@@ -1103,28 +1111,28 @@
   "last_potw_countdown": "2026-W48",
   "schedule_post_msg_id": null,
   "schedule_post_chat_id": null,
-  "last_pin_digest": "2026-12-08",
-  "last_pin_alert_ts": "2026-12-09T03:43:33.529261+00:00",
+  "last_pin_digest": "2026-12-09",
+  "last_pin_alert_ts": "2026-12-10T03:13:45.461894+00:00",
   "poll_identified_voters": {},
-  "recruit_focus_msg_id": 195296,
-  "last_recruit_focus": "2026-12-08T04:43:29.948835+00:00",
-  "recruit_focus_at": "2026-12-08T04:43:29.948835+00:00",
+  "recruit_focus_msg_id": 195570,
+  "last_recruit_focus": "2026-12-09T05:13:29.153722+00:00",
+  "recruit_focus_at": "2026-12-09T05:13:29.153722+00:00",
   "recruit_focus_posts": [
     {
       "chat_id": -1001661053273,
-      "message_id": 195296,
+      "message_id": 195570,
       "auto_delete": true
     },
     {
       "chat_id": -1004303231713,
-      "message_id": 5465,
+      "message_id": 5493,
       "auto_delete": false
     }
   ],
   "last_community_roster": "2026-12-06T17:05:33.111208+00:00",
-  "last_weekly_recruit": "2026-12-02T15:13:22.730860+00:00",
+  "last_weekly_recruit": "2026-12-09T15:13:27.891557+00:00",
   "weekly_recruit_picks": {
-    "107171": "2026-10-21T14:09:53.852414+00:00",
+    "107171": "2026-12-09T15:13:27.891557+00:00",
     "76799": "2026-11-11T14:27:35.093753+00:00",
     "52083": "2026-11-04T14:13:27.106214+00:00",
     "51357": "2026-11-18T14:43:23.714379+00:00",
@@ -1248,7 +1256,7 @@
       "campaign_name": "Metal City",
       "pbp_topic_id": "107171",
       "last_post_time": "2026-12-02T07:17:15+00:00",
-      "last_warned_week": 0
+      "last_warned_week": 1
     },
     "52083:8097377199": {
       "user_id": "8097377199",
@@ -1377,8 +1385,8 @@
       "username": "FelixCited",
       "campaign_name": "Magni Guard",
       "pbp_topic_id": "76799",
-      "last_post_time": "2026-11-25T18:45:56+00:00",
-      "last_warned_week": 1
+      "last_post_time": "2026-12-09T20:58:39+00:00",
+      "last_warned_week": 0
     },
     "76799:1358791105": {
       "user_id": "1358791105",
@@ -2001,7 +2009,7 @@
     "40585": {
       "1698524397": {
         "id": 0,
-        "name": "GM",
+        "name": "Path",
         "joined": "2026-03-26T22:59:46.875788+00:00"
       },
       "7077683276": {
@@ -2324,7 +2332,7 @@
       },
       "1281212645": {
         "id": 9,
-        "name": "Felix Cited",
+        "name": "Felix",
         "joined": "2026-11-17T22:19:51.410757+00:00"
       },
       "9118715778": {
@@ -4275,7 +4283,7 @@
     },
     "6144366145": {
       "name": "Anthony NegetZ",
-      "count": 23
+      "count": 24
     },
     "8770290576": {
       "name": "Bre Irish",
@@ -4334,7 +4342,7 @@
     "6144366145": {
       "name": "Anthony",
       "username": "MrNegetZ",
-      "last": "2026-12-08T23:25:55+00:00"
+      "last": "2026-12-10T03:29:11+00:00"
     },
     "1358791105": {
       "name": "Alastair",
@@ -4409,7 +4417,7 @@
     "6482311444": {
       "name": "Moss",
       "username": "Mossssssssssssssssssssssssss",
-      "last": "2026-12-08T18:57:51+00:00"
+      "last": "2026-12-09T16:55:25+00:00"
     },
     "5029858993": {
       "name": "Sasuken09",
@@ -4514,7 +4522,7 @@
     "1281212645": {
       "name": "Felix",
       "username": "FelixCited",
-      "last": "2026-12-08T23:01:16+00:00"
+      "last": "2026-12-10T04:16:44+00:00"
     },
     "9272968747": {
       "name": "0rthus",
@@ -4549,7 +4557,7 @@
     "9180973223": {
       "name": "John",
       "username": "Slab000000",
-      "last": "2026-11-30T18:04:31+00:00"
+      "last": "2026-12-10T02:34:24+00:00"
     },
     "8065297729": {
       "name": "\u0414\u0430\u0440\u044c\u044f",
@@ -4593,234 +4601,6 @@
     }
   },
   "gm_queue_size_log": [
-    [
-      "2026-12-07T05:13:31.188507+00:00",
-      11
-    ],
-    [
-      "2026-12-07T05:43:21.356386+00:00",
-      11
-    ],
-    [
-      "2026-12-07T06:13:23.595871+00:00",
-      11
-    ],
-    [
-      "2026-12-07T06:43:25.557229+00:00",
-      11
-    ],
-    [
-      "2026-12-07T07:13:19.389824+00:00",
-      11
-    ],
-    [
-      "2026-12-07T07:43:19.226250+00:00",
-      11
-    ],
-    [
-      "2026-12-07T08:02:01.092029+00:00",
-      6
-    ],
-    [
-      "2026-12-07T08:09:58.376865+00:00",
-      6
-    ],
-    [
-      "2026-12-07T08:43:30.242444+00:00",
-      6
-    ],
-    [
-      "2026-12-07T08:53:55.696560+00:00",
-      6
-    ],
-    [
-      "2026-12-07T09:43:20.597699+00:00",
-      6
-    ],
-    [
-      "2026-12-07T10:13:20.682476+00:00",
-      6
-    ],
-    [
-      "2026-12-07T10:21:25.386441+00:00",
-      6
-    ],
-    [
-      "2026-12-07T10:43:26.002123+00:00",
-      6
-    ],
-    [
-      "2026-12-07T11:13:24.002587+00:00",
-      6
-    ],
-    [
-      "2026-12-07T11:43:25.490932+00:00",
-      6
-    ],
-    [
-      "2026-12-07T12:13:24.605731+00:00",
-      6
-    ],
-    [
-      "2026-12-07T12:43:25.501977+00:00",
-      6
-    ],
-    [
-      "2026-12-07T13:43:31.452395+00:00",
-      6
-    ],
-    [
-      "2026-12-07T14:13:19.990117+00:00",
-      6
-    ],
-    [
-      "2026-12-07T14:43:25.647281+00:00",
-      6
-    ],
-    [
-      "2026-12-07T15:13:19.894273+00:00",
-      5
-    ],
-    [
-      "2026-12-07T15:21:13.196627+00:00",
-      5
-    ],
-    [
-      "2026-12-07T15:42:31.423692+00:00",
-      4
-    ],
-    [
-      "2026-12-07T15:50:23.227517+00:00",
-      4
-    ],
-    [
-      "2026-12-07T16:13:24.795209+00:00",
-      4
-    ],
-    [
-      "2026-12-07T16:43:24.892381+00:00",
-      4
-    ],
-    [
-      "2026-12-07T17:13:22.172002+00:00",
-      4
-    ],
-    [
-      "2026-12-07T17:43:28.408977+00:00",
-      4
-    ],
-    [
-      "2026-12-07T18:13:26.929588+00:00",
-      4
-    ],
-    [
-      "2026-12-07T18:43:18.800169+00:00",
-      4
-    ],
-    [
-      "2026-12-07T19:13:30.335518+00:00",
-      4
-    ],
-    [
-      "2026-12-07T19:43:26.455141+00:00",
-      4
-    ],
-    [
-      "2026-12-07T20:13:25.283387+00:00",
-      4
-    ],
-    [
-      "2026-12-07T20:43:25.410978+00:00",
-      4
-    ],
-    [
-      "2026-12-07T21:13:23.978728+00:00",
-      4
-    ],
-    [
-      "2026-12-07T21:43:18.653808+00:00",
-      4
-    ],
-    [
-      "2026-12-07T21:50:52.864461+00:00",
-      4
-    ],
-    [
-      "2026-12-07T22:13:24.691360+00:00",
-      4
-    ],
-    [
-      "2026-12-07T22:43:26.667508+00:00",
-      4
-    ],
-    [
-      "2026-12-07T23:13:22.294142+00:00",
-      4
-    ],
-    [
-      "2026-12-07T23:14:56.589886+00:00",
-      4
-    ],
-    [
-      "2026-12-07T23:43:26.180739+00:00",
-      4
-    ],
-    [
-      "2026-12-08T00:13:24.075320+00:00",
-      4
-    ],
-    [
-      "2026-12-08T00:43:26.546930+00:00",
-      4
-    ],
-    [
-      "2026-12-08T01:13:24.386002+00:00",
-      4
-    ],
-    [
-      "2026-12-08T01:43:25.498227+00:00",
-      4
-    ],
-    [
-      "2026-12-08T02:13:24.209054+00:00",
-      4
-    ],
-    [
-      "2026-12-08T02:21:06.061541+00:00",
-      4
-    ],
-    [
-      "2026-12-08T02:43:21.564624+00:00",
-      4
-    ],
-    [
-      "2026-12-08T03:13:24.030832+00:00",
-      4
-    ],
-    [
-      "2026-12-08T03:21:16.406395+00:00",
-      4
-    ],
-    [
-      "2026-12-08T03:43:20.489856+00:00",
-      4
-    ],
-    [
-      "2026-12-08T04:13:19.172037+00:00",
-      4
-    ],
-    [
-      "2026-12-08T04:43:29.948835+00:00",
-      4
-    ],
-    [
-      "2026-12-08T05:13:22.383815+00:00",
-      4
-    ],
-    [
-      "2026-12-08T05:43:22.404682+00:00",
-      4
-    ],
     [
       "2026-12-08T06:13:21.461489+00:00",
       4
@@ -5027,6 +4807,214 @@
     ],
     [
       "2026-12-09T05:13:29.153722+00:00",
+      14
+    ],
+    [
+      "2026-12-09T05:40:36.025503+00:00",
+      14
+    ],
+    [
+      "2026-12-09T06:06:03.822014+00:00",
+      14
+    ],
+    [
+      "2026-12-09T06:43:23.646212+00:00",
+      14
+    ],
+    [
+      "2026-12-09T07:13:24.370406+00:00",
+      14
+    ],
+    [
+      "2026-12-09T07:43:25.926324+00:00",
+      14
+    ],
+    [
+      "2026-12-09T08:13:31.875931+00:00",
+      14
+    ],
+    [
+      "2026-12-09T08:43:31.920446+00:00",
+      14
+    ],
+    [
+      "2026-12-09T09:13:23.743724+00:00",
+      14
+    ],
+    [
+      "2026-12-09T09:43:20.723065+00:00",
+      14
+    ],
+    [
+      "2026-12-09T10:13:18.701949+00:00",
+      14
+    ],
+    [
+      "2026-12-09T10:43:24.678157+00:00",
+      14
+    ],
+    [
+      "2026-12-09T11:13:26.792377+00:00",
+      14
+    ],
+    [
+      "2026-12-09T11:43:31.633219+00:00",
+      14
+    ],
+    [
+      "2026-12-09T12:13:25.640612+00:00",
+      14
+    ],
+    [
+      "2026-12-09T12:43:27.878259+00:00",
+      14
+    ],
+    [
+      "2026-12-09T13:13:24.166933+00:00",
+      14
+    ],
+    [
+      "2026-12-09T13:43:28.076687+00:00",
+      14
+    ],
+    [
+      "2026-12-09T14:13:23.745295+00:00",
+      14
+    ],
+    [
+      "2026-12-09T14:43:23.131432+00:00",
+      14
+    ],
+    [
+      "2026-12-09T15:13:27.891557+00:00",
+      14
+    ],
+    [
+      "2026-12-09T15:43:29.035947+00:00",
+      14
+    ],
+    [
+      "2026-12-09T16:13:24.929382+00:00",
+      14
+    ],
+    [
+      "2026-12-09T16:43:26.311732+00:00",
+      14
+    ],
+    [
+      "2026-12-09T17:13:21.580543+00:00",
+      14
+    ],
+    [
+      "2026-12-09T17:43:33.711334+00:00",
+      14
+    ],
+    [
+      "2026-12-09T18:13:21.118770+00:00",
+      14
+    ],
+    [
+      "2026-12-09T18:43:25.913022+00:00",
+      14
+    ],
+    [
+      "2026-12-09T19:13:28.251835+00:00",
+      14
+    ],
+    [
+      "2026-12-09T19:43:25.939862+00:00",
+      14
+    ],
+    [
+      "2026-12-09T20:13:24.988275+00:00",
+      14
+    ],
+    [
+      "2026-12-09T20:43:27.227430+00:00",
+      14
+    ],
+    [
+      "2026-12-09T20:52:13.449726+00:00",
+      14
+    ],
+    [
+      "2026-12-09T21:13:20.989012+00:00",
+      15
+    ],
+    [
+      "2026-12-09T21:21:05.179156+00:00",
+      15
+    ],
+    [
+      "2026-12-09T21:39:45.392763+00:00",
+      15
+    ],
+    [
+      "2026-12-09T22:13:26.342399+00:00",
+      15
+    ],
+    [
+      "2026-12-09T22:43:24.594920+00:00",
+      15
+    ],
+    [
+      "2026-12-09T23:13:24.312576+00:00",
+      15
+    ],
+    [
+      "2026-12-09T23:43:25.334893+00:00",
+      15
+    ],
+    [
+      "2026-12-10T00:13:20.404731+00:00",
+      15
+    ],
+    [
+      "2026-12-10T00:43:37.865128+00:00",
+      15
+    ],
+    [
+      "2026-12-10T01:13:22.890550+00:00",
+      15
+    ],
+    [
+      "2026-12-10T01:43:24.658829+00:00",
+      15
+    ],
+    [
+      "2026-12-10T02:13:28.470594+00:00",
+      15
+    ],
+    [
+      "2026-12-10T02:43:22.727152+00:00",
+      15
+    ],
+    [
+      "2026-12-10T03:13:22.758639+00:00",
+      14
+    ],
+    [
+      "2026-12-10T03:21:14.269392+00:00",
+      14
+    ],
+    [
+      "2026-12-10T03:43:21.201562+00:00",
+      14
+    ],
+    [
+      "2026-12-10T04:13:33.843023+00:00",
+      14
+    ],
+    [
+      "2026-12-10T04:43:20.457188+00:00",
+      14
+    ],
+    [
+      "2026-12-10T05:13:23.760572+00:00",
+      14
+    ],
+    [
+      "2026-12-10T05:43:24.389363+00:00",
       14
     ]
   ],
@@ -5235,7 +5223,6 @@
       "2026-12-08T07:40:11.729221+00:00"
     ],
     "40585": [
-      "2026-04-14T22:17:47.302925+00:00",
       "2026-04-14T22:17:47.304625+00:00",
       "2026-04-15T00:37:00.746577+00:00",
       "2026-04-15T08:37:01.802827+00:00",
@@ -5734,7 +5721,8 @@
       "2026-12-07T08:02:01.068224+00:00",
       "2026-12-07T08:02:01.076241+00:00",
       "2026-12-07T08:02:01.083681+00:00",
-      "2026-12-07T08:02:01.091300+00:00"
+      "2026-12-07T08:02:01.091300+00:00",
+      "2026-12-10T03:13:22.202244+00:00"
     ],
     "107171": [
       "2026-03-21T21:07:13.858338+00:00",
@@ -7276,13 +7264,6 @@
   "queue_archive": [
     {
       "pid": "25059",
-      "time": "2026-11-17T18:42:50.699343+00:00",
-      "player": "Horia",
-      "preview": "What kind of spam?",
-      "msg_id": "190178"
-    },
-    {
-      "pid": "25059",
       "time": "2026-11-17T18:42:50.702775+00:00",
       "player": "Horia",
       "preview": "Uhh no",
@@ -8673,6 +8654,13 @@
       "player": "Ryo",
       "preview": "And even success is bad because if they attack we're treated",
       "msg_id": "195453"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-10T03:13:22.202244+00:00",
+      "player": "Alastair",
+      "preview": "[media]",
+      "msg_id": "195511"
     }
   ],
   "pending_potw_boons": {
@@ -8732,7 +8720,6 @@
   "post_timestamps": {
     "40585": {
       "1698524397": [
-        "2026-11-24T05:51:34+00:00",
         "2026-11-26T21:46:35+00:00",
         "2026-11-29T05:38:43+00:00",
         "2026-11-29T05:39:21+00:00",
@@ -8908,10 +8895,10 @@
         "2026-12-07T07:46:28+00:00",
         "2026-12-07T07:46:38+00:00",
         "2026-12-07T07:47:35+00:00",
-        "2026-12-07T08:01:42+00:00"
+        "2026-12-07T08:01:42+00:00",
+        "2026-12-10T02:59:53+00:00"
       ],
       "1358791105": [
-        "2026-11-24T11:30:01+00:00",
         "2026-12-08T14:06:49+00:00",
         "2026-12-08T14:09:40+00:00",
         "2026-12-08T14:10:06+00:00"
@@ -8941,10 +8928,6 @@
     },
     "52083": {
       "1698524397": [
-        "2026-11-24T05:33:25+00:00",
-        "2026-11-24T05:36:19+00:00",
-        "2026-11-24T05:39:03+00:00",
-        "2026-11-24T05:39:24+00:00",
         "2026-11-30T09:21:35+00:00",
         "2026-11-30T10:39:08+00:00",
         "2026-12-01T02:46:13+00:00",
@@ -8959,13 +8942,11 @@
         "2026-12-08T06:30:45+00:00"
       ],
       "8097377199": [
-        "2026-11-24T14:40:36+00:00",
         "2026-11-30T11:36:02+00:00",
         "2026-12-02T13:27:27+00:00",
         "2026-12-03T12:11:12+00:00"
       ],
       "8583905719": [
-        "2026-11-24T18:49:28+00:00",
         "2026-12-02T23:45:50+00:00",
         "2026-12-04T03:51:17+00:00"
       ],
@@ -9033,9 +9014,6 @@
     },
     "66154": {
       "1698524397": [
-        "2026-11-24T04:55:09+00:00",
-        "2026-11-24T04:55:34+00:00",
-        "2026-11-24T05:19:18+00:00",
         "2026-11-30T08:23:13+00:00",
         "2026-12-01T02:29:39+00:00",
         "2026-12-01T02:30:08+00:00",
@@ -9046,7 +9024,6 @@
         "2026-12-03T08:10:58+00:00"
       ],
       "7437909735": [
-        "2026-11-24T15:52:09+00:00",
         "2026-12-01T20:03:15+00:00",
         "2026-12-05T01:22:37+00:00"
       ],
@@ -9054,17 +9031,12 @@
         "2026-11-25T14:32:06+00:00",
         "2026-12-08T14:03:48+00:00"
       ],
-      "8525518483": [
-        "2026-11-24T06:39:26+00:00"
-      ],
       "138025700": [
         "2026-12-01T04:17:39+00:00"
       ]
     },
     "76799": {
       "1698524397": [
-        "2026-11-24T05:58:14+00:00",
-        "2026-11-24T05:58:33+00:00",
         "2026-11-30T06:28:16+00:00",
         "2026-11-30T06:59:18+00:00",
         "2026-11-30T07:49:34+00:00",
@@ -9133,15 +9105,10 @@
         "2026-12-08T09:13:56+00:00"
       ],
       "1281212645": [
-        "2026-11-24T19:13:57+00:00",
-        "2026-11-25T18:45:56+00:00"
-      ],
-      "1358791105": [
-        "2026-11-25T02:35:23+00:00"
+        "2026-11-25T18:45:56+00:00",
+        "2026-12-09T20:58:39+00:00"
       ],
       "138025700": [
-        "2026-11-24T12:37:58+00:00",
-        "2026-11-24T12:41:19+00:00",
         "2026-11-30T11:23:06+00:00",
         "2026-12-01T03:22:22+00:00",
         "2026-12-08T08:29:10+00:00",
@@ -9151,31 +9118,16 @@
         "2026-12-08T08:38:11+00:00"
       ],
       "7454623139": [
-        "2026-11-24T06:21:13+00:00",
-        "2026-11-24T06:33:22+00:00",
-        "2026-11-24T06:38:59+00:00",
-        "2026-11-24T06:52:10+00:00",
         "2026-11-30T05:08:47+00:00",
         "2026-12-02T21:24:56+00:00",
         "2026-12-08T08:09:14+00:00",
         "2026-12-08T08:09:20+00:00"
       ],
       "9231217046": [
-        "2026-11-24T13:09:28+00:00",
         "2026-11-30T12:48:08+00:00",
         "2026-12-02T00:53:25+00:00"
       ],
-      "9010956720": [
-        "2026-11-24T20:58:05+00:00"
-      ],
       "9180973223": [
-        "2026-11-24T05:56:12+00:00",
-        "2026-11-24T06:00:13+00:00",
-        "2026-11-24T06:08:59+00:00",
-        "2026-11-24T06:26:11+00:00",
-        "2026-11-24T06:36:04+00:00",
-        "2026-11-24T06:46:06+00:00",
-        "2026-11-24T06:54:34+00:00",
         "2026-12-01T23:03:23+00:00"
       ],
       "8353586922": [
@@ -9270,8 +9222,6 @@
         "2026-12-02T07:17:15+00:00"
       ],
       "8583905719": [
-        "2026-11-24T16:45:33+00:00",
-        "2026-11-24T16:51:32+00:00",
         "2026-11-30T18:48:17+00:00",
         "2026-12-02T23:47:55+00:00",
         "2026-12-04T03:54:27+00:00"
@@ -9420,7 +9370,7 @@
     },
     "40585": {
       "6144366145": 172,
-      "1698524397": 2780,
+      "1698524397": 2781,
       "7130942567": 75,
       "138025700": 102,
       "5443237599": 50,
@@ -9441,7 +9391,7 @@
       "8729190676": 14,
       "8969117742": 16,
       "1358791105": 27,
-      "1281212645": 14,
+      "1281212645": 15,
       "9118715778": 2,
       "9231217046": 8,
       "8940117861": 2,
@@ -10016,7 +9966,7 @@
       "1281212645": {
         "22": 1,
         "23": 2,
-        "20": 1,
+        "20": 2,
         "21": 1,
         "18": 2,
         "4": 3,
@@ -10499,7 +10449,7 @@
         "23": 65,
         "0": 93,
         "1": 116,
-        "2": 128,
+        "2": 129,
         "3": 158,
         "7": 207,
         "22": 55,
@@ -11109,7 +11059,7 @@
         "5": 1,
         "6": 1,
         "0": 4,
-        "2": 1
+        "2": 2
       },
       "9118715778": {
         "3": 2
@@ -11407,7 +11357,7 @@
         "0": 437,
         "1": 541,
         "2": 292,
-        "3": 135,
+        "3": 136,
         "4": 355
       },
       "138025700": {
@@ -11613,7 +11563,7 @@
       "8729190676": 102,
       "8969117742": 406,
       "1358791105": 933,
-      "1281212645": 300,
+      "1281212645": 314,
       "9118715778": 131,
       "9231217046": 678,
       "8940117861": 123,
@@ -11667,7 +11617,7 @@
       "5443237599": 4
     },
     "40585": {
-      "1698524397": 41196,
+      "1698524397": 41202,
       "138025700": 1602,
       "7077683276": 1102,
       "7863964681": 2003,
@@ -11699,7 +11649,7 @@
   },
   "session_counts": {
     "51357": 61,
-    "40585": 161,
+    "40585": 162,
     "107171": 78,
     "107151": 30,
     "25059": 88,
@@ -11712,7 +11662,7 @@
   },
   "session_last_day": {
     "51357": "2026-12-08",
-    "40585": "2026-12-07",
+    "40585": "2026-12-10",
     "107171": "2026-12-07",
     "107151": "2026-05-05",
     "25059": "2026-12-08",
@@ -13210,7 +13160,7 @@
       "1698524397": 1
     },
     "144765": {
-      "8353586922": 3
+      "1281212645": 1
     },
     "51357": {
       "1698524397": 1
@@ -13225,7 +13175,7 @@
       "1358791105": 1
     },
     "137075": {
-      "1358791105": 2
+      "1698524397": 1
     },
     "52083": {
       "1698524397": 3
@@ -13334,7 +13284,7 @@
       ]
     },
     "40585": {
-      "last": "2026-12-07T08:01:42+00:00",
+      "last": "2026-12-10T02:59:53+00:00",
       "gaps": [
         [
           "2026-10-24T15:24:39+00:00",
@@ -13501,59 +13451,59 @@
   },
   "token_nudges": {
     "25059": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "66154": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "76799": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {
-        "slab": "2026-12-06T10:13:19.881562+00:00",
-        "joseph": "2026-12-06T10:13:19.881562+00:00",
-        "inquisitor azrael staine": "2026-12-06T10:13:19.881562+00:00",
-        "freck": "2026-12-06T10:13:19.881562+00:00",
-        "tekuam": "2026-12-06T10:13:19.881562+00:00",
-        "inquisitor azrael staine's familiar": "2026-12-06T10:13:19.881562+00:00",
-        "yvlon byres": "2026-12-06T10:13:19.881562+00:00",
-        "zalaralith \"zal\" di concordia": "2026-12-06T10:13:19.881562+00:00",
-        "bemos4": "2026-12-06T10:13:19.881562+00:00",
+        "slab": "2026-12-09T10:43:24.678157+00:00",
+        "joseph": "2026-12-09T10:43:24.678157+00:00",
+        "inquisitor azrael staine": "2026-12-09T10:43:24.678157+00:00",
+        "freck": "2026-12-09T10:43:24.678157+00:00",
+        "tekuam": "2026-12-09T10:43:24.678157+00:00",
+        "inquisitor azrael staine's familiar": "2026-12-09T10:43:24.678157+00:00",
+        "yvlon byres": "2026-12-09T10:43:24.678157+00:00",
+        "zalaralith \"zal\" di concordia": "2026-12-09T10:43:24.678157+00:00",
+        "bemos4": "2026-12-09T10:43:24.678157+00:00",
         "hemlock tomes, arcane investigator extrodinare": "2026-12-08T10:13:24.069068+00:00"
       }
     },
     "51357": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "40585": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "52083": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {
-        "lai": "2026-12-06T10:13:19.881562+00:00"
+        "lai": "2026-12-09T10:43:24.678157+00:00"
       }
     },
     "107171": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "146645": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "107151": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     },
     "4629": {
-      "scanned": "2026-12-08T10:13:24.069068+00:00",
+      "scanned": "2026-12-09T10:43:24.678157+00:00",
       "pinged": {}
     }
   },
-  "_backup_timestamp": "2026-12-09T05:13:29.153722+00:00",
+  "_backup_timestamp": "2026-12-10T05:43:24.389363+00:00",
   "_backup_version": "4.96.2"
 }
