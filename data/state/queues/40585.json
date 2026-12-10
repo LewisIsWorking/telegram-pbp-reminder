@@ -34,15 +34,6 @@
       "time": "2026-12-08T14:09:40+00:00",
       "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (Zerius 5ft up, 20 ft SE, 5 ft S. Little Dread 30ft SE, 5 ft S)",
       "media_group_id": null
-    },
-    {
-      "message_id": 195511,
-      "thread_id": 137075,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-08T14:10:06+00:00",
-      "preview": "[media]",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1311,7 +1302,9 @@
     "msg:195070",
     "2026-12-06 16:09:56",
     "msg:195078",
-    "2026-12-06 16:17:57"
+    "2026-12-06 16:17:57",
+    "msg:195511",
+    "2026-12-08 14:10:06"
   ],
   "reply_log": [
     {
@@ -7242,17 +7235,26 @@
       "player": "Ryo",
       "preview": "Leopard glares downwards at the disgusting creature that dared to try and use th",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-10T02:59:53+00:00",
+      "pid": "40585",
+      "msg_id": "195511",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-08 14:09:40|2026-12-08 14:10:06",
+      "fingerprint": "2026-12-08 14:09:40",
       "msg_ids": [
-        195627
+        195635
       ],
-      "last_posted_at": "2026-12-10T02:43:35.586739+00:00",
+      "last_posted_at": "2026-12-10T03:13:38.727213+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
@@ -7269,8 +7271,7 @@
     }
   },
   "probed": {
-    "195509": "2026-12-09T20:43:27.227430+00:00",
-    "195510": "2026-12-09T20:43:27.227430+00:00",
-    "195511": "2026-12-09T21:21:05.179156+00:00"
+    "195509": "2026-12-10T03:13:22.758639+00:00",
+    "195510": "2026-12-10T03:13:22.758639+00:00"
   }
 }
