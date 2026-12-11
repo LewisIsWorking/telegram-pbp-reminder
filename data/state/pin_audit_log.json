@@ -1,65 +1,5 @@
 [
   {
-    "timestamp": "2026-11-07T19:51:43.892248+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4274,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-07T20:13:32.329402+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4276,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-07T20:28:24.324393+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4277,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-07T20:51:53.289672+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 188899,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "recruit_focus_post.py:171"
-  },
-  {
-    "timestamp": "2026-11-07T20:51:54.137882+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4278,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-07T21:13:26.081060+00:00",
-    "action": "pin",
-    "chat_id": -1001661053273,
-    "message_id": 189065,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "sender.py:53"
-  },
-  {
     "timestamp": "2026-11-07T21:13:26.456133+00:00",
     "action": "unpin",
     "chat_id": -1001661053273,
@@ -29994,6 +29934,66 @@
     "action": "delete",
     "chat_id": -1001661053273,
     "message_id": 195751,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:47.254573+00:00",
+    "action": "pin",
+    "chat_id": -1001661053273,
+    "message_id": 195776,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:47.696007+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 195757,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "gm_queue_history.py:135"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:47.987801+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 195757,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:48.291333+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 195758,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:48.648621+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 195759,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-11T13:13:48.927457+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 195760,
     "ok": true,
     "refused": false,
     "bot_owned": true,
