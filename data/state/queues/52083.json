@@ -18,6 +18,24 @@
       "time": "2026-12-10T10:20:09+00:00",
       "preview": "Rune, standing there and observing the chaos unfolding just puts a paw to his forehead and drags it down his muzzle. Taking a deep breath he puts out his keycard with one paw as he walks over to Nikk-Nakk and pokes him on the shoulder to get his attention.",
       "media_group_id": null
+    },
+    {
+      "message_id": 195801,
+      "thread_id": 52083,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-11T14:16:46+00:00",
+      "preview": "\"I was \u2605WAITING FOR THAT!\u2605.\"\nAs rune swipes his card Livy connects to the card reader through her \u2605SUPER IDOL WAVES\u2605.\nShe will try to hack the reader so that either:\n\n- It DOESN'T LOG the card used\n- It logs a different, probably inexistant random ID\n- She can track the log's path through the network and pinpoint where the logs are so that she can go physically delete it if it's in this building (unlikely)\n\nWhichever she can manage\n\nIMO this should be an easier DC than straight up opening the do",
+      "media_group_id": null
+    },
+    {
+      "message_id": 195802,
+      "thread_id": 52083,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-11T14:19:10+00:00",
+      "preview": "[media]",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -2800,11 +2818,11 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-12-10 10:03:26|2026-12-10 10:20:09",
+      "fingerprint": "2026-12-10 10:03:26|2026-12-10 10:20:09|2026-12-11 14:16:46|2026-12-11 14:19:10",
       "msg_ids": [
-        195678
+        195811
       ],
-      "last_posted_at": "2026-12-10T10:43:58.848088+00:00",
+      "last_posted_at": "2026-12-11T14:43:39.992412+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": null
     },
@@ -2824,6 +2842,8 @@
   },
   "probed": {
     "195670": "2026-12-11T12:13:30.655870+00:00",
-    "195671": "2026-12-11T12:13:30.655870+00:00"
+    "195671": "2026-12-11T12:13:30.655870+00:00",
+    "195801": "2026-12-11T14:43:25.096884+00:00",
+    "195802": "2026-12-11T14:43:25.096884+00:00"
   }
 }

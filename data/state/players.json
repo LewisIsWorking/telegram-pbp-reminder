@@ -28,7 +28,7 @@
       "username": "MrNegetZ",
       "campaign_name": "Kibwe",
       "pbp_topic_id": "40585",
-      "last_post_time": "2026-12-05T22:12:53+00:00",
+      "last_post_time": "2026-12-11T13:59:16+00:00",
       "last_warned_week": 0
     },
     "1242:6464119705": {
@@ -420,6 +420,16 @@
       "pbp_topic_id": "52083",
       "last_post_time": "2026-12-06T15:26:25+00:00",
       "last_warned_week": 0
+    },
+    "52083:6144366145": {
+      "user_id": "6144366145",
+      "first_name": "Anthony",
+      "last_name": "NegetZ",
+      "username": "MrNegetZ",
+      "campaign_name": "Hopeful End-Times",
+      "pbp_topic_id": "52083",
+      "last_post_time": "2026-12-11T14:19:10+00:00",
+      "last_warned_week": 0
     }
   },
   "removed_players": {
@@ -776,12 +786,6 @@
       "first_name": "Caelum",
       "username": "Thien_Ming",
       "campaign_name": "Kibwe"
-    },
-    "52083:6144366145": {
-      "removed_at": "2026-12-11T13:43:18.649934+00:00",
-      "first_name": "Anthony",
-      "username": "MrNegetZ",
-      "campaign_name": "Hopeful End-Times"
     }
   },
   "left_notices": {
@@ -843,7 +847,7 @@
       },
       "6144366145": {
         "id": 3,
-        "name": "Anthony NegetZ",
+        "name": "Anthony",
         "joined": "2026-03-27T14:23:08.283060+00:00"
       },
       "7863964681": {
@@ -885,7 +889,7 @@
     "52083": {
       "6144366145": {
         "id": 1,
-        "name": "Anthony NegetZ",
+        "name": "Anthony",
         "joined": "2026-03-27T16:19:57.447694+00:00"
       },
       "5190471248": {
@@ -2683,6 +2687,14 @@
       "name": "Anthony",
       "username": "MrNegetZ",
       "at": "2026-12-11T13:43:19.193563+00:00"
+    },
+    {
+      "event": "join",
+      "pid": "52083",
+      "user_id": "6144366145",
+      "name": "Anthony",
+      "username": "MrNegetZ",
+      "at": "2026-12-11T14:43:24.187823+00:00"
     }
   ],
   "player_boons": {
@@ -3169,7 +3181,7 @@
     "6144366145": {
       "name": "Anthony",
       "username": "MrNegetZ",
-      "last": "2026-12-11T13:42:00+00:00"
+      "last": "2026-12-11T14:23:32+00:00"
     },
     "1358791105": {
       "name": "Alastair",
@@ -3428,18 +3440,6 @@
     }
   },
   "gm_queue_size_log": [
-    [
-      "2026-12-09T13:43:28.076687+00:00",
-      14
-    ],
-    [
-      "2026-12-09T14:13:23.745295+00:00",
-      14
-    ],
-    [
-      "2026-12-09T14:43:23.131432+00:00",
-      14
-    ],
     [
       "2026-12-09T15:13:27.891557+00:00",
       14
@@ -3831,6 +3831,10 @@
     [
       "2026-12-11T13:43:18.649934+00:00",
       16
+    ],
+    [
+      "2026-12-11T14:43:25.096884+00:00",
+      19
     ]
   ]
 }

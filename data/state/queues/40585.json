@@ -34,6 +34,15 @@
       "time": "2026-12-08T14:09:40+00:00",
       "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (Zerius 5ft up, 20 ft SE, 5 ft S. Little Dread 30ft SE, 5 ft S)",
       "media_group_id": null
+    },
+    {
+      "message_id": 195798,
+      "thread_id": 137075,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-11T13:59:16+00:00",
+      "preview": "[media]",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -7250,11 +7259,11 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-08 14:09:40",
+      "fingerprint": "2026-12-08 14:09:40|2026-12-11 13:59:16",
       "msg_ids": [
-        195635
+        195809
       ],
-      "last_posted_at": "2026-12-10T03:13:38.727213+00:00",
+      "last_posted_at": "2026-12-11T14:43:34.303164+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
@@ -7272,6 +7281,7 @@
   },
   "probed": {
     "195509": "2026-12-11T10:43:17.910903+00:00",
-    "195510": "2026-12-11T10:43:17.910903+00:00"
+    "195510": "2026-12-11T10:43:17.910903+00:00",
+    "195798": "2026-12-11T14:43:25.096884+00:00"
   }
 }
