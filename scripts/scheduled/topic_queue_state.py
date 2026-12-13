@@ -146,6 +146,8 @@ def normalise_queue_keys(queues: dict) -> bool:
                      if m not in live]
         if twin.get("caught_up_msg_id") and twin["caught_up_msg_id"] not in live:
             stranded.append(twin["caught_up_msg_id"])
+        if twin.get("signpost_msg_id") and twin["signpost_msg_id"] not in live:
+            stranded.append(twin["signpost_msg_id"])
         if stranded:
             queue_pending_deletes(slot, stranded)
     return True

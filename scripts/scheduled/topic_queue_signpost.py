@@ -41,7 +41,11 @@ def retire_signpost(group_id: int, slot: dict, now: datetime) -> None:
     if not mid:
         _clear_fields(slot)
         return
-    if not is_past(slot.get("signpost_at"), now, SAFE_TO_DELETE):
+    stamp = slot.get("signpost_at")
+    # A missing stamp gets one delete attempt, not silence: a slot with
+    # no stamp predates the field, so the message is almost certainly
+    # young. If that attempt fails, the park gives it the bounded retry.
+    if not stamp or not is_past(stamp, now, SAFE_TO_DELETE):
         if not tg.delete_message(group_id, mid):
             queue_pending_deletes(slot, [mid])
     else:
@@ -51,18 +55,26 @@ def retire_signpost(group_id: int, slot: dict, now: datetime) -> None:
 
 
 def post_signpost(group_id: int, thread_id: str, slot: dict, count: int,
-                  link: str, fingerprint: str, now: datetime) -> None:
+                  link: str, fingerprint: str, now: datetime, *,
+                  silent: bool = False) -> None:
     """Send a fresh signpost and track it. A failed send is swallowed.
 
     The old signpost is retired first, so a topic holds at most one
     live signpost. On failure nothing is stored: the queue post that
     triggered this has already succeeded and must not be undone or
     blocked by the signpost.
+
+    ``silent`` sends with Telegram notifications off. It exists for
+    the age-only refresh, where the pinned message is replaced under
+    an unchanged signpost: the link target moves, so the signpost must
+    be replaced too, but nothing changed for players, so nobody may
+    be pinged for it. A real content change sends loud, as before.
     """
     retire_signpost(group_id, slot, now)
     try:
         mid = tg.send_message_id(group_id, int(thread_id),
-                                 format_signpost(count, link))
+                                 format_signpost(count, link),
+                                 silent=silent)
     except Exception:  # a signpost must never block the queue post
         return
     if not mid:

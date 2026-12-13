@@ -52,8 +52,7 @@ def sweep_aged_caught_up(group_id: int, slot: dict, now: datetime) -> bool:
 
 def _clear_thread_queue(group_id: int, thread_id: str, slot: dict,
                         *, pid: str, state: dict | None,
-                        config: dict, now: datetime,
-                        link_username: str | None = None) -> None:
+                        config: dict, now: datetime) -> None:
     """Send caught-up message and remove every stale pinned message.
 
     Slot is reset via ``SinglePin.clear``; the new caught-up message

@@ -118,8 +118,7 @@ def post_topic_queues(config: dict, scanned: dict, now: datetime,
                 continue
             if slot_msg_ids(slot) or slot.get("pending_delete") or slot.get("signpost_msg_id"):
                 _clear_thread_queue(group_id, thread_id, slot, pid=pid,
-                                    state=state, config=config, now=now,
-                                    link_username=_link_username_for(config, pid))
+                                    state=state, config=config, now=now)
                 changed = True
                 time.sleep(1)
             # A slot holding ONLY a caught-up notice never entered the

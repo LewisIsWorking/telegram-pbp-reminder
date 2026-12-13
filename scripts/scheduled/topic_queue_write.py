@@ -86,6 +86,11 @@ def _post_thread_queue(group_id: int, thread_id: str,
               f"({len(existing.msg_ids)} -> {len(chunks)}): thread={thread_id}. "
               f"Posting fresh; the old batch cannot be removed by anyone "
               f"but a human.")
+        # The signpost has its own clock: it was sent when the queue
+        # changed, so it may still be deletable even though the pinned
+        # batch is not. Retire it BEFORE the slot clear drops its fields,
+        # or it orphans in the topic and a second signpost joins it.
+        retire_signpost(group_id, slot, now)
         SinglePin.clear(slot)
         existing = SinglePin.read_batch(slot)
 
@@ -121,17 +126,29 @@ def _post_thread_queue(group_id: int, thread_id: str,
     # already saw has not changed, and a silent repost is the price of
     # keeping the message deletable. A real content change notifies as
     # it always did.
+    #
+    # The old pinned message was deleted above, so an existing signpost
+    # now links at a dead message. A content change retires it below and
+    # sends a fresh, loud signpost; an age-only refresh replaces it with
+    # a silent send - the link target moved, but nothing changed for
+    # players, so nobody is pinged for it.
     if not unchanged:
         retire_signpost(group_id, slot, now)
     new_batch = post_batch(group_id, int(thread_id), chunks,
                            pin=True, disable_notification=unchanged)
     if new_batch is not None:
         SinglePin.write_batch(slot, new_batch, fingerprint)
-        if not unchanged and new_batch.msg_ids:
-            post_signpost(group_id, thread_id, slot, len(entries),
-                          _build_link(group_id, link_username, thread_id,
-                                      str(new_batch.msg_ids[0])),
-                          fingerprint, now)
+        if new_batch.msg_ids:
+            if not unchanged:
+                post_signpost(group_id, thread_id, slot, len(entries),
+                              _build_link(group_id, link_username, thread_id,
+                                          str(new_batch.msg_ids[0])),
+                              fingerprint, now)
+            elif slot.get("signpost_msg_id"):
+                post_signpost(group_id, thread_id, slot, len(entries),
+                              _build_link(group_id, link_username, thread_id,
+                                          str(new_batch.msg_ids[0])),
+                              fingerprint, now, silent=True)
         print(f"Topic queue {'refreshed (age)' if unchanged else 'posted'}: "
               f"thread={thread_id} entries={len(entries)} "
               f"chunks={len(chunks)}")

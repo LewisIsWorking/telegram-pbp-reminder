@@ -1,8 +1,9 @@
 """Signpost messages for per-topic pinned queues.
 
 Drives the real write/clear paths and asserts on what reached Telegram:
-one fresh signpost per real change, none on a no-change run or an
-age-only refresh, and no delete attempt past the 48-hour wall.
+one fresh signpost per real change, none on a no-change run, a silent
+replacement on an age-only refresh, and no delete attempt past the
+48-hour wall.
 """
 
 import os
@@ -37,6 +38,7 @@ def tg_calls(monkeypatch):
     def _send(chat, tid, body, **kw):
         counter["n"] += 1
         calls["send"].append(body)
+        calls.setdefault("silent_flags", []).append(kw.get("silent", False))
         return counter["n"]
 
     monkeypatch.setattr(tg, "edit_message",
@@ -72,7 +74,10 @@ class TestPosting:
         # fingerprint of _entries(1) is "2026-12-13 10:00:00": unchanged
         assert tg_calls["send"] == []
 
-    def test_age_only_refresh_sends_no_signpost(self, tg_calls):
+    def test_age_only_refresh_sends_no_loud_signpost(self, tg_calls):
+        # The replaced signpost must be silent (no ping for a no-change
+        # refresh) and must link at the NEW pinned message, not the
+        # deleted one it replaced.
         from scheduled.topic_queue_write import _post_thread_queue
         slot = {"msg_ids": [900], "fingerprint": "2026-12-13 10:00:00",
                 "last_posted_at": (_NOW - timedelta(hours=40)).isoformat(),
@@ -81,10 +86,18 @@ class TestPosting:
                 "signpost_fingerprint": "2026-12-13 10:00:00"}
         _post_thread_queue(_GROUP, _THREAD, slot, _entries(1)[:1], _NOW,
                            link_username="Path_Wars")
-        assert _signposts(tg_calls) == []
-        # old signpost was not retired on an age-only refresh
-        assert 501 not in tg_calls["delete"]
-        assert slot.get("signpost_msg_id") == 501
+        # The pinned message was replaced, so the old signpost (which
+        # linked at the deleted message) is retired and a fresh one
+        # points at the new message. It must be silent: an age refresh
+        # never pings players.
+        assert 501 in tg_calls["delete"]
+        signs = _signposts(tg_calls)
+        assert len(signs) == 1
+        assert f"/{_THREAD}/{slot['msg_ids'][0]}" in signs[0]
+        assert slot["msg_ids"][0] != 900
+        flags = tg_calls.get("silent_flags", [])
+        body_idx = tg_calls["send"].index(signs[0])
+        assert flags[body_idx] is True
 
     def test_failed_signpost_send_does_not_block_queue(self, tg_calls, monkeypatch):
         import telegram as tg
@@ -118,6 +131,27 @@ class TestPosting:
         assert 601 not in (slot.get("pending_delete") or [])
         assert slot["signpost_msg_id"] != 601
 
+    def test_failed_chunk_edit_retires_signpost_before_clear(self, tg_calls):
+        # Past the wall with a chunk-count change: the edit fails, the
+        # fallthrough posts fresh, and the slot is cleared. The signpost
+        # has its own clock and may still be deletable, so it must be
+        # retired BEFORE the clear drops its fields - otherwise it
+        # orphans in the topic and the fresh signpost joins it.
+        from scheduled.topic_queue_write import _post_thread_queue
+        slot = {"msg_ids": [900, 901], "pin_id": 900, "fingerprint": "stale",
+                "last_posted_at": (_NOW - timedelta(hours=57.5)).isoformat(),
+                "signpost_msg_id": 602,
+                "signpost_at": (_NOW - timedelta(hours=2)).isoformat(),
+                "signpost_fingerprint": "stale", "pending_delete": []}
+        _post_thread_queue(_GROUP, _THREAD, slot, _entries(1), _NOW,
+                           link_username="Path_Wars")
+        assert 602 in tg_calls["delete"]
+        assert slot.get("signpost_msg_id") != 602
+        assert slot["signpost_msg_id"]
+        signs = _signposts(tg_calls)
+        assert len(signs) == 1
+        assert f"/{_THREAD}/{slot['msg_ids'][0]}" in signs[0]
+
 
 class TestRetireOnClear:
     def test_clear_retires_signpost(self, tg_calls):
@@ -141,6 +175,15 @@ class TestRetireOnClear:
         assert tg_calls["delete"] == []
         assert not slot.get("signpost_msg_id")
         assert not slot.get("pending_delete")
+
+    def test_missing_signpost_stamp_gets_one_delete_attempt(self, tg_calls):
+        from scheduled.topic_queue_signpost import retire_signpost
+        slot = {"signpost_msg_id": 889, "signpost_fingerprint": "fp"}
+        retire_signpost(_GROUP, slot, _NOW)
+        # No stamp means the slot predates the field: the message is
+        # almost certainly young, so one attempt is worth making.
+        assert tg_calls["delete"] == [889]
+        assert not slot.get("signpost_msg_id")
 
 
 class TestStateScan:
