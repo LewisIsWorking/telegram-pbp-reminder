@@ -65,7 +65,6 @@ def _post_thread_queue(group_id: int, thread_id: str,
     # deletes. `batch_is_stale` will keep asking for a republish that
     # `can_still_delete` keeps refusing, which is the correct standoff:
     # the message stays current by edit and is never orphaned.
-    signpost_retired_early = False
     if not existing.is_empty and not can_still_delete(slot, now):
         if existing.edit_all(group_id, chunks):
             slot["fingerprint"] = fingerprint
@@ -90,8 +89,7 @@ def _post_thread_queue(group_id: int, thread_id: str,
         # The signpost has its own clock: it was sent when the queue
         # changed, so it may still be deletable even though the pinned
         # batch is not. Retire it BEFORE the slot clear drops its fields,
-        # or it orphans in the topic and a second signpost joins it.
-        signpost_retired_early = bool(slot.get("signpost_msg_id"))
+        # or it orphans in the topic.
         retire_signpost(group_id, slot, now)
         SinglePin.clear(slot)
         existing = SinglePin.read_batch(slot)
@@ -129,28 +127,18 @@ def _post_thread_queue(group_id: int, thread_id: str,
     # keeping the message deletable. A real content change notifies as
     # it always did.
     #
-    # The old pinned message was deleted above, so an existing signpost
-    # now links at a dead message. A content change retires it below and
-    # sends a fresh, loud signpost; an age-only refresh replaces it with
-    # a silent send - the link target moved, but nothing changed for
-    # players, so nobody is pinged for it.
-    if not unchanged:
-        retire_signpost(group_id, slot, now)
+    # ⭐ Signposts go up ONLY when the queue is edited in place (the
+    # branch above), because an edit gives players no new message to
+    # open. A fresh post IS the new message, so a signpost beside it is
+    # a second ping for the same change (Lewis, 2026-12-13: "It should
+    # be only when the queue is edited in place"). Any signpost left
+    # from an earlier edit links at the batch just deleted, so it is
+    # retired here and not replaced.
+    retire_signpost(group_id, slot, now)
     new_batch = post_batch(group_id, int(thread_id), chunks,
                            pin=True, disable_notification=unchanged)
     if new_batch is not None:
         SinglePin.write_batch(slot, new_batch, fingerprint)
-        if new_batch.msg_ids:
-            if not unchanged:
-                post_signpost(group_id, thread_id, slot, len(entries),
-                              _build_link(group_id, link_username, thread_id,
-                                          str(new_batch.msg_ids[0])),
-                              fingerprint, now)
-            elif slot.get("signpost_msg_id") or signpost_retired_early:
-                post_signpost(group_id, thread_id, slot, len(entries),
-                              _build_link(group_id, link_username, thread_id,
-                                          str(new_batch.msg_ids[0])),
-                              fingerprint, now, silent=True)
         print(f"Topic queue {'refreshed (age)' if unchanged else 'posted'}: "
               f"thread={thread_id} entries={len(entries)} "
               f"chunks={len(chunks)}")
