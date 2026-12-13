@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.96.4] - 2026-12-13
+
+### Fixed
+
+**CI failure alerts name the failed tests again.** The new ci_alert tests wrote and then deleted /tmp/pytest_output.txt, the same file CI fills with the live test run while those tests are running. So a real failure alert could only say "could not read output". The tests now use their own temp file (the path comes from PYTEST_OUTPUT, default unchanged), and a test checks the real file is never touched.
+
+**A coverage-only failure says so.** With the new 99.5% coverage gate, the test job can fail with every test passing. The alert now says "All tests passed, but coverage is below the gate" and quotes pytest-cov's line, instead of pointing at failed tests that do not exist.
+
 ## [4.96.3] - 2026-12-13
 
 ### Fixed

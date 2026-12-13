@@ -9,9 +9,10 @@ config.json sits at the temp root, and a fake requests module is seeded
 in sys.modules before the run, so the suite's network guard can never
 fire and no real call can happen.
 
-On Windows '/tmp/pytest_output.txt' is the root of the current drive;
-this file creates C:/tmp once and writes the fixture there, removing it
-afterwards. Nothing else in the suite reads that path.
+⛔ The fixture output goes to a file in tmp_path, passed through
+PYTEST_OUTPUT. These tests used to write and delete the real
+/tmp/pytest_output.txt, which is the file CI's `tee` is filling with the
+live run at that moment, so real failure alerts could not read it.
 """
 
 import importlib.util
@@ -24,7 +25,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = REPO / "scripts"
-OUT = Path("/tmp/pytest_output.txt")
 
 # ci_alert reads config through helpers_pkg, which other tests import and
 # hold in sys.modules. Snapshot and restore them around each run.
@@ -44,6 +44,7 @@ def _fake_requests():
 
 
 def _stage(tmp_path, config, output, token, sha):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     scripts = tmp_path / "scripts"
     shutil.copytree(SCRIPTS, scripts,
                     ignore=shutil.ignore_patterns(
@@ -52,8 +53,7 @@ def _stage(tmp_path, config, output, token, sha):
     (tmp_path / "config.json").write_text(
         json.dumps(config), encoding="utf-8")
     if output is not None:
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(output, encoding="utf-8")
+        (tmp_path / "pytest_output.txt").write_text(output, encoding="utf-8")
     return scripts
 
 
@@ -66,6 +66,7 @@ def _run(tmp_path, monkeypatch, *, output=None, config=None,
     monkeypatch.setitem(sys.modules, "requests", fake)
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", token)
     monkeypatch.setenv("GITHUB_SHA", sha)
+    monkeypatch.setenv("PYTEST_OUTPUT", str(tmp_path / "pytest_output.txt"))
     monkeypatch.chdir(tmp_path)
     monkeypatch.syspath_prepend(str(scripts))
     saved = {n: sys.modules.get(n) for n in _PKG_NAMES}
@@ -81,81 +82,82 @@ def _run(tmp_path, monkeypatch, *, output=None, config=None,
     return fake.calls
 
 
-def _cleanup_out():
-    try:
-        OUT.unlink(missing_ok=True)
-    except OSError:
-        pass
-
 
 def test_failed_tests_are_posted_to_the_bot_health_topic(tmp_path, monkeypatch):
-    try:
-        output = ("FAILED scripts/test_x.py::test_a - AssertionError\n"
-                  "FAILED scripts/test_y.py::test_b - KeyError\n"
-                  "3 failed, 9 passed\n")
-        calls = _run(tmp_path, monkeypatch, output=output)
-        assert len(calls) == 1
-        assert calls[0]["url"] == (
-            "https://api.telegram.org/bottok123/sendMessage")
-        payload = calls[0]["json"]
-        assert payload["chat_id"] == -1001
-        assert payload["message_thread_id"] == 767
-        assert "Tests failed on push (sha: abcdef12)" in payload["text"]
-        assert "test_a" in payload["text"] and "test_b" in payload["text"]
-        assert importlib.util.find_spec("ci_alert") is not None
-    finally:
-        _cleanup_out()
+    output = ("FAILED scripts/test_x.py::test_a - AssertionError\n"
+              "FAILED scripts/test_y.py::test_b - KeyError\n"
+              "3 failed, 9 passed\n")
+    calls = _run(tmp_path, monkeypatch, output=output)
+    assert len(calls) == 1
+    assert calls[0]["url"] == (
+        "https://api.telegram.org/bottok123/sendMessage")
+    payload = calls[0]["json"]
+    assert payload["chat_id"] == -1001
+    assert payload["message_thread_id"] == 767
+    assert "Tests failed on push (sha: abcdef12)" in payload["text"]
+    assert "test_a" in payload["text"] and "test_b" in payload["text"]
+    assert importlib.util.find_spec("ci_alert") is not None
 
 
 def test_coverage_gaps_are_posted_when_no_tests_failed(tmp_path, monkeypatch):
-    try:
-        output = ("scripts/foo.py  100  20  80%   MISSING\n"
-                  "TOTAL  100  5  95%\n")
-        calls = _run(tmp_path, monkeypatch, output=output)
-        assert len(calls) == 1
-        text = calls[0]["json"]["text"]
-        assert "Coverage gaps:" in text
-        assert "foo.py" in text
-    finally:
-        _cleanup_out()
+    output = ("scripts/foo.py  100  20  80%   MISSING\n"
+              "TOTAL  100  5  95%\n")
+    calls = _run(tmp_path, monkeypatch, output=output)
+    assert len(calls) == 1
+    text = calls[0]["json"]["text"]
+    assert "Coverage gaps:" in text
+    assert "foo.py" in text
 
 
 def test_no_failures_and_no_gaps_says_to_see_actions(tmp_path, monkeypatch):
-    try:
-        calls = _run(tmp_path, monkeypatch, output="all passed\n")
-        assert len(calls) == 1
-        assert "(see GitHub Actions for details)" in calls[0]["json"]["text"]
-    finally:
-        _cleanup_out()
+    calls = _run(tmp_path, monkeypatch, output="all passed\n")
+    assert len(calls) == 1
+    assert "(see GitHub Actions for details)" in calls[0]["json"]["text"]
 
 
 def test_a_missing_output_file_is_reported_in_the_alert(tmp_path, monkeypatch):
-    try:
-        _cleanup_out()
-        calls = _run(tmp_path, monkeypatch, output=None)
-        assert len(calls) == 1
-        assert "could not read output" in calls[0]["json"]["text"]
-    finally:
-        _cleanup_out()
+    calls = _run(tmp_path, monkeypatch, output=None)
+    assert len(calls) == 1
+    assert "could not read output" in calls[0]["json"]["text"]
 
 
 def test_no_token_skips_the_post(tmp_path, monkeypatch, capsys):
-    try:
-        calls = _run(tmp_path, monkeypatch,
-                     output="FAILED scripts/test_x.py::test_a\n", token="")
-        assert calls == []
-        assert "skipping alert" in capsys.readouterr().out
-    finally:
-        _cleanup_out()
+    calls = _run(tmp_path, monkeypatch,
+                 output="FAILED scripts/test_x.py::test_a\n", token="")
+    assert calls == []
+    assert "skipping alert" in capsys.readouterr().out
 
 
 def test_a_route_without_a_thread_skips_the_post(tmp_path, monkeypatch, capsys):
-    try:
-        calls = _run(
-            tmp_path, monkeypatch,
-            output="FAILED scripts/test_x.py::test_a\n",
-            config={"group_id": -1001})
-        assert calls == []
-        assert "skipping alert" in capsys.readouterr().out
-    finally:
-        _cleanup_out()
+    calls = _run(
+        tmp_path, monkeypatch,
+        output="FAILED scripts/test_x.py::test_a\n",
+        config={"group_id": -1001})
+    assert calls == []
+    assert "skipping alert" in capsys.readouterr().out
+
+
+def test_a_coverage_gate_shortfall_is_named(tmp_path, monkeypatch):
+    output = ("TOTAL  12996  80  99.38%\n"
+              "FAIL Required test coverage of 99.5% not reached. "
+              "Total coverage: 99.38%\n"
+              "3749 passed\n")
+    calls = _run(tmp_path, monkeypatch, output=output)
+    text = calls[0]["json"]["text"]
+    assert "coverage is below the gate" in text
+    assert "Required test coverage of 99.5% not reached" in text
+
+
+def test_the_real_ci_output_file_is_never_touched(tmp_path, monkeypatch):
+    """⛔ CI tees the live run into /tmp/pytest_output.txt while this
+    suite runs. A test that writes or deletes it destroys the very
+    output the failure alert needs."""
+    real = Path("/tmp/pytest_output.txt")
+    before = real.read_bytes() if real.exists() else None
+    _run(tmp_path / "a", monkeypatch, output="FAILED scripts/test_x.py::t\n")
+    _run(tmp_path / "b", monkeypatch, output=None)
+    after = real.read_bytes() if real.exists() else None
+    if before is None:
+        assert after is None
+    else:
+        assert after.startswith(before)  # tee may have appended
