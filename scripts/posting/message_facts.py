@@ -96,7 +96,7 @@ def _from_transcripts(message_id: int) -> dict | None:
 def _from_queue_state(message_id: int) -> dict | None:
     if not _QUEUES.exists():
         return None
-    for path in _QUEUES.glob("*.json"):
+    for path in sorted(_QUEUES.glob("*.json")):  # glob order is per-filesystem
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):

@@ -43,6 +43,9 @@ import sys
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _STATE = os.path.join(_ROOT, "data", "state")
 
+sys.path.insert(0, os.path.join(_ROOT, "scripts"))
+from scheduled.topic_queue_signpost import is_signpost  # noqa: E402
+
 
 def _load(name: str, default):
     path = os.path.join(_STATE, name)
@@ -68,10 +71,18 @@ def superseded(sent: dict, marker: str, since: str) -> list:
 
     The newest post per thread is excluded: it is the live one, and
     nothing was supposed to delete it.
+
+    ⛔ Signposts are skipped. They start with the same "📋 Unreplied:"
+    text, so counting them made each signpost "replace" the live queue
+    post it links to (2026-12-13: m196245, pinned and live, reported as
+    DROPPED). A signpost has its own lifetime, including being abandoned
+    without a delete past the 48h wall, so it is not a queue post and
+    must neither supersede one nor be audited as one.
     """
     by_thread: dict = {}
     for msg_id, record in sent.items():
-        if marker in record.get("preview", ""):
+        preview = record.get("preview", "")
+        if marker in preview and not is_signpost(preview):
             by_thread.setdefault(record.get("thread_id"), []).append(
                 (record["at"], msg_id))
     rows = []
