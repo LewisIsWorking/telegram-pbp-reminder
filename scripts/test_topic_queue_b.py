@@ -33,8 +33,8 @@ class TestPostTopicQueuesIntegration:
              patch("scheduled.topic_queue_poster._save"):
             tg_mock.send_message_id.return_value = 9999
             post_topic_queues(_CFG, scanned, _NOW)
-            # Should have sent to both threads
-            assert tg_mock.send_message_id.call_count == 2
+            # 2 threads x (queue chunk + signpost) sends
+            assert tg_mock.send_message_id.call_count == 4
             sent_threads = {call[0][1] for call in tg_mock.send_message_id.call_args_list}
             assert 40585 in sent_threads
             assert 137075 in sent_threads

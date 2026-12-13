@@ -10,6 +10,7 @@ that cannot win.**
 import telegram as tg
 from posting import SinglePin
 from scheduled.per_topic_caught_up import build_caught_up_text
+from scheduled.topic_queue_signpost import retire_signpost
 from scheduled.topic_queue_age import can_still_delete, caught_up_is_stale
 from scheduled.topic_queue_state import queue_pending_deletes, retry_pending_deletes
 from datetime import datetime
@@ -51,7 +52,8 @@ def sweep_aged_caught_up(group_id: int, slot: dict, now: datetime) -> bool:
 
 def _clear_thread_queue(group_id: int, thread_id: str, slot: dict,
                         *, pid: str, state: dict | None,
-                        config: dict, now: datetime) -> None:
+                        config: dict, now: datetime,
+                        link_username: str | None = None) -> None:
     """Send caught-up message and remove every stale pinned message.
 
     Slot is reset via ``SinglePin.clear``; the new caught-up message
@@ -65,6 +67,7 @@ def _clear_thread_queue(group_id: int, thread_id: str, slot: dict,
     ``scheduled.per_topic_caught_up.build_caught_up_text``.
     """
     retry_pending_deletes(slot, group_id)
+    retire_signpost(group_id, slot, now)
     existing = SinglePin.read_batch(slot)
     if existing.is_empty:
         return  # nothing tracked; any pending zombies were retried above

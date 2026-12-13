@@ -28,6 +28,7 @@ import telegram as tg
 from commands.queue_io import load as _load, save as _save, all_pids as _all_pids
 from commands.topic_queue_format import format_topic_queue, build_topic_fingerprint
 from helpers_pkg.campaigns import get_pair
+from helpers_pkg.groups import campaign_link_target
 from posting import SinglePin, post_batch
 from scheduled.per_topic_caught_up import build_caught_up_text
 from scheduled.topic_queue_state import (slot_msg_ids, empty_slot,
@@ -40,6 +41,11 @@ def _group_id_for(config: dict, pid: str) -> int:
     """Return the Telegram group_id for a campaign."""
     pair = get_pair(config, pid)
     return pair.get("group_id", config["group_id"]) if pair else config["group_id"]  # pragma: no cover
+
+
+def _link_username_for(config: dict, pid: str):
+    pair = get_pair(config, pid)
+    return campaign_link_target(config, pair)[1] if pair else None
 
 
 def _migrate_legacy(cq: dict, group_id: int) -> None:
@@ -95,7 +101,8 @@ def post_topic_queues(config: dict, scanned: dict, now: datetime,
         queues = cq.setdefault("topic_queues", {})
         _normalise_queue_keys(queues)
         slot = queues.setdefault(thread_id, empty_slot())
-        _post_thread_queue(group_id, thread_id, slot, entries, now)
+        _post_thread_queue(group_id, thread_id, slot, entries, now,
+                             link_username=_link_username_for(config, pid))
         _save(pid, cq)
         time.sleep(1)
 
@@ -109,9 +116,10 @@ def post_topic_queues(config: dict, scanned: dict, now: datetime,
         for thread_id, slot in list(queues.items()):
             if thread_id in active_threads:
                 continue
-            if slot_msg_ids(slot) or slot.get("pending_delete"):
+            if slot_msg_ids(slot) or slot.get("pending_delete") or slot.get("signpost_msg_id"):
                 _clear_thread_queue(group_id, thread_id, slot, pid=pid,
-                                    state=state, config=config, now=now)
+                                    state=state, config=config, now=now,
+                                    link_username=_link_username_for(config, pid))
                 changed = True
                 time.sleep(1)
             # A slot holding ONLY a caught-up notice never entered the

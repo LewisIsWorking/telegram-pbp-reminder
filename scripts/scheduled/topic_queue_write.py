@@ -19,13 +19,16 @@ from scheduled.topic_queue_state import (slot_msg_ids, empty_slot,
                                          queue_pending_deletes,
                                          retry_pending_deletes)
 from scheduled.topic_queue_state import normalise_queue_keys as _normalise_queue_keys
+from commands.queue_scan import _build_link
+from scheduled.topic_queue_signpost import post_signpost, retire_signpost
 from scheduled.topic_queue_age import (batch_is_stale, can_still_delete,
                                        caught_up_is_stale)
 
 
 
 def _post_thread_queue(group_id: int, thread_id: str,
-                       slot: dict, entries: list, now: datetime) -> None:
+                       slot: dict, entries: list, now: datetime,
+                       *, link_username: str | None = None) -> None:
     """Post or refresh the pinned queue for one physical thread.
 
     slot is a mutable dict in either schema (legacy ``msg_id`` or
@@ -66,6 +69,11 @@ def _post_thread_queue(group_id: int, thread_id: str,
         if existing.edit_all(group_id, chunks):
             slot["fingerprint"] = fingerprint
             slot["last_edited_at"] = now.isoformat()
+            if not unchanged:
+                post_signpost(group_id, thread_id, slot, len(entries),
+                              _build_link(group_id, link_username, thread_id,
+                                          str(existing.msg_ids[0])),
+                              fingerprint, now)
             print(f"Topic queue EDITED in place (past the 48h delete wall, "
                   f"so a delete would have orphaned it): thread={thread_id} "
                   f"entries={len(entries)} chunks={len(chunks)}")
@@ -113,10 +121,17 @@ def _post_thread_queue(group_id: int, thread_id: str,
     # already saw has not changed, and a silent repost is the price of
     # keeping the message deletable. A real content change notifies as
     # it always did.
+    if not unchanged:
+        retire_signpost(group_id, slot, now)
     new_batch = post_batch(group_id, int(thread_id), chunks,
                            pin=True, disable_notification=unchanged)
     if new_batch is not None:
         SinglePin.write_batch(slot, new_batch, fingerprint)
+        if not unchanged and new_batch.msg_ids:
+            post_signpost(group_id, thread_id, slot, len(entries),
+                          _build_link(group_id, link_username, thread_id,
+                                      str(new_batch.msg_ids[0])),
+                          fingerprint, now)
         print(f"Topic queue {'refreshed (age)' if unchanged else 'posted'}: "
               f"thread={thread_id} entries={len(entries)} "
               f"chunks={len(chunks)}")

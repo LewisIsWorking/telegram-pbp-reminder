@@ -1,0 +1,74 @@
+"""Fresh signpost messages that point at a topic's pinned queue.
+
+The pinned queue is sometimes edited in place (past Telegram's 48-hour
+delete wall it cannot be replaced), so players get no new message to
+open. A signpost is a new short message in the same topic on every
+real queue change, linking to the pinned queue. It is never edited.
+
+A signpost owns its own lifetime, like every tracked message: it is
+deleted while a delete can still win, parked for retry if that delete
+fails, and abandoned without an attempt once past the wall.
+"""
+
+from datetime import datetime
+
+import telegram as tg
+from scheduled.topic_queue_age import SAFE_TO_DELETE, is_past
+from scheduled.topic_queue_state import queue_pending_deletes
+
+_FIELDS = ("signpost_msg_id", "signpost_at", "signpost_fingerprint")
+
+
+def format_signpost(count: int, link: str) -> str:
+    """One-line signpost text naming the count and the pinned queue."""
+    return f"📋 Unreplied: {count}. Pinned queue: {link}"
+
+
+def _clear_fields(slot: dict) -> None:
+    for key in _FIELDS:
+        slot.pop(key, None)
+
+
+def retire_signpost(group_id: int, slot: dict, now: datetime) -> None:
+    """Delete the tracked signpost if a delete can still win, then forget it.
+
+    Past the wall the ID is abandoned: no delete is attempted and the ID
+    is not parked for retry, because a retry can never win either. The
+    three fields are always cleared, so a retired signpost cannot be
+    resurrected by a later slot clear.
+    """
+    mid = slot.get("signpost_msg_id")
+    if not mid:
+        _clear_fields(slot)
+        return
+    if not is_past(slot.get("signpost_at"), now, SAFE_TO_DELETE):
+        if not tg.delete_message(group_id, mid):
+            queue_pending_deletes(slot, [mid])
+    else:
+        print(f"Topic queue signpost past the 48h delete wall, abandoning "
+              f"without a delete attempt: msg={mid}")
+    _clear_fields(slot)
+
+
+def post_signpost(group_id: int, thread_id: str, slot: dict, count: int,
+                  link: str, fingerprint: str, now: datetime) -> None:
+    """Send a fresh signpost and track it. A failed send is swallowed.
+
+    The old signpost is retired first, so a topic holds at most one
+    live signpost. On failure nothing is stored: the queue post that
+    triggered this has already succeeded and must not be undone or
+    blocked by the signpost.
+    """
+    retire_signpost(group_id, slot, now)
+    try:
+        mid = tg.send_message_id(group_id, int(thread_id),
+                                 format_signpost(count, link))
+    except Exception:  # a signpost must never block the queue post
+        return
+    if not mid:
+        return
+    slot["signpost_msg_id"] = mid
+    slot["signpost_at"] = now.isoformat() if now else None
+    slot["signpost_fingerprint"] = fingerprint
+    print(f"Topic queue signpost posted: thread={thread_id} msg={mid} "
+          f"entries={count}")

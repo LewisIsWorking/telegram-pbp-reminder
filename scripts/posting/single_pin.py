@@ -78,4 +78,7 @@ class SinglePin:
         slot["msg_ids"] = []
         slot["fingerprint"] = ""
         slot["last_posted_at"] = None
+        slot.pop("signpost_msg_id", None)
+        slot.pop("signpost_at", None)
+        slot.pop("signpost_fingerprint", None)
         slot.pop("msg_id", None)
