@@ -1,11 +1,18 @@
 """Last coverage gaps: ci_alert in-process, gate import guard, rotation
 unknown-fit priority, and the boons history backfill.
 
-ci_alert.py runs at import, so importing it here (with the network and
+ci_alert.py runs at import, so executing it here (with the network and
 config patched) is the code path, not a copy of it. The staged-copy
 tests in test_coverage_ci_alert.py cover the same behaviour through a
 temp tree; this file covers the real module so the coverage report
 credits scripts/ci_alert.py itself.
+
+⚠️ Load ci_alert by file path, never by module name. The staged tests
+copy the whole scripts/ tree to a temp dir and prepend it to sys.path;
+that entry survives (monkeypatch restores sys.path per test, but a
+later import of "ci_alert" by name can still resolve to a temp copy
+where the paths differ). By-path loading always executes the real file,
+so coverage always lands on scripts/ci_alert.py.
 """
 
 import importlib
@@ -46,7 +53,15 @@ def _import_ci_alert(monkeypatch, tmp_path, output, token, sha):
 
     monkeypatch.setattr(requests, "post", fake_post)
     monkeypatch.setattr("builtins.open", _open_redirect(out))
-    return importlib.import_module("ci_alert"), calls
+    # Execute the real file by path (see module docstring): a name
+    # import can resolve to a staged temp copy left on sys.path.
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "ci_alert.py")
+    spec = importlib.util.spec_from_file_location("ci_alert", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["ci_alert"] = mod
+    spec.loader.exec_module(mod)
+    return mod, calls
 
 
 def _open_redirect(target):
@@ -163,3 +178,17 @@ def test_boons_backfill_fills_matching_history_record():
     _store_boon(state, "40585", "7", "Brave", "Kibwe", _NOW)
     assert state["potw_history"][0]["boon_chosen"] == "Brave"
     assert state["player_boons"]["40585"]["7"][0]["text"] == "Brave"
+
+
+def test_boons_campaign_name_falls_back_to_the_topic_id(capsys):
+    # No usable name anywhere: the topic id itself is the label, never
+    # the literal "Unknown" (see _resolve_campaign_name).
+    from boons.resolution import _resolve_campaign_name
+    assert _resolve_campaign_name({}, {}, "40585") == "40585"
+    assert "could not be resolved" in capsys.readouterr().out
+
+
+def test_rotation_cooldown_remaining_for_a_never_posted_venue():
+    from recruiting import rotation
+    venue = {"id": "never", "cooldown_days": 7}
+    assert rotation.cooldown_remaining(venue, {}, _NOW) == 0.0

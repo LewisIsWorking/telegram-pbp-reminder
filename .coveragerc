@@ -2,6 +2,13 @@
 source = scripts
 
 [report]
+# Coverage gate (Lewis, 2026-12-13): the full-suite report fails below
+# 99.5%. Set here, not on the pytest command line, so every report
+# path (CI, scripts/run_coverage.py, local runs) enforces the same
+# floor. The suite sits at 100% once the last credited lines land;
+# 99.5% leaves room for a handful of genuinely hard lines without
+# letting drift pass silently.
+fail_under = 99.5
 omit =
     scripts/test_*.py
     scripts/conftest.py
