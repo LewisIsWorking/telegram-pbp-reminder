@@ -2,8 +2,10 @@
 
 The pinned queue is sometimes edited in place (past Telegram's 48-hour
 delete wall it cannot be replaced), so players get no new message to
-open. A signpost is a new short message in the same topic on every
-real queue change, linking to the pinned queue. It is never edited.
+open. A signpost is a new short message in the same topic, linking to the
+pinned queue, sent only when a real change is EDITED into the pinned
+queue in place. A freshly posted queue is itself the new message, so it
+gets no signpost (Lewis, 2026-12-13). A signpost is never edited.
 
 A signpost owns its own lifetime, like every tracked message: it is
 deleted while a delete can still win, parked for retry if that delete
@@ -68,26 +70,18 @@ def retire_signpost(group_id: int, slot: dict, now: datetime) -> None:
 
 
 def post_signpost(group_id: int, thread_id: str, slot: dict, count: int,
-                  link: str, fingerprint: str, now: datetime, *,
-                  silent: bool = False) -> None:
+                  link: str, fingerprint: str, now: datetime) -> None:
     """Send a fresh signpost and track it. A failed send is swallowed.
 
     The old signpost is retired first, so a topic holds at most one
-    live signpost. On failure nothing is stored: the queue post that
+    live signpost. On failure nothing is stored: the queue edit that
     triggered this has already succeeded and must not be undone or
     blocked by the signpost.
-
-    ``silent`` sends with Telegram notifications off. It exists for
-    the age-only refresh, where the pinned message is replaced under
-    an unchanged signpost: the link target moves, so the signpost must
-    be replaced too, but nothing changed for players, so nobody may
-    be pinged for it. A real content change sends loud, as before.
     """
     retire_signpost(group_id, slot, now)
     try:
         mid = tg.send_message_id(group_id, int(thread_id),
-                                 format_signpost(count, link),
-                                 silent=silent)
+                                 format_signpost(count, link))
     except Exception:  # a signpost must never block the queue post
         return
     if not mid:

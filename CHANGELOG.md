@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.97.0] - 2026-12-13
+
+### Changed
+
+**Queue signposts only go up when the pinned queue is edited in place.** Past Telegram's 48-hour delete wall the bot edits the pinned queue instead of reposting it, so players get no new message, and the signpost ("📋 Unreplied: N. Pinned queue: link") is what tells them. A freshly posted queue already is the new message, so it no longer gets a signpost beside it: one queue change now sends one notification, not two. A signpost left from an earlier edit is deleted when the queue is next reposted.
+
 ## [4.96.4] - 2026-12-13
 
 ### Fixed
