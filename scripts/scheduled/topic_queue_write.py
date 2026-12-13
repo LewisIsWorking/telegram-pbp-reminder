@@ -65,6 +65,7 @@ def _post_thread_queue(group_id: int, thread_id: str,
     # deletes. `batch_is_stale` will keep asking for a republish that
     # `can_still_delete` keeps refusing, which is the correct standoff:
     # the message stays current by edit and is never orphaned.
+    signpost_retired_early = False
     if not existing.is_empty and not can_still_delete(slot, now):
         if existing.edit_all(group_id, chunks):
             slot["fingerprint"] = fingerprint
@@ -90,6 +91,7 @@ def _post_thread_queue(group_id: int, thread_id: str,
         # changed, so it may still be deletable even though the pinned
         # batch is not. Retire it BEFORE the slot clear drops its fields,
         # or it orphans in the topic and a second signpost joins it.
+        signpost_retired_early = bool(slot.get("signpost_msg_id"))
         retire_signpost(group_id, slot, now)
         SinglePin.clear(slot)
         existing = SinglePin.read_batch(slot)
@@ -144,7 +146,7 @@ def _post_thread_queue(group_id: int, thread_id: str,
                               _build_link(group_id, link_username, thread_id,
                                           str(new_batch.msg_ids[0])),
                               fingerprint, now)
-            elif slot.get("signpost_msg_id"):
+            elif slot.get("signpost_msg_id") or signpost_retired_early:
                 post_signpost(group_id, thread_id, slot, len(entries),
                               _build_link(group_id, link_username, thread_id,
                                           str(new_batch.msg_ids[0])),
