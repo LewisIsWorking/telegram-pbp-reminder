@@ -13,7 +13,18 @@ Usage:
 import os
 import sys
 import json
+import time
+
 import requests
+
+# ⛔ This step runs BEFORE the inactivity checker in the same CI job, so
+# an exception here skipped the whole hourly pass. That happened on
+# 2026-12-13 16:26 (run 49134019911): one "Connection reset by peer"
+# from Telegram on the second setMyCommands call killed the job. The
+# menu is re-sent every run, so a miss costs nothing; a crash costs a
+# run. Retry a few times, then report and move on, never raise.
+_ATTEMPTS = 3
+_BACKOFF_SECONDS = 2
 
 
 EVERYONE_COMMANDS = [
@@ -117,38 +128,46 @@ def _fmt(commands: list[tuple[str, str]]) -> list[dict]:
     return [{"command": cmd, "description": desc} for cmd, desc in commands]
 
 
+def _set_scope(api: str, commands: list[dict], scope: str) -> dict | None:
+    """setMyCommands for one scope. Returns Telegram's reply, or None
+    when every attempt hit a network error or an unreadable body."""
+    for attempt in range(1, _ATTEMPTS + 1):
+        try:
+            resp = requests.post(f"{api}/setMyCommands", json={
+                "commands": commands, "scope": {"type": scope},
+            }, timeout=30)
+            return resp.json()
+        except (requests.RequestException, ValueError) as error:
+            print(f"setMyCommands ({scope}) attempt {attempt}/{_ATTEMPTS} "
+                  f"failed: {error}")
+            if attempt < _ATTEMPTS:
+                time.sleep(_BACKOFF_SECONDS * attempt)
+    print(f"Gave up on the {scope} command menu this run; "
+          f"the next run sends it again.")
+    return None
+
+
 def set_commands(token: str) -> None:
     api = f"https://api.telegram.org/bot{token}"
 
     # Scope 1: all group members see player commands
-    resp = requests.post(f"{api}/setMyCommands", json={
-        "commands": _fmt(EVERYONE_COMMANDS),
-        "scope": {"type": "all_group_chats"},
-    })
-    data = resp.json()
-    if data.get("ok"):
+    data = _set_scope(api, _fmt(EVERYONE_COMMANDS), "all_group_chats")
+    if data and data.get("ok"):
         print(f"Set {len(EVERYONE_COMMANDS)} commands for all group members")
     else:
         print(f"FAILED (group): {data}")
 
     # Scope 2: group admins see full command set (player + GM)
     all_cmds = EVERYONE_COMMANDS + GM_COMMANDS
-    resp = requests.post(f"{api}/setMyCommands", json={
-        "commands": _fmt(all_cmds),
-        "scope": {"type": "all_chat_administrators"},
-    })
-    data = resp.json()
-    if data.get("ok"):
+    data = _set_scope(api, _fmt(all_cmds), "all_chat_administrators")
+    if data and data.get("ok"):
         print(f"Set {len(all_cmds)} commands for group admins")
     else:
         print(f"FAILED (admin): {data}")
 
     # Clear default scope (DMs etc) - bot is group-only
-    resp = requests.post(f"{api}/setMyCommands", json={
-        "commands": [],
-        "scope": {"type": "default"},
-    })
-    if resp.json().get("ok"):
+    data = _set_scope(api, [], "default")
+    if data and data.get("ok"):
         print("Cleared default scope (DMs)")
 
     print("Done!")
