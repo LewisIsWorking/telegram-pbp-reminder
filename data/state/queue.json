@@ -204,9 +204,6 @@
       "2026-12-08T07:40:11.729221+00:00"
     ],
     "40585": [
-      "2026-04-16T08:37:24.328578+00:00",
-      "2026-04-16T08:37:24.331501+00:00",
-      "2026-04-18T08:16:26.545374+00:00",
       "2026-04-18T08:16:26.548228+00:00",
       "2026-04-18T08:16:26.550049+00:00",
       "2026-04-18T08:16:26.551821+00:00",
@@ -703,7 +700,10 @@
       "2026-12-12T23:43:17.443861+00:00",
       "2026-12-12T23:51:14.838090+00:00",
       "2026-12-13T12:39:44.370396+00:00",
-      "2026-12-13T13:25:01.113326+00:00"
+      "2026-12-13T13:25:01.113326+00:00",
+      "2026-12-13T13:31:32.143768+00:00",
+      "2026-12-13T13:31:32.668348+00:00",
+      "2026-12-13T13:31:32.674382+00:00"
     ],
     "107171": [
       "2026-03-21T21:07:13.858338+00:00",
@@ -2245,27 +2245,6 @@
   "queue_archive": [
     {
       "pid": "107171",
-      "time": "2026-11-17T18:57:40.682390+00:00",
-      "player": "Ryo",
-      "preview": "As they were guided to the table by the green lights Zels wa",
-      "msg_id": "190160"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-11-17T19:04:29.246656+00:00",
-      "player": "Diabla \"Bella\" Alzarin",
-      "preview": "Bella does not seem at all bothered by their host's apparent",
-      "msg_id": "190344"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-11-17T19:12:38.049911+00:00",
-      "player": "Laetheron",
-      "preview": "\"It's not very like the Professor to be this late, hmm. Supp",
-      "msg_id": "190378"
-    },
-    {
-      "pid": "107171",
       "time": "2026-11-17T19:12:38.055626+00:00",
       "player": "Laetheron",
       "preview": "\"Well, I'd guess not serving food would save on costs. Certa",
@@ -3642,6 +3621,27 @@
       "player": "Alastair",
       "preview": "\"Argh damn it!\" Zerius yells as he bumps into the wall. He p",
       "msg_id": "195509"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-13T13:31:32.143768+00:00",
+      "player": "Alastair",
+      "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (",
+      "msg_id": "195510"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-13T13:31:32.668348+00:00",
+      "player": "Anthony",
+      "preview": "[media]",
+      "msg_id": "195798"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-13T13:31:32.674382+00:00",
+      "player": "Anthony",
+      "preview": "So I'm not thrown off course and can go where i want.",
+      "msg_id": "195984"
     }
   ],
   "pending_potw_boons": {

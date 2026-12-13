@@ -18,33 +18,6 @@
       "preview": "[media]"
     },
     {
-      "message_id": 195510,
-      "thread_id": 137075,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-08T14:09:40+00:00",
-      "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (Zerius 5ft up, 20 ft SE, 5 ft S. Little Dread 30ft SE, 5 ft S)",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195798,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-11T13:59:16+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195984,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-12T23:38:43+00:00",
-      "preview": "So I'm not thrown off course and can go where i want.",
-      "media_group_id": null
-    },
-    {
       "message_id": 195985,
       "thread_id": 137075,
       "user_id": "6144366145",
@@ -78,6 +51,15 @@
       "user_name": "Anthony",
       "time": "2026-12-12T23:45:58+00:00",
       "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 196153,
+      "thread_id": 137075,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-13T13:29:16+00:00",
+      "preview": "Lorn's turn:\nA1: Gravity Weapon\nA2: Hunted shot on the professor\nA3: Strike still on the professor",
       "media_group_id": null
     }
   ],
@@ -1357,7 +1339,13 @@
     "msg:195998",
     "2026-12-12 23:43:39",
     "msg:195509",
-    "2026-12-08 14:06:49"
+    "2026-12-08 14:06:49",
+    "msg:195510",
+    "2026-12-08 14:09:40",
+    "msg:195798",
+    "2026-12-11 13:59:16",
+    "msg:195984",
+    "2026-12-12 23:38:43"
   ],
   "reply_log": [
     {
@@ -7333,17 +7321,44 @@
       "player": "Alastair",
       "preview": "\"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest wit",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:26:55+00:00",
+      "pid": "40585",
+      "msg_id": "195510",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "Actions:\n\nZerius:\n1/2: Fly cast on self\n3: Tandem Movement (Zerius 5ft up, 20 ft",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:27:21+00:00",
+      "pid": "40585",
+      "msg_id": "195798",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:28:13+00:00",
+      "pid": "40585",
+      "msg_id": "195984",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "So I'm not thrown off course and can go where i want.",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-08 14:09:40|2026-12-11 13:59:16|2026-12-12 23:38:43|2026-12-12 23:39:07|2026-12-12 23:41:45|2026-12-12 23:45:16|2026-12-12 23:45:58",
+      "fingerprint": "2026-12-12 23:39:07|2026-12-12 23:41:45|2026-12-12 23:45:16|2026-12-12 23:45:58|2026-12-13 13:29:16",
       "msg_ids": [
-        196109
+        196154
       ],
-      "last_posted_at": "2026-12-13T12:40:04.325984+00:00",
+      "last_posted_at": "2026-12-13T13:31:40.449980+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
@@ -7358,12 +7373,10 @@
     }
   },
   "probed": {
-    "195510": "2026-12-13T12:13:22.066056+00:00",
-    "195798": "2026-12-13T10:43:23.782066+00:00",
-    "195984": "2026-12-13T12:13:22.066056+00:00",
     "195985": "2026-12-13T12:13:22.066056+00:00",
     "195989": "2026-12-13T12:13:22.066056+00:00",
     "196002": "2026-12-13T12:13:22.066056+00:00",
-    "196003": "2026-12-13T12:13:22.066056+00:00"
+    "196003": "2026-12-13T12:13:22.066056+00:00",
+    "196153": "2026-12-13T13:31:33.207869+00:00"
   }
 }
