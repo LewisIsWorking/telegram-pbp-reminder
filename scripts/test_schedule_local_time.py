@@ -61,3 +61,31 @@ class TestLocalTimeRendering:
         out = lt.to_local(_MON)
         assert out == _MON
         assert lt.tz_label(out) == "UTC"
+
+    def test_a_failed_zone_load_falls_back_to_utc(self, monkeypatch, capsys):
+        """The load-failure fallback runs on every machine.
+
+        Lines 39-42 of ``local_time`` are the except branch of
+        ``_get_zone``. CI installs tzdata, so the load always succeeds
+        there and that branch never runs alone - it showed as the only
+        3 missed lines in run 49130953420 (88% for the file). Force the
+        failure instead of depending on the host to provide it: patch
+        the constructor the module imports at call time.
+        """
+        import zoneinfo
+
+        import scheduled.local_time as lt
+
+        def missing(key):
+            raise zoneinfo.ZoneInfoNotFoundError(key)
+
+        monkeypatch.setattr(zoneinfo, "ZoneInfo", missing)
+        monkeypatch.setattr(lt, "_zone", "sentinel")
+        monkeypatch.setattr(lt, "_zone_loaded", False)
+        assert lt._get_zone() is None
+        assert lt._zone is None
+        assert lt._zone_loaded is True
+        assert "unavailable" in capsys.readouterr().out
+        # Still usable afterwards, and still the UTC fallback.
+        assert lt.to_local(_MON) == _MON
+        assert lt.tz_label(lt.to_local(_MON)) == "UTC"
