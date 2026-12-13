@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.97.1] - 2026-12-13
+
+### Fixed
+
+**A Telegram hiccup while updating the command menu no longer skips the hourly run.** The menu update runs first in the same job as the inactivity checker, and one "connection reset" from Telegram at 16:26 UK crashed it, so that hour's checks never ran. The menu update now retries up to three times, waits on a timeout instead of hanging, and if Telegram still won't answer it logs that and lets the run carry on. The menu is sent again on the next run anyway.
+
 ## [4.97.0] - 2026-12-13
 
 ### Changed
