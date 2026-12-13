@@ -18,15 +18,6 @@
       "preview": "[media]"
     },
     {
-      "message_id": 195509,
-      "thread_id": 40585,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-08T14:06:49+00:00",
-      "preview": "\"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest with a fist, then soars through the air to at least not have to slide on the floor. Then, with the little bulette eidolon doing his not to slide as well, the pair approach Xeric now.",
-      "media_group_id": null
-    },
-    {
       "message_id": 195510,
       "thread_id": 137075,
       "user_id": "1358791105",
@@ -1364,7 +1355,9 @@
     "msg:195990",
     "2026-12-12 23:42:37",
     "msg:195998",
-    "2026-12-12 23:43:39"
+    "2026-12-12 23:43:39",
+    "msg:195509",
+    "2026-12-08 14:06:49"
   ],
   "reply_log": [
     {
@@ -7331,6 +7324,15 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:19:43+00:00",
+      "pid": "40585",
+      "msg_id": "195509",
+      "thread_id": 40585,
+      "player": "Alastair",
+      "preview": "\"Argh damn it!\" Zerius yells as he bumps into the wall. He punches his chest wit",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -7347,18 +7349,15 @@
       "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
     },
     "40585": {
-      "fingerprint": "2026-12-08 14:06:49",
-      "msg_ids": [
-        196062
-      ],
-      "last_posted_at": "2026-12-13T03:13:39.751221+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-07T08:02:01.092029+00:00",
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 196143,
+      "caught_up_at": "2026-12-13T13:25:03.492221+00:00",
       "pending_delete": []
     }
   },
   "probed": {
-    "195509": "2026-12-13T12:13:22.066056+00:00",
     "195510": "2026-12-13T12:13:22.066056+00:00",
     "195798": "2026-12-13T10:43:23.782066+00:00",
     "195984": "2026-12-13T12:13:22.066056+00:00",
