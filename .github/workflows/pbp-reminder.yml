@@ -99,7 +99,11 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: |
           set +e
-          python -m pytest scripts/ -q --cov=scripts --cov-config=.coveragerc --cov-report=term-missing 2>&1 | tee /tmp/pytest_output.txt
+          # --cov-fail-under is explicit here, not only in .coveragerc:
+          # pytest-cov turns a shortfall into exit 1, and the step below
+          # propagates it. Visible on the command line so the gate
+          # cannot silently vanish with a config tidy.
+          python -m pytest scripts/ -q --cov=scripts --cov-config=.coveragerc --cov-report=term-missing --cov-fail-under=99.5 2>&1 | tee /tmp/pytest_output.txt
           EXIT_CODE=${PIPESTATUS[0]}
           set -e
           exit $EXIT_CODE
