@@ -18,10 +18,23 @@ from scheduled.topic_queue_state import queue_pending_deletes
 
 _FIELDS = ("signpost_msg_id", "signpost_at", "signpost_fingerprint")
 
+# ⚠️ A signpost opens with the same "📋 Unreplied:" as the queue post it
+# points at, so anything that finds queue posts by that text also finds
+# signposts. This mark is what tells them apart, and the queue delete
+# audit (tools/audit_queue_deletes.py) depends on it: it shipped
+# counting each signpost as a newer queue post, which made the LIVE
+# pinned queue read as "superseded, never deleted" and broke CI.
+SIGNPOST_MARK = "Pinned queue: "
+
 
 def format_signpost(count: int, link: str) -> str:
     """One-line signpost text naming the count and the pinned queue."""
-    return f"📋 Unreplied: {count}. Pinned queue: {link}"
+    return f"📋 Unreplied: {count}. {SIGNPOST_MARK}{link}"
+
+
+def is_signpost(text: str) -> bool:
+    """True when a message's text (or its logged preview) is a signpost."""
+    return SIGNPOST_MARK in (text or "")
 
 
 def _clear_fields(slot: dict) -> None:

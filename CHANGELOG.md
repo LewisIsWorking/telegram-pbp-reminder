@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.96.3] - 2026-12-13
+
+### Fixed
+
+**CI no longer fails because of the new queue signposts.** The queue delete audit found queue posts by their "📋 Unreplied" text, and signposts start with the same text. So the first signpost (thread 22566) counted as a newer queue post, and the live pinned queue it links to read as "replaced, never deleted". The audit now skips signposts, which also stops it from reporting signposts that are knowingly abandoned past the 48h delete wall. The signpost marker now lives in one place, the signpost module, and the audit reads it from there.
+
+**Looking up a message in the saved queues reads the files in a fixed order**, so the result no longer depends on the filesystem (a test passed on GitHub but failed elsewhere).
+
 ## [4.96.2] - 2026-12-08
 
 ### Fixed

@@ -28,6 +28,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 from audit_queue_deletes import classify, delete_attempts, superseded
+from scheduled.topic_queue_signpost import format_signpost, is_signpost
 
 _WINDOW = "2026-08-30T07:05:00+00:00"
 _LATER = "2026-09-01T16:34:00+00:00"
@@ -105,6 +106,39 @@ class TestTheDangerousCase:
                         "resolved_at": "2026-09-04T22:50:00+00:00"}})
         assert rows[0]["resolved"] is True
         assert rows[0]["verdict"] == "ORPHAN (resolved 2026-09-04)"
+
+
+class TestSignpostsAreNotQueuePosts:
+    """⛔ 2026-12-13: the first signpost (m196247, thread 22566) was
+    logged as a newer "📋 Unreplied" post, so the LIVE pinned queue it
+    links to (m196245) read as superseded with no delete attempted and
+    CI went red. The preview here is built by the real formatter, so a
+    change to the signpost text cannot quietly reopen this."""
+
+    def _sent_with_signpost(self):
+        sent = _sent(("1", _WINDOW, 22566))
+        sent["2"] = {"at": _LATER, "thread_id": 22566,
+                     "preview": format_signpost(
+                         7, "https://t.me/Path_Wars/22566/1")}
+        return sent
+
+    def test_a_signpost_does_not_supersede_the_live_queue(self):
+        assert superseded(self._sent_with_signpost(),
+                          "Unreplied", "2026-08-01") == []
+
+    def test_a_signpost_is_never_audited_as_a_queue_post(self):
+        """Signposts past the 48h wall are abandoned with no delete by
+        design; audited as queue posts they would read as DROPPED."""
+        sent = self._sent_with_signpost()
+        sent["3"] = {"at": "2026-09-02T10:00:00+00:00", "thread_id": 22566,
+                     "preview": "📋 Unreplied: 8 01 ↗ Anthony"}
+        rows = superseded(sent, "Unreplied", "2026-08-01")
+        assert [r["msg_id"] for r in rows] == ["1"]
+
+    def test_the_mark_tells_them_apart(self):
+        assert is_signpost(format_signpost(3, "https://t.me/x/1/2"))
+        assert not is_signpost("📋 Unreplied: 3 01 ↗ Anthony · 🆕 0h")
+        assert not is_signpost(None)
 
 
 class TestAgainstTheRealState:
