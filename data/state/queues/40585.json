@@ -16,42 +16,6 @@
       "user_name": "Caelum",
       "time": "2026-03-31T01:59:58+00:00",
       "preview": "[media]"
-    },
-    {
-      "message_id": 195989,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-12T23:41:45+00:00",
-      "preview": "Hopefully gang up works correctly. The guy on the left should be flat-footed to my attack since he's within reach of us both.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 196002,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-12T23:45:16+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 196003,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-12T23:45:58+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 196153,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-13T13:29:16+00:00",
-      "preview": "Lorn's turn:\nA1: Gravity Weapon\nA2: Hunted shot on the professor\nA3: Strike still on the professor",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1338,7 +1302,15 @@
     "msg:195984",
     "2026-12-12 23:38:43",
     "msg:195985",
-    "2026-12-12 23:39:07"
+    "2026-12-12 23:39:07",
+    "msg:195989",
+    "2026-12-12 23:41:45",
+    "msg:196002",
+    "2026-12-12 23:45:16",
+    "msg:196003",
+    "2026-12-12 23:45:58",
+    "msg:196153",
+    "2026-12-13 13:29:16"
   ],
   "reply_log": [
     {
@@ -7350,20 +7322,54 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:40:55+00:00",
+      "pid": "40585",
+      "msg_id": "195989",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "Hopefully gang up works correctly. The guy on the left should be flat-footed to ",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:43:06+00:00",
+      "pid": "40585",
+      "msg_id": "196002",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:43:45+00:00",
+      "pid": "40585",
+      "msg_id": "196003",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T13:46:34+00:00",
+      "pid": "40585",
+      "msg_id": "196153",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "Lorn's turn:\nA1: Gravity Weapon\nA2: Hunted shot on the professor\nA3: Strike stil",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2026-12-12 23:41:45|2026-12-12 23:45:16|2026-12-12 23:45:58|2026-12-13 13:29:16",
-      "msg_ids": [
-        196163
-      ],
-      "last_posted_at": "2026-12-13T13:40:04.439993+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 196179,
       "pending_delete": [],
-      "caught_up_at": "2026-12-07T08:02:01.092029+00:00"
+      "caught_up_at": "2026-12-13T13:47:43.850292+00:00"
     },
     "40585": {
       "fingerprint": "",
