@@ -1,85 +1,5 @@
 [
   {
-    "timestamp": "2026-11-10T04:47:57.930668+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4421,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-10T04:55:30.264893+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4422,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:10.021584+00:00",
-    "action": "pin",
-    "chat_id": -1001661053273,
-    "message_id": 189381,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "sender.py:53"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:10.437559+00:00",
-    "action": "unpin",
-    "chat_id": -1001661053273,
-    "message_id": 189374,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "gm_queue_history.py:120"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:10.853641+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 189374,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:11.266786+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 189375,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:11.662743+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 189376,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
-    "timestamp": "2026-11-10T05:18:12.877813+00:00",
-    "action": "delete",
-    "chat_id": -1004303231713,
-    "message_id": 4423,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "schedule_post.py:182"
-  },
-  {
     "timestamp": "2026-11-10T05:25:49.666486+00:00",
     "action": "delete",
     "chat_id": -1004303231713,
@@ -29994,6 +29914,86 @@
     "action": "delete",
     "chat_id": -1001661053273,
     "message_id": 196293,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:47.363561+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 196305,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "topic_queue_clear.py:107"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:47.757732+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 196305,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:53.810732+00:00",
+    "action": "pin",
+    "chat_id": -1001661053273,
+    "message_id": 196316,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:54.185364+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 196307,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "gm_queue_history.py:135"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:54.586602+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 196307,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:55.157690+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 196308,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:55.601034+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 196309,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-13T17:33:55.977353+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 196310,
     "ok": true,
     "refused": false,
     "bot_owned": true,
