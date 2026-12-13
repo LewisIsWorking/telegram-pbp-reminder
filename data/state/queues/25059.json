@@ -2,21 +2,12 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 196235,
+      "message_id": 196304,
       "thread_id": 22566,
       "user_id": "932890043",
       "user_name": "Marco",
-      "time": "2026-12-13T14:53:00+00:00",
-      "preview": "[media]",
-      "media_group_id": "14377388645324244"
-    },
-    {
-      "message_id": 196239,
-      "thread_id": 22566,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-13T14:59:58+00:00",
-      "preview": "Carnon sees their allies run into the fray, and decides to join them, (into the fray free action) \nCarnon focuses on the fight ahead, and starts to dwell their long standing knowledge of combat. \n(Devise a stratagem, recall knowledge 26 34 occultism via known weakness) \nCarnon decides to focus on this cleavers arms, hoping to stop him from cleaving and hacking at the rushing Aillisee, but his shot reflects off the ice bridge that follows Ailisssee. \n\nFree: Into the Fray\n1 action: Devise a Strata",
+      "time": "2026-12-13T16:56:55+00:00",
+      "preview": "yeah, end my turn",
       "media_group_id": null
     }
   ],
@@ -592,7 +583,15 @@
     "msg:196223",
     "2026-12-13 14:44:29",
     "msg:196224",
-    "msg:196225"
+    "msg:196225",
+    "msg:196235",
+    "2026-12-13 14:53:00",
+    "msg:196236",
+    "msg:196237",
+    "msg:196300",
+    "2026-12-13 16:56:02",
+    "msg:196239",
+    "2026-12-13 14:59:58"
   ],
   "reply_log": [
     {
@@ -3177,6 +3176,51 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-13T16:54:40+00:00",
+      "pid": "25059",
+      "msg_id": "196235",
+      "thread_id": 22566,
+      "player": "Marco",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T16:54:54+00:00",
+      "pid": "25059",
+      "msg_id": "196236",
+      "thread_id": "25059",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T16:55:51+00:00",
+      "pid": "25059",
+      "msg_id": "196237",
+      "thread_id": "25059",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T16:56:15+00:00",
+      "pid": "25059",
+      "msg_id": "196300",
+      "thread_id": 22566,
+      "player": "Marco",
+      "preview": "gives me fatal trait",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-13T16:56:35+00:00",
+      "pid": "25059",
+      "msg_id": "196239",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "Carnon sees their allies run into the fray, and decides to join them, (into the ",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3190,18 +3234,15 @@
     },
     "22566": {
       "msg_ids": [
-        196288
+        196305
       ],
-      "fingerprint": "2026-12-13 14:53:00|2026-12-13 14:53:00|2026-12-13 14:53:00|2026-12-13 14:59:58",
-      "last_posted_at": "2026-12-13T16:53:45.408156+00:00",
+      "fingerprint": "2026-12-13 16:56:55",
+      "last_posted_at": "2026-12-13T17:01:38.226343+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": null
     }
   },
   "probed": {
-    "196235": "2026-12-13T14:59:56.233122+00:00",
-    "196236": "2026-12-13T14:59:56.233122+00:00",
-    "196237": "2026-12-13T14:59:56.233122+00:00",
-    "196239": "2026-12-13T15:15:38.066563+00:00"
+    "196304": "2026-12-13T17:01:33.628889+00:00"
   }
 }
