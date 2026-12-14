@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 196451,
-      "thread_id": 22566,
-      "user_id": "8255519522",
-      "user_name": "Theaitetos",
-      "time": "2026-12-14T09:13:45+00:00",
-      "preview": "Can't go to Foundry now.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -597,7 +587,9 @@
     "msg:196422",
     "2026-12-14 08:46:31",
     "msg:196432",
-    "2026-12-14 09:12:45"
+    "2026-12-14 09:12:45",
+    "msg:196451",
+    "2026-12-14 09:13:45"
   ],
   "reply_log": [
     {
@@ -3254,6 +3246,15 @@
       "player": "?",
       "preview": "",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-14T15:10:31+00:00",
+      "pid": "25059",
+      "msg_id": "196451",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "Can't go to Foundry now.",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3266,13 +3267,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        196486
-      ],
-      "fingerprint": "2026-12-14 09:13:45",
-      "last_posted_at": "2026-12-14T09:43:23.445217+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-13T17:33:41.003905+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 196515,
+      "caught_up_at": "2026-12-14T15:13:22.190606+00:00"
     }
   },
   "probed": {
