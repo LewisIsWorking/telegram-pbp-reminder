@@ -1,6 +1,16 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 196451,
+      "thread_id": 22566,
+      "user_id": "8255519522",
+      "user_name": "Theaitetos",
+      "time": "2026-12-14T09:13:45+00:00",
+      "preview": "Can't go to Foundry now.",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -3256,14 +3266,16 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 196315,
+      "msg_ids": [
+        196486
+      ],
+      "fingerprint": "2026-12-14 09:13:45",
+      "last_posted_at": "2026-12-14T09:43:23.445217+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-13T17:33:41.003905+00:00"
     }
   },
   "probed": {
-    "196304": "2026-12-13T17:01:33.628889+00:00"
+    "196451": "2026-12-14T09:43:19.083920+00:00"
   }
 }
