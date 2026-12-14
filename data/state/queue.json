@@ -1312,7 +1312,9 @@
       "2026-12-13T17:01:32.992441+00:00",
       "2026-12-13T17:01:33.616033+00:00",
       "2026-12-13T17:01:33.624150+00:00",
-      "2026-12-13T17:33:40.554229+00:00"
+      "2026-12-13T17:33:40.554229+00:00",
+      "2026-12-14T09:13:28.175659+00:00",
+      "2026-12-14T09:13:29.507665+00:00"
     ],
     "76799": [
       "2026-03-22T16:07:31.369661+00:00",
@@ -2255,20 +2257,6 @@
     ]
   },
   "queue_archive": [
-    {
-      "pid": "107171",
-      "time": "2026-11-23T02:13:24.649550+00:00",
-      "player": "Laetheron",
-      "preview": "After a few more moments of politely waiting, Arktos takes o",
-      "msg_id": "191019"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-11-23T02:16:51.942039+00:00",
-      "player": "Salaezar",
-      "preview": "A metallic figure with chrome skin, a stylized metallic swoo",
-      "msg_id": "191060"
-    },
     {
       "pid": "76799",
       "time": "2026-11-23T04:00:07.494442+00:00",
@@ -3654,6 +3642,20 @@
       "player": "Cannon",
       "preview": "[media]",
       "msg_id": "196388"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-14T09:13:28.175659+00:00",
+      "player": "Theaitetos",
+      "preview": "1. Action: Recall Knowledge",
+      "msg_id": "196422"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-14T09:13:29.507665+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "196432"
     }
   ],
   "pending_potw_boons": {
@@ -3670,6 +3672,19 @@
       "base_message": "Player of the Week for Doomsday Funtime: Anthony NegetZ (@MrNegetZ)!\n(2026-11-30 (W49) to 2026-12-07 (W50))\n\n6 posts this week with an average gap of 21.2h between posts. The most consistent driver of the story.",
       "posted_at": "2026-12-07T09:43:20.597699+00:00",
       "reminders_sent": 3
+    },
+    "40585": {
+      "message_id": 196441,
+      "winner_user_id": "6144366145",
+      "campaign_name": "Kibwe",
+      "boons": [
+        "Your forged letter uses a seal you pressed from a signet ring impression in candle wax.",
+        "A chess puzzle left on a table reveals the combination to a nearby lock.",
+        "Today's festival means the guards are distracted and the markets are busy.",
+        "Recover 1d6 extra HP during your next rest."
+      ],
+      "base_message": "Player of the Week for Kibwe: Anthony NegetZ (@MrNegetZ)!\n(2026-12-07 (W50) to 2026-12-14 (W51))\n\n5 posts this week with an average gap of 12.0h between posts. The most consistent driver of the story.",
+      "posted_at": "2026-12-14T09:13:29.508293+00:00"
     }
   },
   "pending_hero_points": {
