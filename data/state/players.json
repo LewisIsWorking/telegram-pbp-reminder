@@ -161,16 +161,6 @@
       "last_post_time": "2026-10-18T10:18:46+00:00",
       "last_warned_week": 0
     },
-    "25059:5443237599": {
-      "user_id": "5443237599",
-      "first_name": "Horia",
-      "last_name": "Constantinescu",
-      "username": "Nemesiux",
-      "campaign_name": "Doomsday Funtime",
-      "pbp_topic_id": "25059",
-      "last_post_time": "2026-11-17T18:38:59+00:00",
-      "last_warned_week": 3
-    },
     "107171:138025700": {
       "user_id": "138025700",
       "first_name": "Ryo",
@@ -790,6 +780,12 @@
       "first_name": "Caelum",
       "username": "Thien_Ming",
       "campaign_name": "Kibwe"
+    },
+    "25059:5443237599": {
+      "removed_at": "2026-12-15T18:43:34.106472+00:00",
+      "first_name": "Horia",
+      "username": "Nemesiux",
+      "campaign_name": "Doomsday Funtime"
     }
   },
   "left_notices": {
@@ -2707,6 +2703,14 @@
       "name": "Cannon",
       "username": "ArtyArtillery",
       "at": "2026-12-13T23:43:27.244969+00:00"
+    },
+    {
+      "event": "leave",
+      "pid": "25059",
+      "user_id": "5443237599",
+      "name": "Horia",
+      "username": "Nemesiux",
+      "at": "2026-12-15T18:43:34.761033+00:00"
     }
   ],
   "player_boons": {
@@ -3461,18 +3465,6 @@
   },
   "gm_queue_size_log": [
     [
-      "2026-12-13T18:13:25.598563+00:00",
-      17
-    ],
-    [
-      "2026-12-13T18:21:25.365525+00:00",
-      17
-    ],
-    [
-      "2026-12-13T18:23:56.272648+00:00",
-      17
-    ],
-    [
       "2026-12-13T19:13:21.738301+00:00",
       17
     ],
@@ -3898,6 +3890,10 @@
     ],
     [
       "2026-12-15T18:13:20.960437+00:00",
+      18
+    ],
+    [
+      "2026-12-15T18:43:34.106472+00:00",
       18
     ]
   ]
