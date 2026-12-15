@@ -69,11 +69,13 @@ def test_catchup_more_posts_footer(tmp_path, monkeypatch):
     monkeypatch.setattr(catchup, "_LOGS_DIR", tmp_path)
     camp = tmp_path / ("Kibwe")
     camp.mkdir()
-    body = "\n".join(
-        f"**P{i}** (2026-12-12 10:00:00):\npost {i}\n"
-        for i in range(3))
-    (camp / "2026-12.md").write_text(body, encoding="utf-8")
     now = datetime.now(timezone.utc)
+    # Keep the posts inside the 48h window: a fixed date fails once time moves on.
+    posted = now - timedelta(hours=2)
+    body = "\n".join(
+        f"**P{i}** ({posted:%Y-%m-%d %H:%M:%S}):\npost {i}\n"
+        for i in range(3))
+    (camp / f"{posted:%Y-%m}.md").write_text(body, encoding="utf-8")
     last = (now - timedelta(hours=48)).isoformat()
     others = [(now - timedelta(hours=1)).isoformat()] * 5
     state = {
