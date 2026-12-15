@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 196624,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-15T12:19:27+00:00",
-      "preview": "Reflex save or fall X feet and take fall damage+prone(he falls because he's 'teleported')\nReading the spell explains the spell bro",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -603,7 +593,9 @@
     "msg:196552",
     "2026-12-14 20:00:15",
     "msg:196602",
-    "2026-12-15 08:51:24"
+    "2026-12-15 08:51:24",
+    "msg:196624",
+    "2026-12-15 12:19:27"
   ],
   "reply_log": [
     {
@@ -3287,6 +3279,15 @@
       "player": "Theaitetos",
       "preview": "Reflex save or fall prone.",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-15T12:46:53+00:00",
+      "pid": "25059",
+      "msg_id": "196624",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Reflex save or fall X feet and take fall damage+prone(he falls because he's 'tel",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3299,13 +3300,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        196625
-      ],
-      "fingerprint": "2026-12-15 12:19:27",
-      "last_posted_at": "2026-12-15T12:43:28.636416+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-15T10:43:29.530272+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 196635,
+      "caught_up_at": "2026-12-15T12:51:10.947766+00:00"
     }
   },
   "probed": {
