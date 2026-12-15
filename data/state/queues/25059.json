@@ -2,12 +2,21 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 196640,
+      "message_id": 196668,
       "thread_id": 22566,
       "user_id": "6144366145",
       "user_name": "Anthony",
-      "time": "2026-12-15T12:57:35+00:00",
-      "preview": "Tell that to @Theaitetus",
+      "time": "2026-12-15T14:38:21+00:00",
+      "preview": "Shit if he's a skeleton i should've used the quicksilver blast. It deals bludgeoning.",
+      "media_group_id": null
+    },
+    {
+      "message_id": 196669,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-15T14:38:36+00:00",
+      "preview": "Next turn IG...",
       "media_group_id": null
     }
   ],
@@ -605,7 +614,19 @@
     "msg:196602",
     "2026-12-15 08:51:24",
     "msg:196624",
-    "2026-12-15 12:19:27"
+    "2026-12-15 12:19:27",
+    "msg:196651",
+    "2026-12-15 14:21:27",
+    "msg:196658",
+    "2026-12-15 14:28:24",
+    "msg:196659",
+    "2026-12-15 14:28:38",
+    "msg:196663",
+    "2026-12-15 14:33:02",
+    "msg:196664",
+    "2026-12-15 14:34:15",
+    "msg:196640",
+    "2026-12-15 12:57:35"
   ],
   "reply_log": [
     {
@@ -3298,6 +3319,60 @@
       "player": "Anthony",
       "preview": "Reflex save or fall X feet and take fall damage+prone(he falls because he's 'tel",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:21:51+00:00",
+      "pid": "25059",
+      "msg_id": "196651",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "Why? You need to go to Foundry and roll anyway, seeing what it does.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:31:22+00:00",
+      "pid": "25059",
+      "msg_id": "196658",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "Yes.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:31:28+00:00",
+      "pid": "25059",
+      "msg_id": "196659",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "Is he a ghost too?",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:34:56+00:00",
+      "pid": "25059",
+      "msg_id": "196663",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "No",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:36:15+00:00",
+      "pid": "25059",
+      "msg_id": "196664",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "Would be nice to have a sensory description of the enemy before deciding on acti",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-15T14:36:33+00:00",
+      "pid": "25059",
+      "msg_id": "196640",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Tell that to @Theaitetus",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3311,15 +3386,16 @@
     },
     "22566": {
       "msg_ids": [
-        196642
+        196670
       ],
-      "fingerprint": "2026-12-15 12:57:35",
-      "last_posted_at": "2026-12-15T12:59:19.683231+00:00",
+      "fingerprint": "2026-12-15 14:38:21|2026-12-15 14:38:36",
+      "last_posted_at": "2026-12-15T14:43:27.962116+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-15T12:51:10.947766+00:00"
     }
   },
   "probed": {
-    "196640": "2026-12-15T12:59:15.320581+00:00"
+    "196668": "2026-12-15T14:43:22.093423+00:00",
+    "196669": "2026-12-15T14:43:22.093423+00:00"
   }
 }
