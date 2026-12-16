@@ -1,25 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 196668,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-15T14:38:21+00:00",
-      "preview": "Shit if he's a skeleton i should've used the quicksilver blast. It deals bludgeoning.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 196669,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-15T14:38:36+00:00",
-      "preview": "Next turn IG...",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -626,7 +607,11 @@
     "msg:196664",
     "2026-12-15 14:34:15",
     "msg:196640",
-    "2026-12-15 12:57:35"
+    "2026-12-15 12:57:35",
+    "msg:196668",
+    "2026-12-15 14:38:21",
+    "msg:196669",
+    "2026-12-15 14:38:36"
   ],
   "reply_log": [
     {
@@ -3373,6 +3358,24 @@
       "player": "Anthony",
       "preview": "Tell that to @Theaitetus",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-16T01:14:17+00:00",
+      "pid": "25059",
+      "msg_id": "196668",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Shit if he's a skeleton i should've used the quicksilver blast. It deals bludgeo",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-16T01:14:37+00:00",
+      "pid": "25059",
+      "msg_id": "196669",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Next turn IG...",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3385,13 +3388,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        196670
-      ],
-      "fingerprint": "2026-12-15 14:38:21|2026-12-15 14:38:36",
-      "last_posted_at": "2026-12-15T14:43:27.962116+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-15T12:51:10.947766+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 196705,
+      "caught_up_at": "2026-12-16T01:22:40.160424+00:00"
     }
   },
   "probed": {
