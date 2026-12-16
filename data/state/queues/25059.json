@@ -1,6 +1,16 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 196794,
+      "thread_id": 22566,
+      "user_id": "6482311444",
+      "user_name": "Moss",
+      "time": "2026-12-16T20:56:47+00:00",
+      "preview": "@PathWars Cardigan and Cleaver are left",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -3388,15 +3398,16 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 196705,
+      "msg_ids": [
+        196795
+      ],
+      "fingerprint": "2026-12-16 20:56:47",
+      "last_posted_at": "2026-12-16T21:13:28.562352+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-16T01:22:40.160424+00:00"
     }
   },
   "probed": {
-    "196668": "2026-12-15T20:43:23.178530+00:00",
-    "196669": "2026-12-15T20:43:23.178530+00:00"
+    "196794": "2026-12-16T21:13:25.589752+00:00"
   }
 }
