@@ -1,6 +1,25 @@
 {
   "pid": "1242",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 3382,
+      "thread_id": 1242,
+      "user_id": "7278141718",
+      "user_name": "Bluelake",
+      "time": "2026-12-17T06:07:06+00:00",
+      "preview": "Ok i abjectqcte as head of any society",
+      "media_group_id": null
+    },
+    {
+      "message_id": 3383,
+      "thread_id": 1242,
+      "user_id": "7278141718",
+      "user_name": "Bluelake",
+      "time": "2026-12-17T06:07:41+00:00",
+      "preview": "Idk about any voting methods i don't take part",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:1242",
     "2026-03-14 09:11:59",
@@ -1784,9 +1803,11 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "1242": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
+      "fingerprint": "2026-12-17 06:07:06|2026-12-17 06:07:41",
+      "msg_ids": [
+        3385
+      ],
+      "last_posted_at": "2026-12-17T06:13:35.077899+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": null
@@ -1801,6 +1822,7 @@
     }
   },
   "probed": {
-    "2988": "2026-10-18T10:21:06.220228+00:00"
+    "3382": "2026-12-17T06:13:25.704461+00:00",
+    "3383": "2026-12-17T06:13:25.704461+00:00"
   }
 }
