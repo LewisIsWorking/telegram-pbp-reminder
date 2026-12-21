@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.97.2] - 2026-12-21
+
+### Fixed
+
+**Players no longer get the same "reacted 👀" notification over and over.** Every 6 hours the bot checked each unreplied post still existed by re-setting its 👀 reaction, and every 2 days it re-set the 👀 again "in case Telegram dropped it". Telegram pings the poster on every reaction call, even an unchanged one, so anyone with posts waiting in the GM queue got the same notification several times a day (Ryo, 21 Dec). The deleted-post check now uses a request Telegram always refuses on a player's post (it only tells whether the post is still there), and a 👀 that is already set is never sent again. Each post now gets one 👀 and, once the GM replies, one ✍.
+
 ## [4.97.1] - 2026-12-13
 
 ### Fixed

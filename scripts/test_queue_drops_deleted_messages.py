@@ -97,7 +97,7 @@ def test_probes_per_run_are_capped(monkeypatch):
 
 def test_no_bot_token_means_no_probe(monkeypatch):
     monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "", raising=False)
-    monkeypatch.setattr(queue_prune, "message_exists",
+    monkeypatch.setattr(queue_prune, "player_post_exists",
                         lambda *a: pytest.fail("probed without a token"))
     assert len(drop_deleted(CONFIG, {}, _scanned(), NOW)["100"]["entries"]) == 2
 
@@ -107,7 +107,7 @@ def test_build_queue_hides_a_deleted_post(monkeypatch):
     monkeypatch.setattr(queue, "scan_transcripts", lambda c, s: _scanned())
     monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x",
                         raising=False)
-    monkeypatch.setattr(queue_prune, "message_exists",
+    monkeypatch.setattr(queue_prune, "player_post_exists",
                         lambda api, chat, mid, **k: mid != "183543")
     text = queue.build_queue(CONFIG, {})
     assert "gone" not in text and "here" in text
@@ -145,20 +145,22 @@ def test_probe_network_error_is_unknown(monkeypatch):
     assert message_probe.message_exists("https://x", -1, 5) is None
 
 
-def test_probe_keeps_the_queue_eyes_reaction(monkeypatch):
-    """The probe writes the bot's reaction; an empty list wiped the 👀 on queued posts (2026-11-30, C04 192702)."""
+def test_queue_probe_touches_no_reaction(monkeypatch):
+    """Every reaction call pings the poster: re-setting 👀 each 6 h spammed Ryo (2026-12-21)."""
     sent = []
     monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x", raising=False)
     monkeypatch.setattr(message_probe.requests, "post",
-                        lambda url, json, **k: sent.append(json) or _Resp({"ok": True, "result": True}))
-    drop_deleted(CONFIG, {}, _scanned(), NOW)
-    assert sent and all(p["reaction"] == [{"type": "emoji", "emoji": "👀"}] for p in sent)
+                        lambda url, json, **k: sent.append((url, json)) or _Resp(
+                            {"ok": False, "description": "Bad Request: message can't be edited"}))
+    assert len(drop_deleted(CONFIG, {}, _scanned(), NOW)["100"]["entries"]) == 2
+    assert sent and all(u.endswith("/editMessageReplyMarkup") and "reaction" not in j for u, j in sent)
 
 
-def test_probe_sends_no_reaction_when_queue_reactions_are_off(monkeypatch):
-    sent = []
-    monkeypatch.setattr(queue_prune.tg, "TELEGRAM_API", "https://x", raising=False)
-    monkeypatch.setattr(message_probe.requests, "post",
-                        lambda url, json, **k: sent.append(json) or _Resp({"ok": True, "result": True}))
-    drop_deleted({**CONFIG, "queue_reactions_enabled": False}, {}, _scanned(), NOW)
-    assert sent and all(p["reaction"] == [] for p in sent)
+@pytest.mark.parametrize("body, expected", [
+    ({"ok": False, "description": "Bad Request: message to edit not found"}, False),
+    ({"ok": False, "description": "Bad Request: message can't be edited"}, True),
+    ({"ok": False, "error_code": 429, "description": "Too Many Requests: retry after 5"}, None),
+])
+def test_player_post_probe_reads_telegram_answers(monkeypatch, body, expected):
+    monkeypatch.setattr(message_probe.requests, "post", lambda *a, **k: _Resp(body))
+    assert message_probe.player_post_exists("https://x", -1, 5) is expected

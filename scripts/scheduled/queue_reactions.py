@@ -15,6 +15,13 @@ oldest posts first, so the first backfill (dozens of posts) spreads over
 several runs instead of hitting Telegram's rate limit. A call that fails
 is retried on later runs, then given up after ``MAX_FAILS``.
 
+⚠️ Never re-set a reaction that is already there. Every reaction call on
+a player's post pings that player, even when the emoji is unchanged. A
+2-day "re-assert 👀" (added 2026-11-29, when 👀 kept vanishing) pinged
+players again and again (Ryo, 2026-12-21). The 👀 was vanishing because
+the queue probe wiped it, fixed on 2026-11-30 and, for good, on
+2026-12-21 by a probe that touches no reaction (posting/message_probe.py).
+
 Off switch: ``"queue_reactions_enabled": false`` in config.json.
 """
 
@@ -32,7 +39,6 @@ WRITING = "\u270D"
 MAX_CALLS = 20
 MAX_FAILS = 3
 KEEP_DAYS = 30
-REASSERT_DAYS = 2
 PAUSE_SECONDS = 0.5
 
 
@@ -74,16 +80,6 @@ def _wanted(config: dict, tracked: dict, scanned: dict,
     return want
 
 
-def _stale_eyes(rec: dict, now: datetime) -> bool:
-    """👀 not set for REASSERT_DAYS: set it again, as Telegram can drop it while we think it is there.
-
-    Found 2026-11-29: msg 192800 (C09) had no 👀, though Telegram took the call on Nov 24 and the record still said
-    👀. Setting the same reaction again is harmless, so a missing one now comes back within REASSERT_DAYS.
-    """
-    at = rec.get("at")
-    return rec.get("emoji") == EYES and bool(at) and datetime.fromisoformat(at) < now - timedelta(days=REASSERT_DAYS)
-
-
 def sync_queue_reactions(config: dict, state: dict, scanned: dict,
                          now: datetime, *, react=None, replied=replied_set,
                          pause: float = PAUSE_SECONDS) -> int:
@@ -96,7 +92,7 @@ def sync_queue_reactions(config: dict, state: dict, scanned: dict,
     want = _wanted(config, tracked, scanned, replied)
     for key, (chat, mid, pid, emoji) in sorted(want.items(), key=lambda kv: kv[1][1]):
         rec = tracked.get(key, {})
-        if rec.get("emoji") == emoji and key in tracked and not _stale_eyes(rec, now):
+        if rec.get("emoji") == emoji and key in tracked:
             continue
         if rec.get("want") == emoji and rec.get("fails", 0) >= MAX_FAILS:
             continue
