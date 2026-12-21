@@ -10,7 +10,7 @@ jobs:
       - env:
           T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          for mid in 197086 195670 99999999; do
+          for mid in 190203; do
             echo "== $mid"
             curl -s "https://api.telegram.org/bot$T/editMessageReplyMarkup" \
               -H 'Content-Type: application/json' \
