@@ -1,0 +1,19 @@
+name: tmp probe test (delete me)
+on:
+  push:
+    branches: [claude/project-thread-abccs3]
+    paths: [.github/workflows/tmp-probe-test.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          for mid in 197086 195670 99999999; do
+            echo "== $mid"
+            curl -s "https://api.telegram.org/bot$T/editMessageReplyMarkup" \
+              -H 'Content-Type: application/json' \
+              -d "{\"chat_id\": -1001661053273, \"message_id\": $mid, \"reply_markup\": {\"inline_keyboard\": []}}" \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('ok'),d.get('error_code'),d.get('description'))"
+          done
