@@ -93,18 +93,14 @@ def test_the_bots_own_reaction_is_not_counted_as_engagement():
     assert state.get("reactions", {}) == {}
 
 
-def test_eyes_set_days_ago_is_set_again_in_case_telegram_dropped_it():
-    """192800 (C09) lost its 👀 while the record still said 👀 (2026-11-29)."""
+def test_eyes_set_long_ago_is_never_set_again():
+    """Re-setting 👀 pings the player each time (Ryo, 2026-12-21): a set reaction is left alone."""
     from datetime import timedelta
-    from scheduled.queue_reactions import REASSERT_DAYS
     key = f"{GROUP}:192800"
-    old = (NOW - timedelta(days=REASSERT_DAYS, minutes=1)).isoformat()
+    old = (NOW - timedelta(days=20)).isoformat()
     state, fake = {STATE_KEY: {key: {"emoji": EYES, "pid": "76799", "at": old}}}, _Fake()
     _sync(state, _scanned(192800), fake)
-    assert fake.calls == [(GROUP, 192800, EYES)]
-    assert state[STATE_KEY][key]["at"] == NOW.isoformat()
-    _sync(state, _scanned(192800), fake)
-    assert len(fake.calls) == 1  # fresh again: no call until another REASSERT_DAYS pass
+    assert fake.calls == []
 
 
 def test_a_recent_eyes_and_an_old_writing_hand_are_left_alone():

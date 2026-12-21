@@ -6,8 +6,9 @@ message) until the GM runs ``/markdone <link>`` by hand. Example
 2026-10-07: https://t.me/Path_Wars/137075/183543 (Kibwe, C06).
 
 Before the queue is listed, each entry is probed with
-``posting.message_probe.message_exists``. Only Telegram's explicit
-"message to react not found" drops an entry; a network error, a 429 or
+``posting.message_probe.player_post_exists``, which touches no reaction
+(a reaction call pings the player). Only Telegram's explicit
+"message to edit not found" drops an entry; a network error, a 429 or
 any other answer keeps it. Never silently drop a real unreplied post.
 
 A dropped entry is cleared through ``markdone._clear_entries``, the same
@@ -29,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 import helpers
 import telegram as tg
 from helpers_pkg.groups import campaign_link_target
-from posting.message_probe import message_exists
+from posting.message_probe import player_post_exists
 
 RECHECK_HOURS = 6
 MAX_PROBES = 25
@@ -39,12 +40,6 @@ def _chat_ids(config: dict) -> dict[str, int]:
     """pid -> the Telegram chat the campaign's messages live in."""
     return {pid: campaign_link_target(config, pair)[0]
             for pid, _c, _n, pair in helpers.iter_campaigns(config)}
-
-
-def _kept_reaction(config: dict) -> str:
-    """The reaction a queued post must keep: the probe writes it (message_probe ⚠️)."""
-    from scheduled.queue_reactions import EYES
-    return EYES if config.get("queue_reactions_enabled", True) else ""
 
 
 def _fresh(stamp: str | None, now: datetime) -> bool:
@@ -69,8 +64,7 @@ def drop_deleted(config: dict, state: dict, scanned: dict,
         api = getattr(tg, "TELEGRAM_API", "")
         if not api:
             return scanned
-        keep = _kept_reaction(config)
-        probe = lambda chat, mid: message_exists(api, chat, mid, reaction=keep)  # noqa: E731
+        probe = lambda chat, mid: player_post_exists(api, chat, mid)  # noqa: E731
     now = now or datetime.now(timezone.utc)
     from commands.queue_io import load, save
     from commands.markdone import _clear_entries
