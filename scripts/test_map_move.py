@@ -68,6 +68,15 @@ def test_the_arrow_runs_between_start_and_end():
     assert [c for c, gold in enumerate(row) if gold] == [4, 5, 6]
 
 
+def test_a_name_keeps_off_the_arrow():
+    """2026-12-25: the Red Flame's name, just above the path, covered the arrowhead."""
+    pic = _picture(_view(tokens=[_token("Zerius", 7, 2, party=True), _token("Flame", 5, 1)]), "H3 D3")
+    frame = pic.width - 20 * G
+    assert _is_gold(pic.getpixel((int(frame + 5.5 * G), int(frame + 2.5 * G))))
+    above = [pic.getpixel((int(frame + 5.5 * G) + d, int(frame + 2 * G) + 6)) for d in range(-15, 16)]
+    assert min(sum(p) for p in above) > 60  # no black name plate at the top of F3
+
+
 def test_the_way_stays_in_the_picture_behind_the_viewers_back():
     zerius = _token("Zerius", 4, 1, party=True)
     still = {**zerius, "y": 7 * G, "sight": {"enabled": True, "range": 0, "angle": 160}, "rotation": 0}

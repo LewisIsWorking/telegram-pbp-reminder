@@ -158,7 +158,9 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
     if path:
         draw_arrow(draw, path, viewers[0], g, x0, y0)
 
-    taken = []  # names after all the art, below a token, else above, else further out, until clear
+    # The move's own squares are taken from the start: a name covered the arrowhead on C06 (2026-12-25).
+    taken = [path_box([sq], viewers[0], g, x0, y0) for sq in path]
+    # names after all the art, below a token, else above, else further out, until clear
     for name, tx, ty, size in labels:
         tw, th = draw.textlength(name, font=small), small.size + 3
         lx = tx + size / 2 - tw / 2

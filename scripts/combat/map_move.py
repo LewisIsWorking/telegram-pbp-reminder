@@ -82,10 +82,11 @@ def occupied(view: dict, token: dict, squares: list) -> list:
     return [sq for sq in squares[1:] if sq in others]
 
 
-def path_box(squares: list, token: dict, g: int) -> tuple:
-    """The path's outline in scene pixels, for the frame."""
+def path_box(squares: list, token: dict, g: int, x0: int = 0, y0: int = 0) -> tuple:
+    """The outline of these squares in pixels from (x0, y0), by default the scene's own corner."""
     cols, rows = [c for c, _ in squares], [r for _, r in squares]
-    return (min(cols) * g, min(rows) * g, int((max(cols) + token["w"]) * g), int((max(rows) + token["h"]) * g))
+    return (min(cols) * g - x0, min(rows) * g - y0,
+            int((max(cols) + token["w"]) * g) - x0, int((max(rows) + token["h"]) * g) - y0)
 
 
 def fade_disc(img, x: int, y: int, size: int, fill: tuple) -> None:
