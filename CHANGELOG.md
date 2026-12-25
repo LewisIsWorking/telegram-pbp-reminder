@@ -11,6 +11,20 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.0] - 2026-12-25
+
+### Added
+
+**Battle maps can show a move.** Give the "Post a map" workflow a path in the map's own squares, such as `AM75 AM74 AO72`, and the picture shows a faded token on the start, the squares crossed lit up, an arrow, and the token on the end square (Lewis, on Tarsus's slide: "This is really cool, the arrow and all representation of movement"). Bends work by naming the corners. The view is from the end square, even before the token is moved in Foundry. The run log gives the distance and warns if another token stands on the way. A path that starts and ends away from the character is refused.
+
+**The same movement picture on a screenshot.** `scripts/combat/move_on_screenshot.py` draws the move on any Foundry screenshot, for when the workflow cannot run or the picture must show a wall the character is pulled to.
+
+**A map preview can be started with the PC off.** Cloud Claude sessions can send a `map-preview` event. It only ever previews: posting still needs the approved picture's sha256.
+
+### Fixed
+
+**Maps no longer lose the last column and row a character can see.** The automatic crop meant to keep one extra square at the edge, but on the right and bottom it cut one off.
+
 ## [4.97.2] - 2026-12-21
 
 ### Fixed

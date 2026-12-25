@@ -14,6 +14,7 @@ import re
 
 from PIL import Image, ImageDraw, ImageFont
 
+from combat.map_move import draw_arrow, draw_ghost, path_box
 from combat.map_vision import vision_mask
 
 DARK = (8, 8, 10, 255)
@@ -88,8 +89,10 @@ def _background(view, fetch, box):
     return out
 
 
-def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int = 1400) -> bytes:
-    """JPEG bytes of the party's view. `fetch(src)` returns a PIL image or None."""
+def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int = 1400, path=()) -> bytes:
+    """JPEG bytes of the party's view. `fetch(src)` returns a PIL image or None.
+
+    `path` (map_move.parse_path) draws the viewer's move; the viewer's token must already be on its last square."""
     s, g = view["scene"], view["scene"]["grid"]["size"]
     pad_x = math.ceil(s["width"] * s.get("padding", 0) / g) * g
     pad_y = math.ceil(s["height"] * s.get("padding", 0) / g) * g
@@ -104,6 +107,10 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
     y0 = max(0, (min(t["y"] for t in focus) - pad_y - margin * g) // g * g)
     x1 = min(s["width"], -(-(max(t["x"] + t["w"] * g for t in focus) - pad_x + margin * g) // g) * g)
     y1 = min(s["height"], -(-(max(t["y"] + t["h"] * g for t in focus) - pad_y + margin * g) // g) * g)
+    way = path_box(path, viewers[0], g) if path else None
+    if way:  # and one square round the path, so the ghost and its name fit
+        x0, y0 = min(x0, max(0, way[0] - g)), min(y0, max(0, way[1] - g))
+        x1, y1 = max(x1, min(s["width"], way[2] + g)), max(y1, min(s["height"], way[3] + g))
 
     img = _background(view, fetch, (x0, y0, x1, y1))
     mask = vision_mask(view, viewers, img.size, (x0 + pad_x, y0 + pad_y))
@@ -111,9 +118,13 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
     # ✂️ 2026-11-20: crop to what the viewer can see, one square of edge kept, so the map is not half black.
     #    Lewis: "auto crop, that should be built in as a feature". The token's own square is always in the mask.
     box = mask.getbbox()
+    if box and way:  # the squares moved through stay in the picture, even behind the viewer
+        box = (min(box[0], way[0] - x0), min(box[1], way[1] - y0), max(box[2], way[2] - x0), max(box[3], way[3] - y0))
     if box:
         cx0, cy0 = max(0, (box[0] // g - 1) * g), max(0, (box[1] // g - 1) * g)
-        cx1, cy1 = min(x1 - x0, -(-box[2] // g + 1) * g), min(y1 - y0, -(-box[3] // g + 1) * g)
+        # 2026-12-25: this rounded one square short and cut off the last visible column and row. The - 1 is the pixel
+        #    a mask polygon spills over its own edge.
+        cx1, cy1 = (min(full, (-(-(edge - 1) // g) + 1) * g) for full, edge in ((x1 - x0, box[2]), (y1 - y0, box[3])))
         img, mask = img.crop((cx0, cy0, cx1, cy1)), mask.crop((cx0, cy0, cx1, cy1))
         x0, y0, x1, y1 = x0 + cx0, y0 + cy0, x0 + cx1, y0 + cy1
     # 🙈 2026-11-20: only the viewer and what the viewer sees. Party tokens used to be drawn always, even behind the
@@ -126,6 +137,8 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
         draw.line([(0, y), (x1 - x0, y)], fill=(0, 0, 0, 90), width=1)
 
     small, labels = _font(max(10, g // 4)), []
+    if path:
+        labels.append(draw_ghost(img, fetch(viewers[0].get("img")), path, viewers[0], g, x0, y0))
     for t in sorted(tokens, key=lambda t: t["w"], reverse=True):  # big creatures first, small ones on top
         tx, ty, size = int(t["x"] - pad_x - x0), int(t["y"] - pad_y - y0), int(t["w"] * g)
         inner = max(1, int(size * min(abs(t.get("scale") or 1), 1.4)))
@@ -141,6 +154,9 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
             draw.ellipse([tx + 2, ty + 2, tx + size - 2, ty + size - 2], fill=ring)
         if t.get("name"):
             labels.append((t["name"][:18], tx, ty, size))
+
+    if path:
+        draw_arrow(draw, path, viewers[0], g, x0, y0)
 
     taken = []  # names after all the art, below a token, else above, else further out, until clear
     for name, tx, ty, size in labels:

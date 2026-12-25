@@ -5,9 +5,19 @@
 #   2. gh workflow run post-map.yml -f mode=post -f code=C06 -f name=Zerius -f expect=SHA [-f reply_to=ID] [-f text=...]
 #      draws it again and posts it only if it is byte for byte the approved picture.
 # Lewis, 2026-11-20: "You NEED to show me the map before you ever post it." Writes no state.
+#
+# ➡️ A move (2026-12-25): add -f path="AM75 AM74 AO72" to either step, squares as labelled on the map. The picture shows a ghost
+# on the start, an arrow, and the token and its view on the end square. Name the corners if the way bends.
+#
+# A cloud Claude session cannot start workflow_dispatch (its GitHub token has no actions: write), but it may send a
+# repository_dispatch, as for pbp-reminder.yml's "refresh". That event can ONLY preview; posting stays with step 2:
+#   gh api -X POST repos/LewisIsWorking/telegram-pbp-reminder/dispatches -f event_type=map-preview \
+#     -f 'client_payload[code]=C06' -f 'client_payload[name]=Tarsus' -f 'client_payload[path]=AM75 AM74 AO72'
 name: Post a map
 
 on:
+  repository_dispatch:
+    types: [map-preview]
   workflow_dispatch:
     inputs:
       mode:
@@ -22,6 +32,10 @@ on:
       name:
         description: 'Whose view (one character, never the party), e.g. Zerius'
         required: true
+      path:
+        description: "Optional, that character's move: start and end square (and any corners), e.g. AM75 AM74 AO72"
+        required: false
+        default: ''
       expect:
         description: 'post only: the sha256 the preview printed, of the picture Lewis approved'
         required: false
@@ -51,15 +65,16 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PATHWARS_BOT_READ_KEY: ${{ secrets.PATHWARS_BOT_READ_KEY }}
-          MAP_MODE: ${{ inputs.mode }}
-          MAP_CODE: ${{ inputs.code }}
-          MAP_NAME: ${{ inputs.name }}
+          MAP_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'preview' }}
+          MAP_CODE: ${{ inputs.code || github.event.client_payload.code }}
+          MAP_NAME: ${{ inputs.name || github.event.client_payload.name }}
+          MAP_PATH: ${{ inputs.path || github.event.client_payload.path }}
           MAP_EXPECT: ${{ inputs.expect }}
-          MAP_REPLY: ${{ inputs.reply_to }}
+          MAP_REPLY: ${{ inputs.reply_to || '0' }}
           MAP_TEXT: ${{ inputs.text }}
-        run: cd scripts && python -m combat.post_map_once "$MAP_MODE" "$MAP_CODE" "$MAP_NAME" --expect "$MAP_EXPECT" --reply-to "$MAP_REPLY" --text "$MAP_TEXT"
+        run: cd scripts && python -m combat.post_map_once "$MAP_MODE" "$MAP_CODE" "$MAP_NAME" --expect "$MAP_EXPECT" --reply-to "$MAP_REPLY" --text "$MAP_TEXT" --path "$MAP_PATH"
       - name: Upload the preview
-        if: inputs.mode == 'preview'
+        if: inputs.mode != 'post'
         uses: actions/upload-artifact@v4
         with:
           name: map

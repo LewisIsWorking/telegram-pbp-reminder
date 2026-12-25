@@ -140,6 +140,14 @@ suspended until `/resume`.
 
 ---
 
+## Movement Maps
+
+Added in 4.98.0 (`scripts/combat/map_move.py`). `post-map.yml` takes an optional `path`: the start and end square of the named character's move, plus any corners (`AM75 AM74 AO72`, `H3 E3 B6`). Each leg must be straight or diagonal, and the character's token must be on the first or the last square. The picture shows a ghost on the start, the squares crossed, an arrow, and the token and its view on the end square. Walls are not checked. `mode=preview` posts nothing; `mode=post` needs the same path and the sha256 the preview printed.
+
+`scripts/combat/move_on_screenshot.py` draws the same picture on a Foundry screenshot, with no server or key. It needs the start square, that square's top-left pixel and the pixel size of one square, and can mark a wall. It never posts.
+
+---
+
 ## Default Token Nudge
 
 Added in 4.96.0 (`scripts/players/token_nudge.py`). Once a day per campaign the bot reads the active Foundry scene from the COO server (`api/pathwars/scene/{code}`, as `/map`). Party tokens whose art is a default (`icons/svg/mystery-man.svg`, any `/default-icons/` path, any `icons/svg/` icon, or none) are listed in one message in the campaign's chat topic, each with its player's @username (or a mention by id) when the bot can match the token to a character. Tokenizer 2 (`tokenizer-2`) is the fix: open the character sheet in Foundry and click the portrait.
