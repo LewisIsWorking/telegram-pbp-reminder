@@ -138,7 +138,7 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
 
     small, labels = _font(max(10, g // 4)), []
     if path:
-        labels.append(draw_ghost(img, draw, fetch(viewers[0].get("img")), path, viewers[0], g, x0, y0))
+        labels.append(draw_ghost(img, fetch(viewers[0].get("img")), path, viewers[0], g, x0, y0))
     for t in sorted(tokens, key=lambda t: t["w"], reverse=True):  # big creatures first, small ones on top
         tx, ty, size = int(t["x"] - pad_x - x0), int(t["y"] - pad_y - y0), int(t["w"] * g)
         inner = max(1, int(size * min(abs(t.get("scale") or 1), 1.4)))

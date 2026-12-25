@@ -34,6 +34,7 @@ def test_a_path_that_makes_no_sense_is_refused(bad):
 
 
 @pytest.mark.parametrize("path, said", [("A1 B1", "1 square (5 ft (1.5 m))"), ("AM75 AI75", "4 squares (20 ft (6 m))"),
+                                        ("AM75 AM74 AO72", "4 squares (20 ft (6 m))"),
                                         ("A1 C3", "3 squares (15 ft (4.5 m))")])
 def test_distance_counts_every_second_diagonal_twice(path, said):
     assert mm.distance(mm.parse_path(path)) == said

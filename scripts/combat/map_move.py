@@ -1,7 +1,7 @@
 """➡️ Movement on a battle map: the start as a ghost, the squares crossed lit up, an arrow, the token at the end (2026-12-25).
 
 Lewis, on a hand-drawn picture of Tarsus sliding across C06: "This is really cool, the arrow and all representation of
-movement". map_draw.draw_map(path=...) draws it for any move, written with the map's own labels: "AM75 AI75".
+movement". map_draw.draw_map(path=...) draws it for any move, written with the map's own labels: "AM75 AM74 AO72".
 
 The token is drawn, and looks, from the END square, wherever Foundry has it now, so a picture made before the token is
 moved already shows the new view. Walls are not checked: whoever writes the path decides that the move is legal.
@@ -9,7 +9,7 @@ moved already shows the new view. Walls are not checked: whoever writes the path
 import math
 import re
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 GOLD = (255, 205, 60, 255)
 
@@ -26,7 +26,7 @@ def square(label: str) -> tuple[int, int]:
 
 
 def parse_path(text: str) -> list:
-    """Every square of the move, start first. Only the corners are needed: 'AM75 AI75' fills in the four between."""
+    """Every square of the move, start first. Only the corners are needed: 'H3 D3' fills in the three between."""
     corners = [square(p) for p in re.split(r"[\s,>]+", text.strip()) if p]
     if len(corners) < 2:
         raise ValueError("a move needs a start and an end square")
@@ -88,14 +88,27 @@ def path_box(squares: list, token: dict, g: int) -> tuple:
     return (min(cols) * g, min(rows) * g, int((max(cols) + token["w"]) * g), int((max(rows) + token["h"]) * g))
 
 
-def draw_ghost(img, draw, art, squares: list, token: dict, g: int, x0: int, y0: int) -> tuple:
-    """Lights the squares crossed and puts a faded token on the start. Returns the ghost's (label, x, y, size)."""
-    w, h = int(token["w"] * g), int(token["h"] * g)
+def fade_disc(img, x: int, y: int, size: int, fill: tuple) -> None:
+    """A see-through disc. Drawn apart and laid over: ImageDraw on an RGBA picture replaces what is there instead."""
+    disc = Image.new("RGBA", (size, size), (*fill[:3], 0))
+    ImageDraw.Draw(disc).ellipse([0, 0, size - 1, size - 1], fill=fill)
+    img.alpha_composite(disc, (x, y))
+
+
+def draw_crossed(img, squares: list, token: dict, g: int, x0: int, y0: int) -> None:
+    """Lights every square crossed after the start, the whole width of a big creature."""
     crossed = {(c + i, r + j) for c, r in squares[1:]
                for i in range(max(1, int(token["w"]))) for j in range(max(1, int(token["h"])))}
+    tile = Image.new("RGBA", (g, g), (*GOLD[:3], 60))
+    ImageDraw.Draw(tile).rectangle([0, 0, g - 1, g - 1], outline=(*GOLD[:3], 200), width=max(1, g // 40))
     for c, r in crossed:
-        x, y = c * g - x0, r * g - y0
-        draw.rectangle([x, y, x + g - 1, y + g - 1], fill=(*GOLD[:3], 50), outline=(*GOLD[:3], 150))
+        img.alpha_composite(tile, (c * g - x0, r * g - y0))
+
+
+def draw_ghost(img, art, squares: list, token: dict, g: int, x0: int, y0: int) -> tuple:
+    """Lights the squares crossed and puts a faded token on the start. Returns the ghost's (label, x, y, size)."""
+    draw_crossed(img, squares, token, g, x0, y0)
+    w, h = int(token["w"] * g), int(token["h"] * g)
     gx, gy = squares[0][0] * g - x0, squares[0][1] * g - y0
     if art:
         ghost = art.convert("RGBA").resize((w, h))
@@ -104,7 +117,7 @@ def draw_ghost(img, draw, art, squares: list, token: dict, g: int, x0: int, y0: 
         ghost.putalpha(ghost.getchannel("A").point(lambda a: a * 45 // 100))
         img.alpha_composite(ghost, (gx, gy))
     else:
-        draw.ellipse([gx + 2, gy + 2, gx + w - 2, gy + h - 2], fill=(200, 200, 200, 110))
+        fade_disc(img, gx, gy, w, (200, 200, 200, 110))
     return f"{(token.get('name') or 'Token').split()[0][:12]} (start)", gx, gy, w
 
 
@@ -130,7 +143,7 @@ def draw_arrow(draw, squares: list, token: dict, g: int, x0: int, y0: int) -> No
     tip = line[0]
     shaft = _cut(line, head * 0.8)
     a = math.atan2(tip[1] - shaft[0][1], tip[0] - shaft[0][0])
-    for colour, grow in (((0, 0, 0, 200), max(2, g // 25)), (GOLD, 0)):  # a dark edge keeps it clear on pale floors
+    for colour, grow in (((0, 0, 0, 255), max(2, g // 25)), (GOLD, 0)):  # a dark edge keeps it clear on pale floors
         draw.line(shaft, fill=colour, width=max(3, g // 10) + 2 * grow, joint="curve")
         size, tx, ty = head + 2 * grow, tip[0] + grow * math.cos(a), tip[1] + grow * math.sin(a)
         draw.polygon([(tx, ty)] + [(tx - size * math.cos(a + t), ty - size * math.sin(a + t)) for t in (0.5, -0.5)],

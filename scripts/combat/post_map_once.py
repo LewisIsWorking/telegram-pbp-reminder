@@ -8,7 +8,7 @@ before it is posted (2026-11-20: "You NEED to show me the map before you ever po
   post:    draw it again and post it ONLY if its sha256 is the one Lewis approved; a moved token changes the
            picture, and then nothing is posted.
 
-With a path ("AM75 AI75", 2026-12-25) the picture shows that character's move: a ghost on the start, an arrow, and the
+With a path ("AM75 AM74 AO72", 2026-12-25) the picture shows that character's move: a ghost on the start, an arrow, and the
 token and its view on the end square, whether or not the token has been moved in Foundry yet (map_move.py).
 
 The post can reply to a message (reply_to) and add GM text under the caption (text). Quiet: a failure is printed for

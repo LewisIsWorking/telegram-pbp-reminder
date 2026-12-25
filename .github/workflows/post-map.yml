@@ -6,13 +6,13 @@
 #      draws it again and posts it only if it is byte for byte the approved picture.
 # Lewis, 2026-11-20: "You NEED to show me the map before you ever post it." Writes no state.
 #
-# ➡️ A move (2026-12-25): add -f path="AM75 AI75" to either step, squares as labelled on the map. The picture shows a ghost
+# ➡️ A move (2026-12-25): add -f path="AM75 AM74 AO72" to either step, squares as labelled on the map. The picture shows a ghost
 # on the start, an arrow, and the token and its view on the end square. Name the corners if the way bends.
 #
 # A cloud Claude session cannot start workflow_dispatch (its GitHub token has no actions: write), but it may send a
 # repository_dispatch, as for pbp-reminder.yml's "refresh". That event can ONLY preview; posting stays with step 2:
 #   gh api -X POST repos/LewisIsWorking/telegram-pbp-reminder/dispatches -f event_type=map-preview \
-#     -f 'client_payload[code]=C06' -f 'client_payload[name]=Tarsus' -f 'client_payload[path]=AM75 AI75'
+#     -f 'client_payload[code]=C06' -f 'client_payload[name]=Tarsus' -f 'client_payload[path]=AM75 AM74 AO72'
 name: Post a map
 
 on:
@@ -33,7 +33,7 @@ on:
         description: 'Whose view (one character, never the party), e.g. Zerius'
         required: true
       path:
-        description: "Optional, that character's move: start and end square (and any corners), e.g. AM75 AI75"
+        description: "Optional, that character's move: start and end square (and any corners), e.g. AM75 AM74 AO72"
         required: false
         default: ''
       expect:
