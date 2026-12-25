@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.1] - 2026-12-25
+
+### Fixed
+
+**Names no longer cover the arrow on a movement map.** On the first live picture (Tarsus, C06) the Red Flame's name sat on the arrowhead. Names now keep off the squares of the move.
+
 ## [4.98.0] - 2026-12-25
 
 ### Added
