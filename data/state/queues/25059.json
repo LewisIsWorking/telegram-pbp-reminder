@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 196794,
-      "thread_id": 22566,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-16T20:56:47+00:00",
-      "preview": "@PathWars Cardigan and Cleaver are left",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -621,7 +611,9 @@
     "msg:196668",
     "2026-12-15 14:38:21",
     "msg:196669",
-    "2026-12-15 14:38:36"
+    "2026-12-15 14:38:36",
+    "msg:196794",
+    "2026-12-16 20:56:47"
   ],
   "reply_log": [
     {
@@ -3386,6 +3378,15 @@
       "player": "Anthony",
       "preview": "Next turn IG...",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-26T01:44:07+00:00",
+      "pid": "25059",
+      "msg_id": "196794",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "@PathWars Cardigan and Cleaver are left",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3398,13 +3399,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        197485
-      ],
-      "fingerprint": "2026-12-16 20:56:47",
-      "last_posted_at": "2026-12-25T23:11:00.624177+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-16T01:22:40.160424+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 197752,
+      "caught_up_at": "2026-12-26T02:13:45.681182+00:00"
     }
   },
   "probed": {
