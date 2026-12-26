@@ -2,21 +2,12 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 197791,
+      "message_id": 197806,
       "thread_id": 22566,
       "user_id": "6482311444",
       "user_name": "Moss",
-      "time": "2026-12-26T17:26:15+00:00",
-      "preview": "Can she cast fireball on Allisee's ice bridge? \n\nReach 2 action heal would confirm if it's an undead, or if it has void healing or not.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 197792,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-26T17:37:24+00:00",
-      "preview": "Why wouldn't the obviously very skeleton like prisoners that supposedly died not be an undead?",
+      "time": "2026-12-26T17:51:07+00:00",
+      "preview": "as an action though",
       "media_group_id": null
     }
   ],
@@ -632,7 +623,13 @@
     "msg:196669",
     "2026-12-15 14:38:36",
     "msg:196794",
-    "2026-12-16 20:56:47"
+    "2026-12-16 20:56:47",
+    "msg:197791",
+    "2026-12-26 17:26:15",
+    "msg:197792",
+    "2026-12-26 17:37:24",
+    "msg:197802",
+    "2026-12-26 17:44:21"
   ],
   "reply_log": [
     {
@@ -3406,6 +3403,33 @@
       "player": "Moss",
       "preview": "@PathWars Cardigan and Cleaver are left",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:50:08+00:00",
+      "pid": "25059",
+      "msg_id": "197791",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "Can she cast fireball on Allisee's ice bridge? \n\nReach 2 action heal would confi",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:50:31+00:00",
+      "pid": "25059",
+      "msg_id": "197792",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Why wouldn't the obviously very skeleton like prisoners that supposedly died not",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:50:44+00:00",
+      "pid": "25059",
+      "msg_id": "197802",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "Illusion",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3419,16 +3443,15 @@
     },
     "22566": {
       "msg_ids": [
-        197795
+        197807
       ],
-      "fingerprint": "2026-12-26 17:26:15|2026-12-26 17:37:24",
-      "last_posted_at": "2026-12-26T17:43:37.776635+00:00",
+      "fingerprint": "2026-12-26 17:51:07",
+      "last_posted_at": "2026-12-26T17:51:47.935650+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T02:13:45.681182+00:00"
     }
   },
   "probed": {
-    "197791": "2026-12-26T17:43:30.366923+00:00",
-    "197792": "2026-12-26T17:43:30.366923+00:00"
+    "197806": "2026-12-26T17:51:44.156301+00:00"
   }
 }
