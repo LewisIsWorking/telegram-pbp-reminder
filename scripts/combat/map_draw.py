@@ -14,7 +14,7 @@ import re
 
 from PIL import Image, ImageDraw, ImageFont
 
-from combat.map_move import draw_arrow, draw_ghost, path_box
+from combat.map_move import draw_arrow, draw_ghost, draw_steps, path_box
 from combat.map_vision import vision_mask
 
 DARK = (8, 8, 10, 255)
@@ -157,6 +157,7 @@ def draw_map(view: dict, fetch, wanted: str = "", margin: int = 6, max_side: int
 
     if path:
         draw_arrow(draw, path, viewers[0], g, x0, y0)
+        draw_steps(draw, path, viewers[0], g, x0, y0, _font(max(9, g // 5)))
 
     # The move's own squares are taken from the start: a name covered the arrowhead on C06 (2026-12-25).
     taken = [path_box([sq], viewers[0], g, x0, y0) for sq in path]

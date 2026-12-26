@@ -96,14 +96,42 @@ def fade_disc(img, x: int, y: int, size: int, fill: tuple) -> None:
     img.alpha_composite(disc, (x, y))
 
 
+def _footprint(sq: tuple, token: dict) -> set:
+    """Every square a token covers when its top-left one is `sq`."""
+    return {(sq[0] + i, sq[1] + j) for i in range(max(1, int(token["w"]))) for j in range(max(1, int(token["h"])))}
+
+
 def draw_crossed(img, squares: list, token: dict, g: int, x0: int, y0: int) -> None:
-    """Lights every square crossed after the start, the whole width of a big creature."""
-    crossed = {(c + i, r + j) for c, r in squares[1:]
-               for i in range(max(1, int(token["w"]))) for j in range(max(1, int(token["h"])))}
+    """Lights every square newly entered, the whole width of a big creature, never the ones it starts on.
+
+    2026-12-26: a 2-square creature's first step overlaps its start, so 20 ft was lit as 5 squares and read as 25 ft."""
+    crossed = set().union(*(_footprint(sq, token) for sq in squares[1:])) - _footprint(squares[0], token)
     tile = Image.new("RGBA", (g, g), (*GOLD[:3], 60))
     ImageDraw.Draw(tile).rectangle([0, 0, g - 1, g - 1], outline=(*GOLD[:3], 200), width=max(1, g // 40))
     for c, r in crossed:
         img.alpha_composite(tile, (c * g - x0, r * g - y0))
+
+
+def step_marks(squares: list, token: dict) -> list:
+    """[(square, feet so far)] for each step, on a square at the creature's leading edge, so the count can be read."""
+    marks, feet, diagonals = [], 0, 0
+    for (c0, r0), (c, r) in zip(squares, squares[1:]):
+        diagonal = c != c0 and r != r0
+        diagonals += diagonal
+        feet += 10 if diagonal and diagonals % 2 == 0 else 5
+        marks.append(((c + (max(1, int(token["w"])) - 1) * (c > c0), r + (max(1, int(token["h"])) - 1) * (r > r0)), feet))
+    return marks
+
+
+def draw_steps(draw, squares: list, token: dict, g: int, x0: int, y0: int, font) -> None:
+    """The distance so far in the corner of each square: '20 ft', or just '20' where that would cover the arrow."""
+    marks = step_marks(squares, token)
+    fits = draw.textlength(f"{marks[-1][1]} ft", font=font) + 8 < token["w"] * g / 2 - g * 0.1
+    for (c, r), feet in marks:
+        x, y, said = c * g - x0 + 2, r * g - y0 + 2, f"{feet} ft" if fits else str(feet)
+        box = draw.textbbox((x + 2, y + 1), said, font=font)
+        draw.rectangle([x, y, box[2] + 2, box[3] + 2], fill=(0, 0, 0, 255))
+        draw.text((x + 2, y + 1), said, font=font, fill=GOLD)
 
 
 def draw_ghost(img, art, squares: list, token: dict, g: int, x0: int, y0: int) -> tuple:
