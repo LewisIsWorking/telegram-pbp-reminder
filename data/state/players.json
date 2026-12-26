@@ -49,7 +49,8 @@
       "campaign_name": "Doomsday Funtime",
       "pbp_topic_id": "25059",
       "last_post_time": "2026-12-26T19:23:30+00:00",
-      "last_warned_week": 0
+      "last_warned_week": 0,
+      "last_played_time": "2026-12-06T02:55:59+00:00"
     },
     "1242:7820428748": {
       "user_id": "7820428748",
@@ -118,8 +119,9 @@
       "username": "Mossssssssssssssssssssssssss",
       "campaign_name": "Doomsday Funtime",
       "pbp_topic_id": "25059",
-      "last_post_time": "2026-12-26T19:29:45+00:00",
-      "last_warned_week": 0
+      "last_post_time": "2026-12-26T19:46:09+00:00",
+      "last_warned_week": 0,
+      "last_played_time": "2026-12-06T02:55:59+00:00"
     },
     "66154:138025700": {
       "user_id": "138025700",
@@ -379,7 +381,8 @@
       "campaign_name": "Doomsday Funtime",
       "pbp_topic_id": "25059",
       "last_post_time": "2026-12-13T16:56:55+00:00",
-      "last_warned_week": 0
+      "last_warned_week": 0,
+      "last_played_time": "2026-12-06T02:55:59+00:00"
     },
     "25059:9063487705": {
       "user_id": "9063487705",
@@ -440,6 +443,17 @@
       "pbp_topic_id": "1242",
       "last_post_time": "2026-12-17T06:07:41+00:00",
       "last_warned_week": 0
+    },
+    "25059:5443237599": {
+      "user_id": "5443237599",
+      "first_name": "Horia",
+      "last_name": "",
+      "username": "Nemesiux",
+      "campaign_name": "Doomsday Funtime",
+      "pbp_topic_id": "25059",
+      "last_post_time": "2026-11-17T18:43:34.106472+00:00",
+      "last_played_time": "2026-12-06T02:55:59+00:00",
+      "last_warned_week": 1
     }
   },
   "removed_players": {
@@ -790,12 +804,6 @@
       "first_name": "Caelum",
       "username": "Thien_Ming",
       "campaign_name": "Kibwe"
-    },
-    "25059:5443237599": {
-      "removed_at": "2026-12-15T18:43:34.106472+00:00",
-      "first_name": "Horia",
-      "username": "Nemesiux",
-      "campaign_name": "Doomsday Funtime"
     }
   },
   "left_notices": {
@@ -2735,6 +2743,14 @@
       "name": "Bluelake",
       "username": "deft_369",
       "at": "2026-12-17T06:13:22.887691+00:00"
+    },
+    {
+      "event": "join",
+      "pid": "25059",
+      "user_id": "5443237599",
+      "name": "Horia",
+      "username": "Nemesiux",
+      "at": "2026-12-26T19:50:09.588795+00:00"
     }
   ],
   "player_boons": {
@@ -4004,6 +4020,10 @@
     ],
     [
       "2026-12-26T19:44:37.850045+00:00",
+      18
+    ],
+    [
+      "2026-12-26T19:50:09.584088+00:00",
       18
     ]
   ]
