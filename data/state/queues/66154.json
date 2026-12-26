@@ -1,16 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 197123,
-      "thread_id": 66154,
-      "user_id": "7437909735",
-      "user_name": "Loren",
-      "time": "2026-12-21T06:51:19+00:00",
-      "preview": "Miracle Max looks down at his remaining chips and gives a theatrical sigh. \"Well, I've lost enough for one day. Seems Lady Luck and I aren't seeing eye to eye tonight.\"\n\nHe gathers his chips, drains his glass, and pushes himself away from the bar. \"Best quit while I'm only a little poorer.\"\n\nHe makes his way toward the back of the establishment, taking care not to look toward the one-eyed woman again.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -364,7 +354,9 @@
     "msg:194599",
     "2026-12-05 01:22:37",
     "msg:195508",
-    "2026-12-08 14:03:48"
+    "2026-12-08 14:03:48",
+    "msg:197123",
+    "2026-12-21 06:51:19"
   ],
   "reply_log": [
     {
@@ -1980,20 +1972,27 @@
       "player": "Alastair",
       "preview": "Rin bows his head apologetically towards the old man. \n\n\"I'm sorry for your loss",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-26T20:11:05+00:00",
+      "pid": "66154",
+      "msg_id": "197123",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Miracle Max looks down at his remaining chips and gives a theatrical sigh. \"Well",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-21 06:51:19",
-      "msg_ids": [
-        197956
-      ],
-      "last_posted_at": "2026-12-26T20:04:05.065819+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 197966,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2026-12-26T20:14:58.215460+00:00"
     }
   },
   "probed": {
