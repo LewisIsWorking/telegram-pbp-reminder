@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.5] - 2026-12-26
+
+### Fixed
+
+**The queue no longer goes quiet for most of an hour.** The VPS only looked at :13 and :43, and did nothing if a run had landed in the last 20 minutes. A late GitHub run at 20:24 therefore cancelled the 20:43 check, with nothing due until 21:13. The VPS now looks every 5 minutes and starts a run about 25 to 30 minutes after the last one, whenever that was.
+
+**"Next check" is now a time the bot keeps.** It is counted from the run that wrote it ("Next check by 20:56"), not from GitHub's schedule.
+
 ## [4.98.4] - 2026-12-26
 
 ### Fixed

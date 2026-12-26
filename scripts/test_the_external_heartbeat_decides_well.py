@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), "tools"))
 
-from external_heartbeat import (DISPATCH_COOLDOWN, QUIET_AFTER,
+from external_heartbeat import (CHECK_EVERY, DISPATCH_COOLDOWN, QUIET_AFTER,
                                 parse_written_at, should_dispatch)
 
 _NOW = datetime(2026, 9, 1, 20, 0, tzinfo=timezone.utc)
@@ -58,18 +58,32 @@ class TestItStaysQuietWhenTheBotIsRunning:
         # constant and cannot detect the constant changing. A mutation
         # widening it to ten hours survived until this existed.
         # ⭐ 2026-09-25: the lower bound moved from 30m to 15m on purpose. The
-        # VPS is now the scheduler, checking at :13 and :43, so the window
-        # must be UNDER the 30 minute slot gap or a slot GitHub missed is
-        # never covered. Too short, and it fires on a run still finishing.
+        # VPS is now the scheduler, so the window must be under 30 minutes
+        # to keep the half-hourly pace. Too short, and it fires on a run still finishing.
         assert _mins(15) <= QUIET_AFTER < _mins(30), (
             f"QUIET_AFTER is {QUIET_AFTER}; at 30m or more a missed slot is "
             f"skipped, under 15m it dispatches on top of runs in flight.")
 
-    def test_both_slots_in_an_hour_can_fire(self):
-        # Checked at :13 and :43, 30 minutes apart: a cooldown of 30 or more
-        # would silently halve the schedule.
+    def test_two_runs_an_hour_can_fire(self):
+        # A cooldown of 30 or more would slow the half-hourly pace.
         assert DISPATCH_COOLDOWN < _mins(30)
         assert should_dispatch(QUIET_AFTER + _mins(1), _mins(30))
+
+
+class TestAnOddlyTimedRunCannotSkipASlot:
+    def test_no_gap_is_longer_than_half_an_hour(self):
+        """⛔ 2026-12-26: a run at 20:24 made the 20:43 look do nothing, and
+        with looks only at :13 and :43 the bot was silent until 21:13."""
+        for offset in range(5):  # the run lands anywhere between two looks
+            age = _mins(offset)
+            while not should_dispatch(age, None):
+                age += CHECK_EVERY
+            assert age <= _mins(30)
+
+    def test_the_documented_crontab_matches(self):
+        import external_heartbeat
+        minutes = int(CHECK_EVERY.total_seconds() // 60)
+        assert f"3-59/{minutes} * * * * GITHUB_TOKEN" in external_heartbeat.__doc__
 
 
 class TestTheCooldownStopsItMultiplyingABrokenRun:

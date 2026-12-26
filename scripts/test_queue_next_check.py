@@ -5,58 +5,48 @@ next queue check." A Telegram message cannot tick, so the queue shows the
 time of the next scheduled check under "Checked", and the in-place refresh
 keeps it current on every run.
 
-⛔ The time is only as right as ``CHECK_MINUTES`` is. It restates the crons in
-pbp-reminder.yml, which have moved before (PR #75, :00/:30 to :13/:43), so
-the last tests read the workflow itself.
+⛔ 2026-12-26: it used to name the next :13 or :43 cron. The queue said
+"~20:43", nothing ran then, and Lewis asked what was wrong with the bot. The
+time is now counted from the run itself, and only as right as ``MAX_GAP`` is,
+so the last test checks that against the heartbeat that starts the runs.
 """
 
-from datetime import datetime, timezone
+import os
+import sys
+from datetime import datetime, timedelta, timezone
 
-from scheduled.queue_refresh import CHECK_MINUTES, next_check, next_check_line
+from scheduled.queue_refresh import MAX_GAP, next_check, next_check_line
 # ⚠️ The module, not the class: a Test class imported by name is collected
 # again here, and every one of its tests would run twice.
 import test_queue_refreshes_in_place as refresh_tests
-from test_schedule_conditions_match_the_crons import _doc, declared_crons
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "tools"))
+
+from external_heartbeat import CHECK_EVERY, DISPATCH_COOLDOWN  # noqa: E402
 
 
 def _utc(hour, minute, second=0, day=15):
     return datetime(2026, 9, day, hour, minute, second, tzinfo=timezone.utc)
 
 
-def test_a_run_after_the_top_cron_points_at_half_past():
-    assert next_check(_utc(17, 15)) == _utc(17, 43)
-
-
-def test_a_run_after_the_half_past_cron_points_at_the_next_hour():
-    assert next_check(_utc(17, 44)) == _utc(18, 13)
-
-
-def test_a_run_inside_the_cron_minute_points_at_the_one_after():
-    """A cron run that starts on time must not name itself as next."""
-    assert next_check(_utc(17, 13, 0)) == _utc(17, 43)
-    assert next_check(_utc(17, 43, 59)) == _utc(18, 13)
-
-
-def test_a_run_just_before_a_cron_points_at_that_cron():
-    assert next_check(_utc(17, 12, 30)) == _utc(17, 13)
+def test_the_next_check_is_counted_from_this_run():
+    """The 26 December case: a late run at 20:24 must not promise 20:43."""
+    assert next_check(_utc(20, 24)) == _utc(20, 56)
 
 
 def test_the_next_check_crosses_midnight():
-    assert next_check(_utc(23, 50)) == _utc(0, 13, day=16)
+    assert next_check(_utc(23, 50)) == _utc(0, 22, day=16)
 
 
 def test_the_line_reads_in_local_time():
-    assert next_check_line(_utc(17, 15)) == "⏭ Next check ~18:43 BST"
+    assert next_check_line(_utc(17, 15)) == "⏭ Next check by 18:47 BST"
 
 
-def test_next_check_matches_the_crons():
-    """⛔⛔ Moving a cron without moving CHECK_MINUTES shows the wrong time."""
-    minutes = set()
-    for cron in declared_crons(_doc()):
-        minute, hour = cron.split()[:2]
-        assert hour == "*", f"{cron!r} is not hourly; next_check assumes it is"
-        minutes.add(int(minute))
-    assert minutes == set(CHECK_MINUTES), (minutes, CHECK_MINUTES)
+def test_the_promise_covers_the_heartbeat():
+    """⛔ Slowing the heartbeat without moving MAX_GAP shows a wrong time."""
+    start_up = timedelta(minutes=2)
+    assert DISPATCH_COOLDOWN + CHECK_EVERY + start_up <= MAX_GAP
 
 
 def test_posted_and_refreshed_heads_carry_the_next_check():
@@ -66,7 +56,7 @@ def test_posted_and_refreshed_heads_carry_the_next_check():
     t1 = datetime(2026, 4, 3, 10, 0, tzinfo=timezone.utc)
     posted, _edits = real._run(state, t1)
     head = posted.call_args.args[3][0]
-    assert "🕒 Checked 11:00 BST\n⏭ Next check ~11:13 BST" in head, head
+    assert "🕒 Checked 11:00 BST\n⏭ Next check by 11:32 BST" in head, head
     _posted, edits = real._run(state, t1.replace(minute=20))
     heads = [c.args[2] for c in edits.call_args_list if "GM Queue" in c.args[2]]
-    assert heads and "⏭ Next check ~11:43 BST" in heads[0], heads
+    assert heads and "⏭ Next check by 11:52 BST" in heads[0], heads

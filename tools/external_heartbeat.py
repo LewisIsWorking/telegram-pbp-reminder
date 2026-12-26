@@ -61,8 +61,8 @@ heartbeat fetch          ~452 ms, 200 bytes
 peak heap                ~1.5 MiB
 ```
 
-At two checks an hour (:13 and :43): **~0.4s CPU per hour**, **~10 KB/day** of
-traffic, and nothing resident between runs.
+At twelve checks an hour: **~4s CPU per hour**, **~60 KB/day** of traffic, and
+nothing resident between runs.
 
 ## Setting it up
 
@@ -73,7 +73,7 @@ install -m 600 /dev/null ~/.pathwars-dispatch-token
 echo 'ghp_xxx' > ~/.pathwars-dispatch-token
 
 crontab -e
-13,43 * * * * GITHUB_TOKEN=$(cat ~/.pathwars-dispatch-token) \\
+3-59/5 * * * * GITHUB_TOKEN=$(cat ~/.pathwars-dispatch-token) \\
     /usr/bin/python3 /opt/pathwars/external_heartbeat.py >> /var/log/pathwars-heartbeat.log 2>&1
 ```
 """
@@ -93,19 +93,24 @@ HEARTBEAT_URL = (f"https://raw.githubusercontent.com/{REPO}/main/"
 
 # ⭐ 2026-09-25: THIS SCRIPT IS NOW THE SCHEDULER, GitHub's cron the backup.
 # GitHub delivered 79 of ~336 scheduled runs in the week to 2026-09-25 (23%),
-# and the ones it did send started 7 to 34 minutes late. So cron runs this at
-# the bot's own slots, :13 and :43, and it fires unless a run landed in the
-# last 20 minutes (i.e. GitHub DID deliver this slot). It used to wait 45
-# minutes, which turned every missed half-hour slot into a skipped one: the
-# bot ran about hourly. A late GitHub run can still double up with a
-# dispatch; the concurrency group serialises them, and a spare run is cheap.
+# and the ones it did send started 7 to 34 minutes late.
+#
+# ⭐ 2026-12-26: cron runs this every CHECK_EVERY, not at :13 and :43. With two
+# looks an hour, any run landing between them used up the next slot: a late
+# GitHub run at 20:24 made the 20:43 look say "18m ago; nothing to do", and
+# the queue then sat still until 21:13. Looking often costs a 200 byte fetch
+# and lets the thresholds below, not the clock, decide when a run is due.
+CHECK_EVERY = timedelta(minutes=5)
+
+# A run that pushed this recently means nothing is due yet.
 QUIET_AFTER = timedelta(minutes=20)
 
 # ⛔ Never dispatch more often than this, whatever the heartbeat says.
 # If the bot is running but its PUSH is broken, the heartbeat never
 # refreshes and nothing this script does will fix it. Without a floor it
 # would fire every single tick, multiplying a broken run forever.
-# Under 30 minutes, so the :13 and :43 slots can both fire.
+# Checked every 5 minutes, so on a quiet day this sets the pace: a run about
+# every 25 to 30 minutes.
 DISPATCH_COOLDOWN = timedelta(minutes=25)
 
 MARKER = Path(os.environ.get("PATHWARS_MARKER",
