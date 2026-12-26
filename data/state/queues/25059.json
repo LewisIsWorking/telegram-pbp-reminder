@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 197806,
-      "thread_id": 22566,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-26T17:51:07+00:00",
-      "preview": "as an action though",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -629,7 +619,13 @@
     "msg:197792",
     "2026-12-26 17:37:24",
     "msg:197802",
-    "2026-12-26 17:44:21"
+    "2026-12-26 17:44:21",
+    "msg:197806",
+    "2026-12-26 17:51:07",
+    "msg:197816",
+    "2026-12-26 17:53:37",
+    "msg:197821",
+    "2026-12-26 17:54:47"
   ],
   "reply_log": [
     {
@@ -3430,6 +3426,33 @@
       "player": "Moss",
       "preview": "Illusion",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:54:09+00:00",
+      "pid": "25059",
+      "msg_id": "197806",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "as an action though",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:54:17+00:00",
+      "pid": "25059",
+      "msg_id": "197816",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Technically you can roll to disbelieve every time you interact with it",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T17:58:54+00:00",
+      "pid": "25059",
+      "msg_id": "197821",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Creature illusions also give you a save every time they attack",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3442,13 +3465,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        197807
-      ],
-      "fingerprint": "2026-12-26 17:51:07",
-      "last_posted_at": "2026-12-26T17:51:47.935650+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-26T02:13:45.681182+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 197823,
+      "caught_up_at": "2026-12-26T17:59:45.970076+00:00"
     }
   },
   "probed": {
