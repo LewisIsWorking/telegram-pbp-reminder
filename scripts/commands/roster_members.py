@@ -11,7 +11,7 @@ touching it.
 
 from datetime import datetime, timezone, timedelta
 from players.permanence import is_permanent
-from players.proxy import effective_post_time
+from players.proxy import last_active_time
 from scheduled.gm_silence import counted_days
 
 _TARGET = 6
@@ -50,8 +50,8 @@ def _active_players(pid: str, state: dict, config: dict,
        the roster count and break the user-facing meaning of
        ``/setpermanent``.
 
-    2. **Non-permanent players** must have posted within the last
-       ``_ACTIVE_DAYS`` days to count.
+    2. **Non-permanent players** must have posted, or played in a live session, within
+       the last ``_ACTIVE_DAYS`` days to count.
 
     Lewis explicitly flagged this design on 2026-05-10 after a
     session where Claude (incorrectly) treated the permanent
@@ -77,7 +77,7 @@ def _active_players(pid: str, state: dict, config: dict,
         # falls back to the seat's own time. See players/proxy.py.
         # ⭐ GM silences are off the clock here too (2026-11-23), as in the
         # sweep: C05's four players waiting on the GM read as 0/6.
-        last = effective_post_time(p, pid, state)
+        last = last_active_time(p, pid, state)
         if last is not None and (last >= cutoff or counted_days(
                 config, state, pid, last, now or datetime.now(timezone.utc)) < _ACTIVE_DAYS):
             result.append(p)

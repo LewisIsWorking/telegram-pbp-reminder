@@ -101,6 +101,17 @@ def effective_post_time(player: dict, pid: str, state: dict) -> datetime | None:
     return max(own, other)
 
 
+def last_active_time(player: dict, pid: str, state: dict) -> datetime | None:
+    """The later of the seat's last post and its last live session.
+
+    The roster and the inactivity clock measure this (2026-12-26). Text
+    that says "hasn't posted" must quote ``effective_post_time`` instead.
+    See players/live_sessions.py.
+    """
+    seen = [effective_post_time(player, pid, state), _parse(player.get("last_played_time"))]
+    return max((s for s in seen if s is not None), default=None)
+
+
 def proxy_note(player: dict, pid: str, state: dict) -> str:
     """A short roster suffix naming the proxy, or ''.
 

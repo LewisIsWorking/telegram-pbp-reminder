@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.3] - 2026-12-26
+
+### Fixed
+
+**Playing in a live session now counts as playing.** In a campaign with live sessions (C01), the 4-week inactivity limit only looked at posts, so a C01 player was taken off the roster ten days after playing in session 292, and the "Time for players to post!" list stopped naming them. The bot now reads who was there from the GM's session recap ("Players present: ..."), for both the limit and the roster count. Players already removed this way are put back quietly. Four weeks with no post and no session still removes a player, and `/kick` still sticks.
+
 ## [4.98.2] - 2026-12-26
 
 ### Fixed
