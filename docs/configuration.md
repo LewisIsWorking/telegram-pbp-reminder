@@ -34,7 +34,7 @@ Fields set inside each entry in `topic_pairs`:
 
 | Field                    | Description |
 |--------------------------|-------------|
-| `hybrid_live`            | `true` - campaign has live sessions; enables the session poll |
+| `hybrid_live`            | `true` - campaign has live sessions; enables the session poll, and counts players named in the GM's session recap as active |
 | `group_id`               | Override Telegram group ID (for campaigns in a separate group, e.g. C11) |
 | `group_username`         | Override `@username` for message links in this group |
 | `linked_polls`           | List of campaign codes whose polls are cross-notified with this one |

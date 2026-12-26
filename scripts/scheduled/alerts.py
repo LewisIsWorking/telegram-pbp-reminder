@@ -7,7 +7,7 @@ from helpers import build_topic_maps, fmt_date
 import telegram as tg
 from players.history import post_roster
 from players.permanence import is_permanent
-from players.proxy import effective_post_time, is_proxied
+from players.proxy import effective_post_time, is_proxied, last_active_time
 from players.retire import retire_seat
 from scheduled.gm_bottleneck import gm_last_post, gm_note
 from scheduled.gm_silence import counted_days  # GM silences are off the clock (2026-11-23)
@@ -129,7 +129,8 @@ def check_player_activity(config: dict, state: dict, *, now: datetime | None = N
         last_post = effective_post_time(player, pbp_topic_id, state)
         if last_post is None:
             continue  # pragma: no cover - no usable timestamp either way
-        elapsed_days = counted_days(config, state, pbp_topic_id, last_post, now)
+        last_active = last_active_time(player, pbp_topic_id, state)  # a post or a live session
+        elapsed_days = counted_days(config, state, pbp_topic_id, last_active, now)
         current_week = int(elapsed_days / 7)
         last_warned = player.get("last_warned_week", 0)
 

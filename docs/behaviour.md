@@ -135,6 +135,13 @@ The bot monitors the time since the last message in each PBP topic.
 | 3 weeks | Third warning |
 | 4 weeks (`player_remove_weeks`) | Player removed from tracking |
 
+In a campaign with `hybrid_live`, playing in a live session counts as activity
+too (`scripts/players/live_sessions.py`, 4.98.3). Every full run reads the GM's
+session recaps in the transcript: anyone on the `Players present:` line, by
+name, @username or `(playing Character)`, was active on the day it was posted.
+A seat already swept comes back if its last session is inside the 4 weeks,
+unless a GM used `/kick`.
+
 Campaigns can be paused with `/pause [reason]` - all inactivity tracking
 suspended until `/resume`.
 

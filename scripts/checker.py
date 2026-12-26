@@ -23,6 +23,7 @@ from dispatch.router import process_updates
 # --- Scheduled tasks (used by _run_checks) ---
 from scheduled.tips import post_daily_tip
 from scheduled.alerts import check_and_alert, check_player_activity
+from players.live_sessions import credit_live_sessions
 from players.unsweep import restore_gm_wait_sweeps
 from scheduled.reports import post_roster_summary, post_pace_report
 from scheduled.potw import player_of_the_week
@@ -43,6 +44,7 @@ from combat.foundry_sync import sync_foundry_encounters
 from combat.inventory_records import sync_foundry_inventories
 from scheduled.queue_reminder import post_queue_reminder
 from scheduled.queue_nudge import check_queue_nudge
+from scheduled.queue_checks import QUEUE_CHECKS
 from scheduled.campaign_table import post_campaign_table
 from scheduled.session_poll import post_session_poll
 from scheduled.poll_result import announce_poll_result
@@ -61,15 +63,6 @@ from transcript.finalize import update_transcript_index
 from compat import *  # noqa: F401,F403
 
 # --- Orchestrator ---
-# Queue-only subset. The half-hourly `--queue-only` run ingests Telegram
-# updates (so GM reply-to clears register promptly) and refreshes the GM
-# queue, without firing the other ~28 scheduled features every 30 minutes.
-# The half-past pass. "Schedule post" is included because it advertises
-# a :00/:30 cadence and shows a countdown to the next run - if it only
-# refreshed hourly its timer would read as expired for half of every
-# hour. It is one message replace, so it stays cheap enough for the
-# lightweight pass.
-QUEUE_CHECKS = ("Queue reminder", "Queue nudge", "Schedule post")
 
 
 def _run_checks(config: dict, bot_state: dict, only: tuple = ()) -> None:
@@ -84,6 +77,7 @@ def _run_checks(config: dict, bot_state: dict, only: tuple = ()) -> None:
     checks = [
         ("Topic alerts", check_and_alert),
         ("GM-wait unsweep", restore_gm_wait_sweeps),  # one-off, before the sweep (2026-11-23)
+        ("Live sessions", credit_live_sessions),  # before the sweep: playing live is activity
         ("Player activity", check_player_activity),
         ("Roster summary", post_roster_summary),
         ("Player of the Week", player_of_the_week),
