@@ -1,7 +1,7 @@
 """📸 A move drawn on a Foundry screenshot, in the style of map_move.py, for when post-map.yml cannot run (2026-12-25).
 
     python -m combat.move_on_screenshot shot.png out.jpg --path "AM75 AM74 AO72" --at 589 505.5 --cell 73.75 \\
-        [--size 1] [--wall 737 255 1100 255 --wall-label "Mirrored north wall"] [--crop 180 0 1100 680]
+        [--size 1] [--wall 737 255 1100 255 --wall-label "Mirrored north wall"] [--crop 180 0 1100 680] [--end-left]
 
 --at is the top-left pixel of the start square, --cell the pixel size of one square, --size the creature's width in
 squares. Every pixel number is read off the screenshot itself. Prints the distance. Posts nothing.
@@ -11,7 +11,7 @@ import argparse
 from PIL import Image, ImageDraw
 
 from combat.map_draw import _font
-from combat.map_move import distance, draw_arrow, draw_crossed, fade_disc, parse_path
+from combat.map_move import distance, draw_arrow, draw_crossed, draw_steps, fade_disc, parse_path
 
 WALL = (110, 225, 255, 255)
 
@@ -22,7 +22,8 @@ def _label(draw, text: str, x: float, y: float, font, fill=(255, 255, 255, 255))
     draw.text((x, y), text, font=font, fill=fill)
 
 
-def draw_move(shot, path: str, at, cell: float, size: int = 1, wall=None, wall_label: str = "", crop=None):
+def draw_move(shot, path: str, at, cell: float, size: int = 1, wall=None, wall_label: str = "", crop=None,
+              end_left: bool = False):
     """(the picture, the squares of the move)."""
     squares = parse_path(path)
     g = max(1, round(cell))  # map_move draws on whole pixels, so the picture is scaled until a square is one
@@ -47,9 +48,11 @@ def draw_move(shot, path: str, at, cell: float, size: int = 1, wall=None, wall_l
         if wall_label:
             _label(draw, wall_label, min(x1, x2) + g / 2, min(y1, y2) - font.size * 2, font, WALL)
     draw_arrow(draw, squares, token, g, x0, y0)
+    draw_steps(draw, squares, token, g, x0, y0, _font(max(9, g // 5)))
     names = path.upper().replace(",", " ").replace(">", " ").split()
     _label(draw, f"Start {names[0]}", left + side + 6, top + side / 2, font)
-    _label(draw, f"End {names[-1]}", ex + side + 6, ey + side / 2, font)
+    end = f"End {names[-1]}"
+    _label(draw, end, ex - draw.textlength(end, font=font) - 8 if end_left else ex + side + 6, ey + side / 2, font)
     if crop:
         img = img.crop(tuple(round(v * k) for v in crop))
     return img.convert("RGB"), squares
@@ -66,8 +69,10 @@ def main(argv=None) -> None:
     a.add_argument("--wall", nargs=4, type=float)
     a.add_argument("--wall-label", default="")
     a.add_argument("--crop", nargs=4, type=float)
+    a.add_argument("--end-left", action="store_true", help="the End label on the left, when someone stands on the right")
     o = a.parse_args(argv)
-    picture, squares = draw_move(Image.open(o.src), o.path, o.at, o.cell, o.size, o.wall, o.wall_label, o.crop)
+    picture, squares = draw_move(Image.open(o.src), o.path, o.at, o.cell, o.size, o.wall, o.wall_label, o.crop,
+                                 o.end_left)
     picture.save(o.out, quality=90)
     print(f"move_on_screenshot: the move is {distance(squares)}")
 

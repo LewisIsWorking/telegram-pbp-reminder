@@ -24,7 +24,7 @@ def test_the_token_is_on_the_end_square_and_faded_on_the_start():
     assert len(squares) == 4 and pic.width == round(405 * k)
     assert _reddish(pic.getpixel((180, 60)))  # the middle of E2, on squares of 40
     assert 50 < pic.getpixel((100, 180))[0] < 150  # C5: the token still shows through the fade
-    r, g, b = pic.getpixel((88, 125))  # C4: the floor still shows through the gold
+    r, g, b = pic.getpixel((88, 152))  # C4, below its "5": the floor still shows through the gold
     assert 120 < r < 180 and 90 < b < 125
 
 
@@ -45,3 +45,9 @@ def test_main_marks_the_wall_crops_and_prints_the_distance(tmp_path, capsys):
 
 def test_a_wall_needs_no_label():
     assert draw_move(_shot(), "C5 D5", (81, 162), 40.5, wall=(0, 10, 40, 10))[1] == [(2, 4), (3, 4)]
+
+
+def test_the_end_label_can_stand_on_the_left():
+    right, left = (draw_move(_shot(), "C5 G5", (81, 162), 40.5, end_left=on)[0] for on in (False, True))
+    beside = (285, 183)  # just past G5, where the label stands by default
+    assert right.getpixel(beside) != left.getpixel(beside)

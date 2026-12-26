@@ -73,8 +73,8 @@ def test_a_name_keeps_off_the_arrow():
     pic = _picture(_view(tokens=[_token("Zerius", 7, 2, party=True), _token("Flame", 5, 1)]), "H3 D3")
     frame = pic.width - 20 * G
     assert _is_gold(pic.getpixel((int(frame + 5.5 * G), int(frame + 2.5 * G))))
-    above = [pic.getpixel((int(frame + 5.5 * G) + d, int(frame + 2 * G) + 6)) for d in range(-15, 16)]
-    assert min(sum(p) for p in above) > 60  # no black name plate at the top of F3
+    above = [pic.getpixel((int(frame + 5.5 * G) + d, int(frame + 2 * G) + 6)) for d in range(0, 16)]
+    assert min(sum(p) for p in above) > 60  # no black name plate at the top of F3, right of its "10"
 
 
 def test_the_way_stays_in_the_picture_behind_the_viewers_back():
@@ -124,3 +124,19 @@ def test_preview_draws_the_move_and_warns_of_a_token_in_the_way(tmp_path, capsys
 def test_preview_says_what_is_wrong_with_a_path_and_draws_nothing(tmp_path, capsys):
     assert _run("A1 D1", tmp_path, [_token("Zerius", 7, 2, party=True)]) == (False, [])
     assert "neither the first nor the last" in capsys.readouterr().out
+
+
+def test_a_big_creature_lights_only_the_squares_it_newly_enters():
+    """2026-12-26: the Red Flame, 2 squares wide, slid 20 ft but 5 rows were lit, so it read as 25 ft."""
+    img = Image.new("RGBA", (6 * G, 8 * G), (0, 0, 0, 255))
+    mm.draw_crossed(img, mm.parse_path("B6 B2"), {"w": 2, "h": 2}, G, 0, 0)
+    lit = {(c, r) for c in range(6) for r in range(8) if img.getpixel((c * G + G // 2, r * G + G // 2))[0] > 30}
+    assert lit == {(c, r) for c in (1, 2) for r in (1, 2, 3, 4)}
+
+
+@pytest.mark.parametrize("path, size, marks", [
+    ("B6 B2", 2, [((1, 4), 5), ((1, 3), 10), ((1, 2), 15), ((1, 1), 20)]),
+    ("A1 C3", 1, [((1, 1), 5), ((2, 2), 15)]),
+    ("A1 C1", 2, [((2, 0), 5), ((3, 0), 10)])])
+def test_the_steps_are_counted_at_the_leading_edge(path, size, marks):
+    assert mm.step_marks(mm.parse_path(path), {"w": size, "h": size}) == marks

@@ -11,6 +11,16 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.2] - 2026-12-26
+
+### Fixed
+
+**A big creature's move no longer looks 1 square too long.** The Red Flame (2 squares wide) slid 20 ft on C06, but 5 rows were lit, because the first step overlaps the squares it starts on. Only the squares newly entered are lit now.
+
+### Added
+
+**Movement pictures count the distance.** Each square crossed says how far the move has come: 5 ft, 10 ft, 15 ft, with every second diagonal costing double. `move_on_screenshot.py` also takes `--end-left`, for when someone stands to the right of the end square.
+
 ## [4.98.1] - 2026-12-25
 
 ### Fixed
