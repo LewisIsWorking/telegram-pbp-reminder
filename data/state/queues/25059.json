@@ -1,6 +1,16 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 197881,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-26T19:20:52+00:00",
+      "preview": "I didn't get hit :) ?",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -631,7 +641,11 @@
     "msg:197833",
     "2026-12-26 18:12:21",
     "msg:197834",
-    "2026-12-26 18:12:29"
+    "2026-12-26 18:12:29",
+    "msg:197873",
+    "2026-12-26 19:16:05",
+    "msg:197876",
+    "2026-12-26 19:17:11"
   ],
   "reply_log": [
     {
@@ -3486,6 +3500,24 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-26T19:16:33+00:00",
+      "pid": "25059",
+      "msg_id": "197873",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "I have a reaction that can raise my AC by 4, making that not a crit. But it's fr",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T19:17:33+00:00",
+      "pid": "25059",
+      "msg_id": "197876",
+      "thread_id": 22566,
+      "player": "Moss",
+      "preview": "world is stuck at 38%",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3498,16 +3530,16 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 197868,
+      "msg_ids": [
+        197883
+      ],
+      "fingerprint": "2026-12-26 19:20:52",
+      "last_posted_at": "2026-12-26T19:21:31.548513+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T19:13:29.450439+00:00"
     }
   },
   "probed": {
-    "197832": "2026-12-26T18:43:24.621656+00:00",
-    "197833": "2026-12-26T18:43:24.621656+00:00",
-    "197834": "2026-12-26T18:43:24.621656+00:00"
+    "197881": "2026-12-26T19:21:27.543733+00:00"
   }
 }
