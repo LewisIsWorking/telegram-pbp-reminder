@@ -67,7 +67,7 @@ jitter, and no code inside the repository fixes it.
 and it is currently outsourced to something that does not provide it.**
 
 This script belongs on the VPS crontab. It dispatches the workflow only
-when the bot's state has not been pushed in 45 minutes.
+when the bot's state has not been pushed in 20 minutes, and looks every 5.
 
 ### What it costs the VPS, measured
 
@@ -79,7 +79,7 @@ Lewis asked, so it was measured rather than estimated:
 | of which network idle | ~450 ms of the first version; almost all the time |
 | download per run | **200 bytes** |
 | peak heap | ~1.5 MiB, nothing resident between runs |
-| **per day at `*/15`** | **~38 s wall total, ~19 KiB down** |
+| **per day at every 5 minutes** | **~2 min wall total, ~60 KiB down** |
 
 ⭐⭐ **The first version cost 1,500x more.** It asked the Actions API for
 the run list:
@@ -99,7 +99,7 @@ leaves nothing to misread.
 ⚠️ The heartbeat fetch is **unauthenticated** (public repo), so the PAT
 is only touched when a dispatch is actually needed.
 
-⛔ A **30 minute dispatch cooldown** is enforced locally via a marker
+⛔ A **25 minute dispatch cooldown** is enforced locally via a marker
 file. If the bot runs but its *push* is broken the heartbeat never
 refreshes, and without a floor this would fire every tick forever,
 multiplying a broken run.
@@ -108,7 +108,7 @@ multiplying a broken run.
 install -m 600 /dev/null ~/.pathwars-dispatch-token   # PAT, never committed
 echo 'ghp_xxx' > ~/.pathwars-dispatch-token
 
-*/15 * * * * GITHUB_TOKEN=$(cat ~/.pathwars-dispatch-token) \
+3-59/5 * * * * GITHUB_TOKEN=$(cat ~/.pathwars-dispatch-token) \
     /usr/bin/python3 /opt/pathwars/external_heartbeat.py >> /var/log/pathwars-heartbeat.log 2>&1
 ```
 

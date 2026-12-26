@@ -192,7 +192,9 @@ The workflow declares `cron: '13 * * * *'` and `cron: '43 * * * *'` (moved off
 `:00`/`:30` on 2026-08-31), but GitHub gives **no timing guarantee** for
 scheduled runs and drops them under load. Observed gaps on this repo have run to
 2 to 4.5 hours even with the hourly cron. The `:43` queue-only pass exists to
-give a second chance each hour; it is not a promise of 30-minute cadence.
+give a second chance each hour; it is not a promise of 30-minute cadence. The
+VPS heartbeat (`tools/external_heartbeat.py`) is what keeps the cadence: it
+looks every 5 minutes and starts a run once none has landed for about 25.
 
 ### A changed queue is re-checked about 10 minutes later
 
@@ -256,12 +258,13 @@ So on a run where the queue has **not** changed, the pinned queue is **edited**
 rather than left alone (`scheduled/queue_refresh.py`):
 
 - Its first message carries **"🕒 Checked HH:MM BST"**, updated every run.
-- Under it, **"⏭ Next check ~HH:MM BST"**: the next `:13` or `:43` cron.
-  Lewis asked for a live countdown (2026-09-15); a Telegram message cannot
-  tick, so it shows the time instead. The `~` is honest: GitHub delivers these
-  crons late or not at all, and the heartbeat's dispatched runs land at their
-  own minute. `CHECK_MINUTES` in `queue_refresh.py` restates the crons, and
-  `test_queue_next_check.py` fails if the two drift apart.
+- Under it, **"⏭ Next check by HH:MM BST"**: this run plus `MAX_GAP` (32
+  minutes). Lewis asked for a live countdown (2026-09-15); a Telegram message
+  cannot tick, so it shows the time instead. It is counted from the run, not
+  from the crons, because the VPS heartbeat (`tools/external_heartbeat.py`,
+  looking every 5 minutes) starts a run once none has landed for about 25
+  minutes. A changed queue is checked sooner. `test_queue_next_check.py` fails
+  if `MAX_GAP` no longer covers the heartbeat's timing.
 - **Ages are current** again, instead of frozen until the next real change.
 - **Nothing is posted and nobody is notified**, because Telegram edits don't
   notify. It stays quiet.
