@@ -1,6 +1,25 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 197791,
+      "thread_id": 22566,
+      "user_id": "6482311444",
+      "user_name": "Moss",
+      "time": "2026-12-26T17:26:15+00:00",
+      "preview": "Can she cast fireball on Allisee's ice bridge? \n\nReach 2 action heal would confirm if it's an undead, or if it has void healing or not.",
+      "media_group_id": null
+    },
+    {
+      "message_id": 197792,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-26T17:37:24+00:00",
+      "preview": "Why wouldn't the obviously very skeleton like prisoners that supposedly died not be an undead?",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -3399,14 +3418,17 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 197752,
+      "msg_ids": [
+        197795
+      ],
+      "fingerprint": "2026-12-26 17:26:15|2026-12-26 17:37:24",
+      "last_posted_at": "2026-12-26T17:43:37.776635+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T02:13:45.681182+00:00"
     }
   },
   "probed": {
-    "196794": "2026-12-26T01:16:29.894996+00:00"
+    "197791": "2026-12-26T17:43:30.366923+00:00",
+    "197792": "2026-12-26T17:43:30.366923+00:00"
   }
 }
