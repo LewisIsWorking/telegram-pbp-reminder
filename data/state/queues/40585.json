@@ -34,15 +34,6 @@
       "time": "2026-12-26T00:11:54+00:00",
       "preview": "[media]",
       "media_group_id": null
-    },
-    {
-      "message_id": 197584,
-      "thread_id": 137075,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-26T00:20:07+00:00",
-      "preview": "Daichi's going to take the dmg for starting in the wall of paperwork. Can't really do much when bro cast in on my feet.",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1377,7 +1368,17 @@
     "msg:197578",
     "2026-12-26 00:17:42",
     "msg:197579",
-    "2026-12-26 00:17:49"
+    "2026-12-26 00:17:49",
+    "msg:197584",
+    "2026-12-26 00:20:07",
+    "msg:197589",
+    "2026-12-26 00:26:06",
+    "msg:197590",
+    "2026-12-26 00:26:48",
+    "msg:197591",
+    "2026-12-26 00:27:11",
+    "msg:197599",
+    "2026-12-26 00:32:33"
   ],
   "reply_log": [
     {
@@ -7604,6 +7605,51 @@
       "thread_id": 137075,
       "player": "Anthony",
       "preview": "Daichi's turn.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T00:28:06+00:00",
+      "pid": "40585",
+      "msg_id": "197584",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "Daichi's going to take the dmg for starting in the wall of paperwork. Can't real",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T00:28:24+00:00",
+      "pid": "40585",
+      "msg_id": "197589",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T00:29:25+00:00",
+      "pid": "40585",
+      "msg_id": "197590",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T00:29:38+00:00",
+      "pid": "40585",
+      "msg_id": "197591",
+      "thread_id": "40585",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-26T00:33:29+00:00",
+      "pid": "40585",
+      "msg_id": "197599",
+      "thread_id": 137075,
+      "player": "Anthony",
+      "preview": "[media]",
       "via": "reply"
     }
   ],
