@@ -139,6 +139,8 @@ In a campaign with `hybrid_live`, playing in a live session counts as activity
 too (`scripts/players/live_sessions.py`, 4.98.3). Every full run reads the GM's
 session recaps in the transcript: anyone on the `Players present:` line, by
 name, @username or `(playing Character)`, was active on the day it was posted.
+Whose character it is comes from COO and from the GM's own turn orders
+(`Melody · @username`, latest wins).
 A seat already swept comes back if its last session is inside the 4 weeks,
 unless a GM used `/kick`.
 

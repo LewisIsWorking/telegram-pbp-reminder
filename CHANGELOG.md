@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.4] - 2026-12-26
+
+### Fixed
+
+**A session recap that uses a short name still counts for the right player.** "Thea (playing Melody)" is now matched to the player whose turn-order line reads "Melody · @username", so recaps can keep using short or real names.
+
 ## [4.98.3] - 2026-12-26
 
 ### Fixed

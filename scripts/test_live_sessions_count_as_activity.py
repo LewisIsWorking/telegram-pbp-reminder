@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(__file__))
 
 from commands.roster_members import _active_players  # noqa: E402
-from players.live_sessions import credit_live_sessions, is_present, recaps  # noqa: E402
+from players.live_sessions import credit_live_sessions, gm_lines, is_present, recaps, turn_order_characters  # noqa: E402
 from scheduled.alerts import check_player_activity  # noqa: E402
 
 _NOW = datetime(2026, 12, 15, 18, 43, tzinfo=timezone.utc)
@@ -116,26 +116,45 @@ def test_no_transcripts_is_not_an_error(tmp_path):
 
 def test_only_the_gm_can_write_a_recap(tmp_path):
     text = (_logs(tmp_path, author="**Horia**") / "Doomsday_Funtime" / "2026-12.md").read_text(encoding="utf-8")
-    assert recaps(text) == []
+    assert recaps(gm_lines(text)) == []
 
 
-@pytest.mark.parametrize("first, username, character, expected", [
-    ("Horia", "Nemesiux", None, True),
-    ("Moss", "Mosss", "Carnon", True),
-    ("Theaitetos", "Theaitetus", "Melody Vane", True),
-    ("Vladimir", "vlad", None, False),
-    ("Playing", "", "", False),
-    ("", "", None, False),
+@pytest.mark.parametrize("first, username, plays, expected", [
+    ("Horia", "Nemesiux", set(), True),
+    ("Moss", "Mosss", {"carnon"}, True),
+    ("Theaitetos", "Theaitetus", {"melody"}, True),
+    ("Vladimir", "vlad", set(), False),
+    ("Playing", "", {""}, False),
+    ("", "", set(), False),
 ])
-def test_matching_by_name_or_character(first, username, character, expected):
-    assert is_present(_RECAP, first, username, character) is expected
+def test_matching_by_name_or_character(first, username, plays, expected):
+    assert is_present(_RECAP, first, username, plays) is expected
 
 
 def test_the_recaps_loose_spellings_still_match():
     names = " Katmidlar, Fuzzy (playing Warden) 2nd session and Thea playing Melody)."
-    assert is_present(names, "Katmidlar", "", None)
-    assert is_present(names, "Fuzzy", "", None)
-    assert is_present(names, "Thea", "", None)
+    assert is_present(names, "Katmidlar", "", set())
+    assert is_present(names, "Fuzzy", "", set())
+    assert is_present(names, "Thea", "", set())
+    assert is_present(names, "Theaitetos", "", {"melody"})
+
+
+def test_a_short_name_is_matched_through_the_turn_order(tmp_path):
+    seat = _seat(user_id="8255519522", first_name="Theaitetos", username="Theaitetus")
+    state, logs = _state({"25059:8255519522": seat}), _logs(tmp_path)
+    credit_live_sessions(_config(), state, now=_NOW, logs_dir=logs)
+    assert "last_played_time" not in seat, "nothing says yet who plays Melody"
+    with open(logs / "Doomsday_Funtime" / "2026-12.md", "a", encoding="utf-8") as f:
+        f.write("**Path Wars** [GM] (2026-12-07 10:00:00) msg#2@22566:\n1. Melody · @Theaitetus\n")
+    credit_live_sessions(_config(), state, now=_NOW, logs_dir=logs)
+    assert seat["last_played_time"].startswith("2026-12-06")
+
+
+def test_the_latest_turn_order_says_who_plays_a_character():
+    lines = [(_NOW, line) for line in (
+        "2. Melody · @OldPlayer", "- Allisee · @MrNegetZ · 1 of 3 actions used", "3. Rino",
+        "🕰 Round 1 · @Nobody", "2. Melody Vane · @Theaitetus")]
+    assert turn_order_characters(lines) == {"melody": "theaitetus", "allisee": "mrnegetz"}
 
 
 def test_it_runs_before_the_sweep():
