@@ -25,6 +25,7 @@ from scheduled.session_poll_build import poll_options_for
 from dispatch.poll_tally import build_tally_block
 from helpers_pkg.routes import route
 from helpers_pkg.gm import gm_mention
+from dispatch.poll_known import is_known_player, open_slots
 
 
 def _voter_mention(uid: str, name: str, config: dict, state: dict) -> str:
@@ -143,6 +144,9 @@ def capture_unknown_voter(uid: str, code: str,
     known |= set(pair.get("poll_user_names", {}).keys())
     if uid in known:
         return
+    slots = open_slots(pair)
+    if not slots and is_known_player(uid, state):
+        return  # the bot can already name them and no slot needs filling (2026-12-27)
     bucket = state.setdefault("poll_unknown_voters", {}).setdefault(code, [])
     if uid not in bucket:
         bucket.append(uid)
@@ -152,12 +156,7 @@ def capture_unknown_voter(uid: str, code: str,
             sp_opts = state.get("session_poll", {}).get(code, {}).get("options", [])
             voted = [sp_opts[i] for i in (option_ids or []) if i < len(sp_opts)]
             voted_str = ", ".join(voted) if voted else "?"
-            placeholders = [
-                f"@{pair['poll_user_names'].get(str(u), str(u))}"
-                for u in pair.get("poll_user_ids", [])
-                if 9000000000 <= u < 9200000000
-            ]
-            ph_str = ", ".join(placeholders) if placeholders else "none"
+            ph_str = ", ".join(slots) if slots else "none"
             tg.send_message(group_id, bot_topic,
                             f"⚠️ Unknown voter in {code} poll: uid {uid}\n"
                             f"Voted: {voted_str}\n"
@@ -185,7 +184,6 @@ def identify_unknown_voter(uid: str, username: str, first_name: str,
     print(f"Identified unknown voter {uid} as @{username} in {code}")
     group_id, bot_topic = route(config, "poll_admin")
     if bot_topic and group_id:
+        who = f"@{username} ({first_name})" if username else first_name
         tg.send_message(group_id, bot_topic,
-                        f"✅ Identified {code} unknown voter: "
-                        f"@{username} ({first_name}) - uid {uid}\n"
-                        f"Will be auto-promoted on next workflow run.")
+                        f"✅ Identified {code} unknown voter: {who} - uid {uid}")

@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.6] - 2026-12-27
+
+### Fixed
+
+**A player the bot already knows is no longer reported as an "unknown voter" in a session poll.** The alert only looked at the campaign's hand-written poll list, so a C01 player missing from that list was "unknown" and then "identified" again week after week. It now looks at the player records too, and only speaks up for someone it really has never seen. The "Identified" message also shows the player's real @username instead of their display name, and no longer promises a promotion that did not happen.
+
 ## [4.98.5] - 2026-12-26
 
 ### Fixed
