@@ -1,25 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 198508,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T22:19:54+00:00",
-      "preview": "I always have it on",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198509,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T22:20:01+00:00",
-      "preview": "it is a champion thing",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -734,7 +715,15 @@
     "msg:198506",
     "2026-12-27 22:19:45",
     "msg:198507",
-    "2026-12-27 22:19:47"
+    "2026-12-27 22:19:47",
+    "msg:198508",
+    "2026-12-27 22:19:54",
+    "msg:198509",
+    "2026-12-27 22:20:01",
+    "msg:198524",
+    "2026-12-27 22:21:58",
+    "msg:198526",
+    "2026-12-27 22:22:13"
   ],
   "reply_log": [
     {
@@ -3967,6 +3956,42 @@
       "player": "Horia",
       "preview": "it is an aura",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:20:38+00:00",
+      "pid": "25059",
+      "msg_id": "198508",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "I always have it on",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:20:43+00:00",
+      "pid": "25059",
+      "msg_id": "198509",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "it is a champion thing",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:22:35+00:00",
+      "pid": "25059",
+      "msg_id": "198524",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:22:47+00:00",
+      "pid": "25059",
+      "msg_id": "198526",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "then I have no clue what you are talking about",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3979,13 +4004,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        198513
-      ],
-      "fingerprint": "2026-12-27 22:19:54|2026-12-27 22:20:01",
-      "last_posted_at": "2026-12-27T22:20:43.434044+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-27T21:49:41.727565+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 198531,
+      "caught_up_at": "2026-12-27T22:23:13.481536+00:00"
     }
   },
   "probed": {
