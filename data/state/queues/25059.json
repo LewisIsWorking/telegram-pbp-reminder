@@ -1,6 +1,16 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 198604,
+      "thread_id": 22566,
+      "user_id": "5443237599",
+      "user_name": "Horia",
+      "time": "2026-12-27T23:03:10+00:00",
+      "preview": "Then that means he gets fear 1 if that is active",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -723,7 +733,13 @@
     "msg:198524",
     "2026-12-27 22:21:58",
     "msg:198526",
-    "2026-12-27 22:22:13"
+    "2026-12-27 22:22:13",
+    "msg:198579",
+    "2026-12-27 22:47:41",
+    "msg:198580",
+    "2026-12-27 22:48:39",
+    "msg:198581",
+    "2026-12-27 22:48:47"
   ],
   "reply_log": [
     {
@@ -3992,6 +4008,33 @@
       "player": "Horia",
       "preview": "then I have no clue what you are talking about",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:50:29+00:00",
+      "pid": "25059",
+      "msg_id": "198579",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "no clue",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:50:31+00:00",
+      "pid": "25059",
+      "msg_id": "198580",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "either I am not activating any stance forget about it",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:50:34+00:00",
+      "pid": "25059",
+      "msg_id": "198581",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "No Vlad has that and it's an aura that applies to everyone in range around him",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -4004,15 +4047,19 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 198531,
-      "caught_up_at": "2026-12-27T22:23:13.481536+00:00"
+      "msg_ids": [
+        198605
+      ],
+      "fingerprint": "2026-12-27 23:03:10",
+      "last_posted_at": "2026-12-27T23:03:29.368620+00:00",
+      "caught_up_msg_id": null,
+      "caught_up_at": "2026-12-27T22:23:13.481536+00:00",
+      "pending_delete": [
+        198531
+      ]
     }
   },
   "probed": {
-    "198508": "2026-12-27T22:20:40.062799+00:00",
-    "198509": "2026-12-27T22:20:40.062799+00:00"
+    "198604": "2026-12-27T23:03:21.675285+00:00"
   }
 }

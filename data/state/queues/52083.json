@@ -1,6 +1,16 @@
 {
   "pid": "52083",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 198597,
+      "thread_id": 52083,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-27T22:58:01+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -2847,10 +2857,12 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 198532,
+      "fingerprint": "2026-12-27 22:58:01",
+      "msg_ids": [
+        198607
+      ],
+      "last_posted_at": "2026-12-27T23:03:32.377333+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-27T22:23:13.481536+00:00"
     },
     "145045": {
@@ -2867,8 +2879,5 @@
       "last_posted_at": null
     }
   },
-  "probed": {
-    "195801": "2026-12-27T21:03:31.191046+00:00",
-    "195802": "2026-12-27T21:33:36.348520+00:00"
-  }
+  "probed": {}
 }
