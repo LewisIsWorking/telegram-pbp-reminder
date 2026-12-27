@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 198284,
-      "thread_id": 22566,
-      "user_id": "932890043",
-      "user_name": "Marco",
-      "time": "2026-12-27T16:29:40+00:00",
-      "preview": "you are indeed right, i rolled a reflex safe for that so it should be a crit... and this means Vladimir has grabbed the edge of the pit by firmly driving the stock of the crossbow in to the ground",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -713,7 +703,11 @@
     "msg:198248",
     "2026-12-27 16:19:47",
     "msg:198294",
-    "2026-12-27 16:42:02"
+    "2026-12-27 16:42:02",
+    "msg:198284",
+    "2026-12-27 16:29:40",
+    "msg:198432",
+    "2026-12-27 21:46:28"
   ],
   "reply_log": [
     {
@@ -3892,6 +3886,24 @@
       "player": "Horia",
       "preview": "yeah to hit",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:43:27+00:00",
+      "pid": "25059",
+      "msg_id": "198284",
+      "thread_id": 22566,
+      "player": "Marco",
+      "preview": "you are indeed right, i rolled a reflex safe for that so it should be a crit... ",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:47:49+00:00",
+      "pid": "25059",
+      "msg_id": "198432",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "yes",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3904,13 +3916,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        198423
-      ],
-      "fingerprint": "2026-12-27 16:29:40",
-      "last_posted_at": "2026-12-27T21:41:45.441324+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-26T19:37:24.917853+00:00"
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 198437,
+      "caught_up_at": "2026-12-27T21:49:41.727565+00:00"
     }
   },
   "probed": {
