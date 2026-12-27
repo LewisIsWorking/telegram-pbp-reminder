@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.99.0] - 2026-12-27
+
+### Added
+
+**Turn trackers go to Discord too.** When the GM posts a turn tracker in a campaign's Telegram topic, the bot has the ComeOnOver Discord bot post the same tracker in that campaign's Discord channel on its next run, with the campaign's role mentioned at the end. Each player the tracker @s becomes their own Discord @ when their Telegram and Discord are both linked to one ComeOnOver account, or when their Discord username is the same; anyone else keeps their Telegram name. An edit made before the tracker goes out is included; a later one is not. A tracker is never sent twice.
+
 ## [4.98.5] - 2026-12-26
 
 ### Fixed

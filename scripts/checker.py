@@ -42,6 +42,7 @@ from scheduled.combat_ping import check_combat_turns, check_expired_timers
 from scheduled.turn_digest import post_turn_digest
 from combat.foundry_sync import sync_foundry_encounters
 from combat.inventory_records import sync_foundry_inventories
+from combat.tracker_discord import mirror_trackers
 from scheduled.queue_reminder import post_queue_reminder
 from scheduled.queue_nudge import check_queue_nudge
 from scheduled.queue_checks import QUEUE_CHECKS
@@ -91,6 +92,7 @@ def _run_checks(config: dict, bot_state: dict, only: tuple = ()) -> None:
         ("Message milestones", check_message_milestones),
         ("Foundry encounters", sync_foundry_encounters),
         ("Foundry inventories", sync_foundry_inventories),
+        ("Discord trackers", mirror_trackers),
         ("Combat pings", check_combat_turns),
         ("Token nudge", check_default_tokens),
         ("Turn digest", post_turn_digest),

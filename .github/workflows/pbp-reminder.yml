@@ -343,6 +343,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
+          # Turn trackers go to Discord through ComeOnOverUno (2026-12-27).
+          PATHWARS_BOT_READ_KEY: ${{ secrets.PATHWARS_BOT_READ_KEY }}
           QUEUE_REFIRE_RUN: ${{ inputs.refire }}
         run: cd scripts && python checker.py --queue-only
 
