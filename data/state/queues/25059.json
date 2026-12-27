@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 198604,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T23:03:10+00:00",
-      "preview": "Then that means he gets fear 1 if that is active",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -739,7 +729,9 @@
     "msg:198580",
     "2026-12-27 22:48:39",
     "msg:198581",
-    "2026-12-27 22:48:47"
+    "2026-12-27 22:48:47",
+    "msg:198604",
+    "2026-12-27 23:03:10"
   ],
   "reply_log": [
     {
@@ -4035,6 +4027,15 @@
       "player": "Anthony",
       "preview": "No Vlad has that and it's an aura that applies to everyone in range around him",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T23:09:38+00:00",
+      "pid": "25059",
+      "msg_id": "198604",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "Then that means he gets fear 1 if that is active",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -4047,16 +4048,12 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        198605
-      ],
-      "fingerprint": "2026-12-27 23:03:10",
-      "last_posted_at": "2026-12-27T23:03:29.368620+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-27T22:23:13.481536+00:00",
-      "pending_delete": [
-        198531
-      ]
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 198620,
+      "caught_up_at": "2026-12-27T23:11:21.160858+00:00",
+      "pending_delete": []
     }
   },
   "probed": {
