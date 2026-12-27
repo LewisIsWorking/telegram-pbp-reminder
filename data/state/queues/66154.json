@@ -1,16 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 197996,
-      "thread_id": 66154,
-      "user_id": "7437909735",
-      "user_name": "Loren",
-      "time": "2026-12-27T01:04:45+00:00",
-      "preview": "Shakes his head, \"I'm working for me.\"\n\nMax gives Jorrik a little grin, adjusts his coat, and heads for the open door.\n\n\"Always have been, friend. And I've always believed in knowing when to walk away from a table.\"\n\nMax adjusts his coat and heads for the open door.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -366,7 +356,9 @@
     "msg:195508",
     "2026-12-08 14:03:48",
     "msg:197123",
-    "2026-12-21 06:51:19"
+    "2026-12-21 06:51:19",
+    "msg:197996",
+    "2026-12-27 01:04:45"
   ],
   "reply_log": [
     {
@@ -1991,20 +1983,27 @@
       "player": "Loren",
       "preview": "Miracle Max looks down at his remaining chips and gives a theatrical sigh. \"Well",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T01:50:41+00:00",
+      "pid": "66154",
+      "msg_id": "197996",
+      "thread_id": 66154,
+      "player": "Loren",
+      "preview": "Shakes his head, \"I'm working for me.\"\n\nMax gives Jorrik a little grin, adjusts ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-27 01:04:45",
-      "msg_ids": [
-        198003
-      ],
-      "last_posted_at": "2026-12-27T01:23:31.644752+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198011,
       "pending_delete": [],
-      "caught_up_at": "2026-12-26T20:14:58.215460+00:00"
+      "caught_up_at": "2026-12-27T01:53:33.345174+00:00"
     }
   },
   "probed": {
