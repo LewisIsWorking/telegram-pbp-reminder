@@ -2,24 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198198,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T15:58:52+00:00",
-      "preview": "ahh oke reactive strike then activate cat fall",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198199,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T15:59:10+00:00",
-      "preview": "I have master in acrobatics",
-      "media_group_id": null
-    },
-    {
       "message_id": 198200,
       "thread_id": 22566,
       "user_id": "5443237599",
@@ -61,7 +43,16 @@
       "user_id": "6144366145",
       "user_name": "Anthony",
       "time": "2026-12-27T16:19:47+00:00",
-      "preview": "Since grab an edge can be a reflex save technically i believe if you have the master reflex thing a normal success turns into a crit.",
+      "preview": "Since grab an edge can be a reflex save technically i believe if you have the master reflex thing a normal success turns into a crit (if you roll reflex and not acrobatics).",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198284,
+      "thread_id": 22566,
+      "user_id": "932890043",
+      "user_name": "Marco",
+      "time": "2026-12-27T16:29:40+00:00",
+      "preview": "you are indeed right, i rolled a reflex safe for that so it should be a crit... and this means Vladimir has grabbed the edge of the pit by firmly driving the stock of the crossbow in to the ground",
       "media_group_id": null
     }
   ],
@@ -749,7 +740,11 @@
     "msg:198179",
     "2026-12-27 15:43:53",
     "msg:198181",
-    "2026-12-27 15:45:55"
+    "2026-12-27 15:45:55",
+    "msg:198198",
+    "2026-12-27 15:58:52",
+    "msg:198199",
+    "2026-12-27 15:59:10"
   ],
   "reply_log": [
     {
@@ -3847,6 +3842,24 @@
       "player": "Theaitetos",
       "preview": "Yeah, it doesn't work. If you don't have a hand free already, you need a crit su",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T16:28:50+00:00",
+      "pid": "25059",
+      "msg_id": "198198",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "ahh oke reactive strike then activate cat fall",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T16:29:22+00:00",
+      "pid": "25059",
+      "msg_id": "198199",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "I have master in acrobatics",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3860,21 +3873,20 @@
     },
     "22566": {
       "msg_ids": [
-        198275
+        198285
       ],
-      "fingerprint": "2026-12-27 15:58:52|2026-12-27 15:59:10|2026-12-27 16:00:00|2026-12-27 16:01:06|2026-12-27 16:01:31|2026-12-27 16:16:35|2026-12-27 16:19:47",
-      "last_posted_at": "2026-12-27T16:28:08.830251+00:00",
+      "fingerprint": "2026-12-27 16:00:00|2026-12-27 16:01:06|2026-12-27 16:01:31|2026-12-27 16:16:35|2026-12-27 16:19:47|2026-12-27 16:29:40",
+      "last_posted_at": "2026-12-27T16:35:21.103470+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T19:37:24.917853+00:00"
     }
   },
   "probed": {
-    "198198": "2026-12-27T16:05:04.675634+00:00",
-    "198199": "2026-12-27T16:05:04.675634+00:00",
     "198200": "2026-12-27T16:05:04.675634+00:00",
     "198205": "2026-12-27T16:05:04.675634+00:00",
     "198206": "2026-12-27T16:05:04.675634+00:00",
     "198245": "2026-12-27T16:21:02.453830+00:00",
-    "198248": "2026-12-27T16:21:02.453830+00:00"
+    "198248": "2026-12-27T16:21:02.453830+00:00",
+    "198284": "2026-12-27T16:35:16.515409+00:00"
   }
 }
