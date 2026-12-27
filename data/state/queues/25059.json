@@ -2,12 +2,21 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198482,
+      "message_id": 198508,
       "thread_id": 22566,
       "user_id": "5443237599",
       "user_name": "Horia",
-      "time": "2026-12-27T22:10:40+00:00",
-      "preview": "the dread aura is always on",
+      "time": "2026-12-27T22:19:54+00:00",
+      "preview": "I always have it on",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198509,
+      "thread_id": 22566,
+      "user_id": "5443237599",
+      "user_name": "Horia",
+      "time": "2026-12-27T22:20:01+00:00",
+      "preview": "it is a champion thing",
       "media_group_id": null
     }
   ],
@@ -719,7 +728,13 @@
     "msg:198432",
     "2026-12-27 21:46:28",
     "msg:198481",
-    "2026-12-27 22:10:24"
+    "2026-12-27 22:10:24",
+    "msg:198482",
+    "2026-12-27 22:10:40",
+    "msg:198506",
+    "2026-12-27 22:19:45",
+    "msg:198507",
+    "2026-12-27 22:19:47"
   ],
   "reply_log": [
     {
@@ -3925,6 +3940,33 @@
       "player": "Horia",
       "preview": "yeah",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:15:03+00:00",
+      "pid": "25059",
+      "msg_id": "198482",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "the dread aura is always on",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:20:22+00:00",
+      "pid": "25059",
+      "msg_id": "198506",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "what do you mean stance?",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:20:27+00:00",
+      "pid": "25059",
+      "msg_id": "198507",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "it is an aura",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3938,15 +3980,16 @@
     },
     "22566": {
       "msg_ids": [
-        198495
+        198513
       ],
-      "fingerprint": "2026-12-27 22:10:40",
-      "last_posted_at": "2026-12-27T22:15:06.124622+00:00",
+      "fingerprint": "2026-12-27 22:19:54|2026-12-27 22:20:01",
+      "last_posted_at": "2026-12-27T22:20:43.434044+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-27T21:49:41.727565+00:00"
     }
   },
   "probed": {
-    "198482": "2026-12-27T22:12:42.170770+00:00"
+    "198508": "2026-12-27T22:20:40.062799+00:00",
+    "198509": "2026-12-27T22:20:40.062799+00:00"
   }
 }
