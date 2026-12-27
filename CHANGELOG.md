@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.6] - 2026-12-27
+
+### Fixed
+
+**Pins in the GM Queue topic are now silent.** Telegram can alert every member about a pin, even in a muted group, and the GM queue was re-pinned with an alert each time it changed. That queue is only for the GM. The queue pins in campaign topics have not changed.
+
 ## [4.98.5] - 2026-12-26
 
 ### Fixed

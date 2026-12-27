@@ -107,7 +107,8 @@ Each entry shows:
 - Direct Telegram link to the message (where available)
 
 The queue reminder is **pinned** to the bot topic automatically -
-the previous pin is unpinned when a new one is posted.
+the previous pin is unpinned when a new one is posted. The pin is silent, so it
+does not alert the players; the per-campaign queue pins still notify.
 
 ### Age icon legend
 

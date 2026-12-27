@@ -32,7 +32,7 @@ def post_batch(group_id: int, thread_id: int | None,
         pin: When True, the first successfully-sent chunk is pinned.
         disable_notification: Forwarded to ``tg.pin_message``. Default
             ``False`` matches Telegram's "pin and notify" behaviour
-            historically used by the GM queue and per-topic queues.
+            used by the per-topic queues; the GM queue passes ``True``.
 
     Returns:
         A ``MessageBatch`` whose ``msg_ids`` lists every chunk that was

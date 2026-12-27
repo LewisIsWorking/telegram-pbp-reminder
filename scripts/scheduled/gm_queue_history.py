@@ -120,9 +120,13 @@ def post_and_persist(state: dict, group_id: int, bot_topic: int,
     is True, so we don't re-pin here. We still unpin the previous
     pin (if any) so the bot topic doesn't accumulate stale pin
     notifications, even when this call itself isn't pinning.
+
+    The pin is silent (Lewis, 2026-12-27): Telegram can alert every group
+    member about a pin, even in a muted group, and this queue is only for
+    the GM. The per-campaign queue pins (``topic_queue_write``) still notify.
     """
     batch = post_batch(group_id, bot_topic, msgs,
-                       pin=pin, disable_notification=False)
+                       pin=pin, disable_notification=True)
     if batch is None:
         return False, None
 
