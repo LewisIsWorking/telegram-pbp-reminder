@@ -2,33 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198200,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T16:00:00+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198205,
-      "thread_id": 22566,
-      "user_id": "8255519522",
-      "user_name": "Theaitetos",
-      "time": "2026-12-27T16:01:06+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198206,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-27T16:01:31+00:00",
-      "preview": "as the cleaver slashes Selenor throat he retaliates by smacking his jaw before falling like a cat on his feet ( maybe in another life Selenor used to be a catfolk)",
-      "media_group_id": null
-    },
-    {
       "message_id": 198245,
       "thread_id": 22566,
       "user_id": "932890043",
@@ -62,15 +35,6 @@
       "user_name": "Horia",
       "time": "2026-12-27T16:42:02+00:00",
       "preview": "yeah to hit",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198343,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-27T16:57:47+00:00",
-      "preview": "Isn't cardigan on my ice bridge and therefore not prone (didn't fall)",
       "media_group_id": null
     }
   ],
@@ -762,7 +726,15 @@
     "msg:198198",
     "2026-12-27 15:58:52",
     "msg:198199",
-    "2026-12-27 15:59:10"
+    "2026-12-27 15:59:10",
+    "msg:198343",
+    "2026-12-27 16:57:47",
+    "msg:198200",
+    "2026-12-27 16:00:00",
+    "msg:198205",
+    "2026-12-27 16:01:06",
+    "msg:198206",
+    "2026-12-27 16:01:31"
   ],
   "reply_log": [
     {
@@ -3878,6 +3850,42 @@
       "player": "Horia",
       "preview": "I have master in acrobatics",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:14:51+00:00",
+      "pid": "25059",
+      "msg_id": "198343",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Isn't cardigan on my ice bridge and therefore not prone (didn't fall)",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:15:05+00:00",
+      "pid": "25059",
+      "msg_id": "198200",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:16:38+00:00",
+      "pid": "25059",
+      "msg_id": "198205",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T21:16:59+00:00",
+      "pid": "25059",
+      "msg_id": "198206",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "as the cleaver slashes Selenor throat he retaliates by smacking his jaw before f",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3891,22 +3899,18 @@
     },
     "22566": {
       "msg_ids": [
-        198366
+        198408
       ],
-      "fingerprint": "2026-12-27 16:00:00|2026-12-27 16:01:06|2026-12-27 16:01:31|2026-12-27 16:16:35|2026-12-27 16:19:47|2026-12-27 16:29:40|2026-12-27 16:42:02|2026-12-27 16:57:47",
-      "last_posted_at": "2026-12-27T17:18:30.330164+00:00",
+      "fingerprint": "2026-12-27 16:16:35|2026-12-27 16:19:47|2026-12-27 16:29:40|2026-12-27 16:42:02",
+      "last_posted_at": "2026-12-27T21:33:41.652273+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T19:37:24.917853+00:00"
     }
   },
   "probed": {
-    "198200": "2026-12-27T16:05:04.675634+00:00",
-    "198205": "2026-12-27T16:05:04.675634+00:00",
-    "198206": "2026-12-27T16:05:04.675634+00:00",
     "198245": "2026-12-27T16:21:02.453830+00:00",
     "198248": "2026-12-27T16:21:02.453830+00:00",
     "198284": "2026-12-27T16:35:16.515409+00:00",
-    "198294": "2026-12-27T16:42:24.201248+00:00",
-    "198343": "2026-12-27T17:18:25.599481+00:00"
+    "198294": "2026-12-27T16:42:24.201248+00:00"
   }
 }
