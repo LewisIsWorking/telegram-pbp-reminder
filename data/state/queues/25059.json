@@ -2,30 +2,12 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198178,
-      "thread_id": 22566,
-      "user_id": "932890043",
-      "user_name": "Marco",
-      "time": "2026-12-27T15:40:15+00:00",
-      "preview": "i just read it",
-      "media_group_id": null
-    },
-    {
       "message_id": 198181,
       "thread_id": 22566,
       "user_id": "8255519522",
       "user_name": "Theaitetos",
       "time": "2026-12-27T15:45:55+00:00",
       "preview": "Yeah, it doesn't work. If you don't have a hand free already, you need a crit success on the Grab an Edge.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198194,
-      "thread_id": 22566,
-      "user_id": "8255519522",
-      "user_name": "Theaitetos",
-      "time": "2026-12-27T15:51:19+00:00",
-      "preview": "[media]",
       "media_group_id": null
     },
     {
@@ -71,6 +53,24 @@
       "user_name": "Horia",
       "time": "2026-12-27T16:01:31+00:00",
       "preview": "as the cleaver slashes Selenor throat he retaliates by smacking his jaw before falling like a cat on his feet ( maybe in another life Selenor used to be a catfolk)",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198245,
+      "thread_id": 22566,
+      "user_id": "932890043",
+      "user_name": "Marco",
+      "time": "2026-12-27T16:16:35+00:00",
+      "preview": "he did fall, and was full hp before the attack so it should have 53hp if he took 66+10 dmg",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198248,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-27T16:19:47+00:00",
+      "preview": "Since grab an edge can be a reflex save technically i believe if you have the master reflex thing a normal success turns into a crit.",
       "media_group_id": null
     }
   ],
@@ -750,7 +750,11 @@
     "msg:198227",
     "2026-12-27 16:08:28",
     "msg:198195",
-    "2026-12-27 15:51:54"
+    "2026-12-27 15:51:54",
+    "msg:198194",
+    "2026-12-27 15:51:19",
+    "msg:198178",
+    "2026-12-27 15:40:15"
   ],
   "reply_log": [
     {
@@ -3812,6 +3816,24 @@
       "player": "Theaitetos",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T16:13:48+00:00",
+      "pid": "25059",
+      "msg_id": "198194",
+      "thread_id": 22566,
+      "player": "Theaitetos",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T16:14:27+00:00",
+      "pid": "25059",
+      "msg_id": "198178",
+      "thread_id": 22566,
+      "player": "Marco",
+      "preview": "i just read it",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -3825,22 +3847,22 @@
     },
     "22566": {
       "msg_ids": [
-        198235
+        198259
       ],
-      "fingerprint": "2026-12-27 15:40:15|2026-12-27 15:45:55|2026-12-27 15:51:19|2026-12-27 15:58:52|2026-12-27 15:59:10|2026-12-27 16:00:00|2026-12-27 16:01:06|2026-12-27 16:01:31",
-      "last_posted_at": "2026-12-27T16:13:27.520308+00:00",
+      "fingerprint": "2026-12-27 15:45:55|2026-12-27 15:58:52|2026-12-27 15:59:10|2026-12-27 16:00:00|2026-12-27 16:01:06|2026-12-27 16:01:31|2026-12-27 16:16:35|2026-12-27 16:19:47",
+      "last_posted_at": "2026-12-27T16:21:09.211552+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-26T19:37:24.917853+00:00"
     }
   },
   "probed": {
-    "198178": "2026-12-27T15:48:29.151650+00:00",
     "198181": "2026-12-27T15:48:29.151650+00:00",
-    "198194": "2026-12-27T16:05:04.675634+00:00",
     "198198": "2026-12-27T16:05:04.675634+00:00",
     "198199": "2026-12-27T16:05:04.675634+00:00",
     "198200": "2026-12-27T16:05:04.675634+00:00",
     "198205": "2026-12-27T16:05:04.675634+00:00",
-    "198206": "2026-12-27T16:05:04.675634+00:00"
+    "198206": "2026-12-27T16:05:04.675634+00:00",
+    "198245": "2026-12-27T16:21:02.453830+00:00",
+    "198248": "2026-12-27T16:21:02.453830+00:00"
   }
 }
