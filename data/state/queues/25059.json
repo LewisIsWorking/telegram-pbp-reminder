@@ -2,33 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198888,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T14:38:36+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198889,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T14:43:34+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198890,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T14:44:03+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
       "message_id": 198891,
       "thread_id": 22566,
       "user_id": "6144366145",
@@ -803,7 +776,13 @@
     "msg:198803",
     "2026-12-28 03:23:57",
     "msg:198827",
-    "2026-12-28 07:19:08"
+    "2026-12-28 07:19:08",
+    "msg:198888",
+    "2026-12-28 14:38:36",
+    "msg:198889",
+    "2026-12-28 14:43:34",
+    "msg:198890",
+    "2026-12-28 14:44:03"
   ],
   "reply_log": [
     {
@@ -4144,17 +4123,42 @@
       "player": "Theaitetos",
       "preview": "Interposing Earth absorbs 4 points of damage.",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:29:00+00:00",
+      "pid": "25059",
+      "msg_id": "198888",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:29:16+00:00",
+      "pid": "25059",
+      "msg_id": "198889",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:29:28+00:00",
+      "pid": "25059",
+      "msg_id": "198890",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 14:38:36|2026-12-28 14:43:34|2026-12-28 14:44:03",
-      "msg_ids": [
-        198896
-      ],
-      "last_posted_at": "2026-12-28T14:53:36.774394+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198931,
+      "caught_up_at": "2026-12-28T15:31:36.228917+00:00",
       "pending_delete": []
     },
     "22566": {
@@ -4169,9 +4173,6 @@
     }
   },
   "probed": {
-    "198888": "2026-12-28T14:53:28.944564+00:00",
-    "198889": "2026-12-28T14:53:28.944564+00:00",
-    "198890": "2026-12-28T14:53:28.944564+00:00",
     "198891": "2026-12-28T14:53:28.944564+00:00",
     "198892": "2026-12-28T14:53:28.944564+00:00",
     "198894": "2026-12-28T14:53:28.944564+00:00",
