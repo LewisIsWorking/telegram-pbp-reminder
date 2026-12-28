@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.9] - 2026-12-28
+
+### Fixed
+
+**A new "Post here next" pick now sends a new GM queue and deletes the old one.** Before, if you posted in a quiet campaign and only the pick moved, the bot edited the existing queue message, so nothing new appeared. When nothing has changed, the queue is still edited in place.
+
 ## [4.98.8] - 2026-12-28
 
 ### Fixed
