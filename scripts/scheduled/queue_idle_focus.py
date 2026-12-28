@@ -1,4 +1,4 @@
-"""The focus pick's idle candidate: a silent or caught-up campaign.
+"""The focus pick's idle candidate: a SILENT campaign (quiet 5 days or more).
 
 Extracted from ``scheduled/queue_focus.py`` on 2026-11-19, when silent
 campaigns gained a rank there and the module passed the 200-line limit.
@@ -16,8 +16,12 @@ Lewis, 2026-11-19: "silent campaigns should be in the chronological queue
 ``queue_priority`` rank, exactly as the queue body orders it (see
 ``queue_silent_body``): a silent C09 jumps an owed reply in an unprioritised
 campaign, as an owed C09 reply would, and loses to an owed reply in a
-higher-ranked one. A caught-up campaign (quiet under the threshold) still
-competes on age alone, as before.
+higher-ranked one.
+
+Lewis, 2026-12-28: C11, caught up and quiet for 10h, was picked over a C00
+player who had waited 7h. "Riddle port should be priority since C11 in this
+example has no activity." So a caught-up campaign (quiet under the threshold)
+no longer competes at all: an owed reply always goes before it.
 
 A campaign with no recorded post (``days=inf``) never competes, or it would
 win forever.
@@ -27,16 +31,14 @@ from datetime import datetime
 
 from commands.queue_format import NO_PRIORITY, age_str
 from scheduled.queue_oldest_waiting import oldest_entry, wait_hours
-from scheduled.queue_pick_reason import priority_silent_reason, quiet_reason
+from scheduled.queue_pick_reason import priority_silent_reason, silent_reason
 from scheduled.queue_silence_rows import (SILENCE_THRESHOLD_DAYS,
                                           callout_phrase, idle_campaigns)
 
 
 def idle_key(row, priority_map: dict) -> tuple:
-    """(rank, -hours quiet): silent rows keep their rank, caught-up ones do not."""
-    silent = row.days >= SILENCE_THRESHOLD_DAYS
-    rank = priority_map.get(row.pid, NO_PRIORITY) if silent else NO_PRIORITY
-    return (rank, -row.days * 24)
+    """(rank, -hours quiet), the same key a campaign owed a reply sorts by."""
+    return (priority_map.get(row.pid, NO_PRIORITY), -row.days * 24)
 
 
 def won_on_rank(row, priority_map: dict) -> bool:
@@ -46,9 +48,9 @@ def won_on_rank(row, priority_map: dict) -> bool:
 
 def pick_idle_row(config: dict, state: dict, scanned: dict, reply_pid: str,
                   priority_map: dict, now: datetime):
-    """The idle row that beats the reply pick ``reply_pid``, or None."""
+    """The silent row that beats the reply pick ``reply_pid``, or None."""
     rows = [r for r in idle_campaigns(config, state, scanned, now)
-            if r.ever_posted and r.days != float("inf")]
+            if r.ever_posted and SILENCE_THRESHOLD_DAYS <= r.days < float("inf")]
     if not rows:
         return None
     row = min(rows, key=lambda r: idle_key(r, priority_map))
@@ -61,11 +63,11 @@ def pick_idle_row(config: dict, state: dict, scanned: dict, reply_pid: str,
 def idle_focus_message(row, scanned: dict, pid: str, now: datetime,
                        on_rank: bool = False,
                        priority_map: dict | None = None) -> str:
-    """The focus message when a silent or caught-up campaign goes first.
+    """The focus message when a silent campaign goes first.
 
     ``on_rank`` is True when a prioritised silent campaign is the pick. It may
     not have out-waited the oldest reply, so it names the priority rule, not
-    the quiet-campaign rule. Either way a "💡 Why" line says which rule fired
+    the silent-campaign rule. Either way a "💡 Why" line says which rule fired
     (Lewis, 2026-12-01).
     """
     waiting = age_str(wait_hours(oldest_entry(scanned[pid]["entries"]), now))
@@ -78,7 +80,7 @@ def idle_focus_message(row, scanned: dict, pid: str, now: datetime,
                   f"⏳ {quiet}. Nobody is waiting on you there, so it needs "
                   f"you to get it moving."]
     else:
-        lines += [quiet_reason(),
+        lines += [silent_reason(),
                   f"⏳ {quiet}, longer than the oldest reply owed "
                   f"anywhere ({waiting})."]
     if row.link.strip():

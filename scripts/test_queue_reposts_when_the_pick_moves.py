@@ -17,11 +17,15 @@ from _test_queue_post_fakes import edit_ok, faithful_post_and_persist
 T0 = datetime(2026, 12, 27, 23, 11, tzinfo=timezone.utc)
 
 # No queue_daily_hours, so every post has to be earned by a change.
+# C09 and C10 are always-first (picked after 48h of quiet) and stay under the
+# 5-day silent mark, so posting in one moves the pick and nothing else.
 CONFIG = {"group_id": -1001, "bot_topic_id": 999,
           "topic_pairs": [
               {"pbp_topic_ids": [66154], "code": "C00", "name": "Riddleport"},
-              {"pbp_topic_ids": [107171], "code": "C09", "name": "Metal City"},
-              {"pbp_topic_ids": [146645], "code": "C10", "name": "The Junction"},
+              {"pbp_topic_ids": [107171], "code": "C09", "name": "Metal City",
+               "queue_always_first": True},
+              {"pbp_topic_ids": [146645], "code": "C10", "name": "The Junction",
+               "queue_always_first": True},
           ]}
 OWED = {"66154": {"campaign": "Riddleport", "code": "C00", "entries": [
     {"name": "Ryo", "time": "2026-12-27 10:18:48", "preview": "x",
@@ -29,11 +33,11 @@ OWED = {"66154": {"campaign": "Riddleport", "code": "C00", "entries": [
 
 
 def _state():
-    """C09 quiet for 30h and C10 for 27h, both longer than the owed reply."""
+    """C09 quiet for 60h and C10 for 50h, both past the always-first wait."""
     return {"queue_post_count": 0, "last_queue_daily_slots": [],
             "topics": {
-                "107171": {"last_message_time": (T0 - timedelta(hours=30)).isoformat()},
-                "146645": {"last_message_time": (T0 - timedelta(hours=27)).isoformat()}}}
+                "107171": {"last_message_time": (T0 - timedelta(hours=60)).isoformat()},
+                "146645": {"last_message_time": (T0 - timedelta(hours=50)).isoformat()}}}
 
 
 def _run(state, now):

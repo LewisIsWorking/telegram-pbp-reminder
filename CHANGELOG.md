@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.11] - 2026-12-28
+
+### Fixed
+
+**A player waiting on a reply now goes before a campaign that is only caught up.** The pick sent the GM to C11, where nobody was waiting and the last post was 10 hours old, instead of to a C00 player who had waited 7 hours. A campaign with nobody waiting now competes with owed replies only once it has been silent for 5 days. The always-first campaigns keep their own 48-hour rule.
+
 ## [4.98.10] - 2026-12-28
 
 ### Fixed

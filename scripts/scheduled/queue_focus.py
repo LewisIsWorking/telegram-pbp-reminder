@@ -10,10 +10,10 @@ Selection rule:
      if any prioritised campaign has unreplied entries, the choice is made
      among those only. A prioritised campaign is therefore never passed over
      because some other campaign has an older message.
-  3. Otherwise a silent or caught-up campaign (nothing unreplied) goes first
-     when it has gone longer without a post than the oldest message has been
-     waiting (2026-09-25). A silent one keeps its ``queue_priority`` rank,
-     so it is on the same footing as a campaign owed a reply (2026-11-19).
+  3. A silent campaign (nothing unreplied, no post for 5 days or more) is on
+     the same footing as a campaign owed a reply: ``queue_priority`` rank,
+     then the longer wait (2026-11-19). A caught-up campaign quiet for less
+     than that never goes before an owed reply (2026-12-28).
      See ``pick_idle_focus``.
   0. Before all of these, a campaign flagged ``queue_always_first`` that has
      gone quiet is the focus whatever else is waiting (2026-10-07). See
@@ -65,12 +65,11 @@ def pick_focus_pid(scanned: dict, priority_map: dict) -> str | None:
 
 def pick_idle_focus(config: dict, state: dict | None, scanned: dict,
                     priority_map: dict, now: datetime):
-    """The silent or caught-up campaign that should go first, or None.
+    """The silent campaign that should go first, or None.
 
     Only when the queue has entries: an empty queue already ends with the
     "Oldest campaign" callout, and two "go here next" lines would disagree.
-    The rules (age for a caught-up campaign, rank then age for a silent one,
-    2026-11-19) live in ``scheduled/queue_idle_focus.py``.
+    The rules (rank then age, silent campaigns only) live in ``scheduled/queue_idle_focus.py``.
     """
     pid = pick_focus_pid(scanned, priority_map)
     if state is None or not pid:
@@ -111,7 +110,7 @@ def build_focus_message(config: dict, scanned: dict, priority_map: dict,
                         now: datetime, state: dict | None = None) -> str:
     """Build the focus message, or '' when there is nothing to point at.
 
-    Pass ``state`` so silent and caught-up campaigns can go first; without it
+    Pass ``state`` so silent campaigns can go first; without it
     only unreplied messages compete, as before 2026-09-25.
 
     Always ONE text, pick and oldest-waiting lines together. The DM wants
