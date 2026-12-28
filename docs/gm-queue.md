@@ -38,14 +38,28 @@ responses across all campaigns.
 ## Manual queue management - `/markdone`
 
 If a message was replied to outside Telegram's reply feature, or before
-the bot started tracking replies, use `/markdone` in the PBP topic:
+the bot started tracking replies, or it is chatter that needs no reply, use
+`/markdone` in the campaign's RP or COMBAT topic:
 
 | Command | Effect |
 |---|---|
-| `/markdone` | Clear the oldest unreplied entry |
+| `/markdone` | Show the usage; clears nothing |
 | `/markdone 3` | Clear entry #3 from the queue list |
 | `/markdone 140368` | Clear by Telegram message ID |
+| `/markdone combat` | Clear the campaign's COMBAT topic, leaving RP alone |
+| `/markdone here` | Clear only the topic the command is typed in |
+| `/markdone @Handle` | Clear every entry from one player in this campaign |
+| `/markdone from Name` | The same, for a player with no @username |
+| `/markdone here @Handle` | One player, in one topic (`combat @Handle` works too) |
 | `/markdone all` | Clear all entries for this campaign |
+
+Nothing is deleted from Telegram or from the transcript: the entries only leave
+the queue. Clearing covers posts sent before the command; anything later queues
+as usual. If a name fits more than one player, nothing is cleared.
+
+In the bot topic, put the campaign first, by name or by full code:
+`/markdone C01 combat`. The commands do not work in a campaign's chat topic,
+which the queue does not track.
 
 Each manual clear is written to `gm_reply_log` with `"via": "markdone"`.
 

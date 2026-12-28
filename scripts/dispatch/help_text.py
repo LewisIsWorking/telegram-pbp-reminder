@@ -61,6 +61,7 @@ _HELP_TEXT = (
     "/endvote - Close voting and show results\n"
     "/timer <duration> [reason] - Set a response deadline\n"
     "/canceltimer - Cancel the active timer\n"
+    "/markdone <N>|combat|@player|all - Clear queue entries\n"
     "/gm - GM dashboard: all campaigns at a glance\n"
     "\n"
     "Everyone:\n"
