@@ -2,12 +2,21 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 199187,
+      "message_id": 199206,
+      "thread_id": 25059,
+      "user_id": "8255519522",
+      "user_name": "Theaitetos",
+      "time": "2026-12-28T18:30:15+00:00",
+      "preview": "Melody flies up effortlessly, like a weightless feather floating in a gentle updraft.",
+      "media_group_id": null
+    },
+    {
+      "message_id": 199207,
       "thread_id": 25059,
       "user_id": "6482311444",
       "user_name": "Moss",
-      "time": "2026-12-28T18:03:03+00:00",
-      "preview": "[media]",
+      "time": "2026-12-28T18:32:21+00:00",
+      "preview": "Carnon will take a couple steps back, and announce that to the group \"Alright this isn't over yet, that weapon is still gathering more energy, it might still attack us\"",
       "media_group_id": null
     }
   ],
@@ -807,7 +816,9 @@
     "msg:199161",
     "2026-12-28 16:54:42",
     "msg:199165",
-    "2026-12-28 17:09:54"
+    "2026-12-28 17:09:54",
+    "msg:199187",
+    "2026-12-28 18:03:03"
   ],
   "reply_log": [
     {
@@ -4409,15 +4420,24 @@
       "player": "Marco",
       "preview": "Vlad looks up the edge as Cardigan reaches out to him.:\n\n\"thanks for the help\" a",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T18:29:15+00:00",
+      "pid": "25059",
+      "msg_id": "199187",
+      "thread_id": 25059,
+      "player": "Moss",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 18:03:03",
+      "fingerprint": "2026-12-28 18:30:15|2026-12-28 18:32:21",
       "msg_ids": [
-        199197
+        199214
       ],
-      "last_posted_at": "2026-12-28T18:20:59.778863+00:00",
+      "last_posted_at": "2026-12-28T18:53:33.619904+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:59:43.145261+00:00",
       "pending_delete": []
@@ -4432,6 +4452,7 @@
     }
   },
   "probed": {
-    "199187": "2026-12-28T18:13:02.592625+00:00"
+    "199206": "2026-12-28T18:53:28.457806+00:00",
+    "199207": "2026-12-28T18:53:28.457806+00:00"
   }
 }
