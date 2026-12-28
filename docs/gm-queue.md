@@ -382,11 +382,13 @@ Selection rule (`scheduled/queue_focus.py`):
 3. Between prioritised campaigns, lower rank number wins first, then age.
    So C10 (rank 1) beats C01/C06 (rank 2) whenever C10 is waiting, and when
    C10 is caught up the rank-2 pair take over.
-4. A campaign with nothing unreplied becomes "🎯 Post here next" when it has
-   gone longer without a post than the winning reply has waited. A silent one
-   (5 days or more) also keeps its `queue_priority` rank, so it competes on
-   exactly the same footing as a campaign owed a reply (2026-11-19). See
-   `scheduled/queue_idle_focus.py`.
+4. A **silent** campaign (nothing unreplied, no post for 5 days or more)
+   competes on the same footing as a campaign owed a reply: `queue_priority`
+   rank, then the longer wait (2026-11-19). When it wins, the line reads
+   "🎯 Post here next". A caught-up campaign quiet for less than 5 days never
+   goes before an owed reply (2026-12-28). See `scheduled/queue_idle_focus.py`.
+5. Before all of these, a `queue_always_first` campaign quiet for 48 hours or
+   more goes first. See `scheduled/queue_always_first.py`.
 
 The follow-up is appended to the queue's own message batch, so it is deleted
 together with that queue on the next post. That is deliberate: a focus message

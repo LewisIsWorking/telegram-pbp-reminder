@@ -3,15 +3,17 @@
 Lewis, 2026-12-01: "I just want the queue's reason and explanation more
 obvious." The pick can come from four different rules, and the old lines
 only hinted at which one fired (a C05 pick read like a priority pick when it
-came from the quiet-campaign rule). So every pick now names its rule in
+came from the silent-campaign rule). So every pick now names its rule in
 plain words, straight under the 🎯 line:
 
   * always-first  - ``scheduled/queue_always_first.py``
   * priority      - a ``queue_priority`` campaign, owed a reply or gone silent
-  * quiet         - nobody is owed a reply there, but it has been quiet longer
-                    than the oldest reply owed anywhere has waited
+  * silent        - nobody is owed a reply there, but it has had no posts for
+                    5 days or more, longer than the oldest reply has waited
   * oldest reply  - the plain age queue
 """
+
+from scheduled.queue_silence_rows import SILENCE_THRESHOLD_DAYS
 
 WHY = "💡 Why:"
 
@@ -41,13 +43,14 @@ def priority_silent_reason(pid: str, priority_map: dict) -> str:
             f"so it goes before replies owed in lower campaigns.")
 
 
-def quiet_reason() -> str:
-    return (f"{WHY} quiet-campaign rule. Nobody is waiting on a reply there, "
-            f"but it has gone quiet for longer than the oldest reply owed "
-            f"anywhere has waited, so it goes first.")
+def silent_reason() -> str:
+    return (f"{WHY} silent-campaign rule. Nobody is waiting on a reply there, "
+            f"but it has had no posts for {SILENCE_THRESHOLD_DAYS} days or more, "
+            f"longer than the oldest reply owed anywhere has waited, so it "
+            f"goes first.")
 
 
 def oldest_reply_reason() -> str:
     return (f"{WHY} oldest-reply rule. No priority campaign is owed a reply "
-            f"and no campaign has been quiet longer, so the oldest reply "
-            f"owed goes first.")
+            f"and no silent campaign has waited longer, so the oldest "
+            f"reply owed goes first.")

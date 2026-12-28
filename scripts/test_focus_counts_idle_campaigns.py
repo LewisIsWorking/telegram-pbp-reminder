@@ -1,8 +1,11 @@
-"""Silent and caught-up campaigns can go first (Lewis, 2026-09-25).
+"""Silent campaigns can go first; caught-up ones never do (Lewis, 2026-12-28).
 
 "Reply to this next" used to consider only unreplied messages, so a
 campaign nobody had posted in for a week never came up while any message
-anywhere was waiting a day. Now the longer wait wins, on one clock.
+anywhere was waiting a day. Since 2026-09-25 the longer wait wins, on one
+clock, but since 2026-12-28 only for a campaign silent for 5 days or more:
+a C11 that was merely caught up for 10h had been picked over a C00 player
+who had waited 7h.
 """
 
 from datetime import timedelta
@@ -36,9 +39,21 @@ def test_a_silent_campaign_goes_first_when_it_has_waited_longer():
     assert "No posts for 6d" in msg and "(1d 4h)" in msg
 
 
-def test_a_caught_up_campaign_can_go_first_too():
-    msg = build_focus_message(_config(), _queue(10), {}, NOW, state=_state(30))
-    assert "Kibwe" in msg and "Quiet for 1d 6h" in msg
+def test_an_owed_reply_goes_before_a_caught_up_campaign_quiet_for_longer():
+    """The reported queue: 10h of quiet beat a reply owed for 7h."""
+    for quiet in (10, 30, 5 * 24 - 1):
+        msg = build_focus_message(_config(), _queue(7), {}, NOW, state=_state(quiet))
+        assert "Reply to this next" in msg and "Magni Guard" in msg
+
+
+def test_a_priority_rank_does_not_lift_a_caught_up_campaign():
+    msg = build_focus_message(_config(), _queue(7), {KIBWE: 0}, NOW, state=_state(10))
+    assert "Reply to this next" in msg and "Magni Guard" in msg
+
+
+def test_a_campaign_competes_from_exactly_five_days():
+    msg = build_focus_message(_config(), _queue(7), {}, NOW, state=_state(5 * 24))
+    assert "Post here next" in msg and "Kibwe" in msg
 
 
 def test_the_waiting_message_still_wins_when_it_is_older():
