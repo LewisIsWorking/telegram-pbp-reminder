@@ -8,7 +8,7 @@ orientation at the start of each new week.
 from datetime import datetime, timezone
 
 import telegram as tg
-from scheduled.session_poll_build import sunday_week_key
+from scheduled.session_poll_build import poll_week_monday, sunday_week_key
 
 
 def post_week_welcome(config: dict, state: dict, *,
@@ -33,8 +33,8 @@ def post_week_welcome(config: dict, state: dict, *,
     if not bot_topic:
         return
 
-    week_num  = now.isocalendar()[1]
-    year      = now.year
+    # Sunday's post welcomes the week that starts tomorrow, like the polls
+    year, week_num, _ = poll_week_monday(now).isocalendar()
     legend = (
         "🆕 <1h  🌱 6h  🌿 12h  🌳 1d\n"
         "🟢 2d  🟩 3d  🟡 4d  🟨 5d  🟠 6d  🟧 7d\n"
