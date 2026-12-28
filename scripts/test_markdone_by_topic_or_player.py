@@ -142,3 +142,10 @@ def test_the_campaign_is_only_stripped_from_the_front():
     # The old search-and-replace turned this into "@bob"
     assert strip_campaign("doomsday from @funtimebob",
                           "Doomsday Funtime") == "from @funtimebob"
+
+
+def test_help_still_fits_in_one_telegram_message():
+    # Telegram refuses a longer message outright, so /help would go silent.
+    from dispatch.help_text import _HELP_TEXT
+    assert "/markdone" in _HELP_TEXT
+    assert len(_HELP_TEXT) <= 4096
