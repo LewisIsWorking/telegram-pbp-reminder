@@ -7,7 +7,7 @@ import telegram as tg
 from commands.queue_scan import scan_transcripts
 from commands.queue_prune import drop_deleted
 from commands.queue_format import NO_PRIORITY, build_priority_map
-from scheduled.due import latest_due_slot
+from scheduled.due import latest_due_slot, record_daily_slot
 from scheduled.topic_queue_poster import post_topic_queues
 from scheduled.queue_reactions import sync_queue_reactions
 from scheduled.queue_silence import (
@@ -18,6 +18,7 @@ from scheduled.queue_silent_body import queue_order
 from scheduled.gm_queue_history import post_and_persist, retry_evictions
 from scheduled.queue_caught_up import post_caught_up as _post_caught_up
 from scheduled.queue_followup import build_followup, followup_messages
+from scheduled.queue_focus import focus_key
 from scheduled.queue_focus_dm import send_focus_dm
 from scheduled.queue_refresh import (checked_line, next_check_line,
                                      refresh_in_place)
@@ -41,7 +42,6 @@ def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = Non
 
     # Every run, empty queue included, so "since yesterday" has a reading.
     record_queue_size(state, scanned, now)
-    fingerprint = queue_fingerprint(scanned)
 
     # Only post if queue changed since last post, OR it's a scheduled reminder hour
     # queue_daily_hours: list of UTC hours to post (e.g. [9, 21])
@@ -69,9 +69,10 @@ def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = Non
     silent_lines = silent_lines_for(rows)
     # ⛔ The ids, not silent_lines. The lines carry ages that tick hourly,
     # which reposted the queue every hour for nothing. See silent_ids.
-    ids = silent_ids(rows)
-    if ids:
-        fingerprint += "|silent:" + "|".join(ids)
+    # The pick counts as a change too: a new one is posted, not edited in.
+    fingerprint = queue_fingerprint(
+        scanned, silent=silent_ids(rows),
+        pick=focus_key(scanned, priority_map, config=config, state=state, now=now))
     # ⚠️ No longer an early return. An unchanged queue is edited in place
     # further down, which needs the render. The caught-up branches below guard
     # themselves against reposting. See scheduled/queue_refresh.py.
@@ -179,16 +180,7 @@ def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = Non
         # re-sending identical text. See queue_refresh.refresh_in_place.
         state["gm_queue_texts"] = list(msgs)
         if is_daily:
-            # ⚠️ The slot computed ABOVE, not now.hour. A catch-up post
-            # at 14:00 fills the 09:00 slot; keying the record on the
-            # wall clock would file it as a 14:00 slot that nothing ever
-            # asked for, and 09:00 would stay due forever.
-            slots = state.setdefault("last_queue_daily_slots", [])
-            if slot_key not in slots:
-                slots.append(slot_key)
-            # Keep only last 14 slots (7 days × 2 posts/day)
-            state["last_queue_daily_slots"] = slots[-14:]
-            state["last_queue_daily"] = now.date().isoformat()  # backwards compat
+            record_daily_slot(state, slot_key, now)
         print(f"Queue reminder: {total} unreplied ({len(msgs)} msg)")
         # Also DM the GM the focus message, but only when its target has
         # moved. See queue_focus_dm for why it is not sent on every post.
