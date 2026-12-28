@@ -1,6 +1,16 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 199028,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T16:06:59+00:00",
+      "preview": "@Nemesiux KILL HIM",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -765,7 +775,15 @@
     "msg:198986",
     "2026-12-28 15:47:48",
     "msg:198980",
-    "2026-12-28 15:45:09"
+    "2026-12-28 15:45:09",
+    "msg:199019",
+    "2026-12-28 16:03:31",
+    "msg:199018",
+    "2026-12-28 16:02:23",
+    "msg:199024",
+    "2026-12-28 16:04:34",
+    "msg:199026",
+    "2026-12-28 16:05:34"
   ],
   "reply_log": [
     {
@@ -4223,6 +4241,42 @@
       "player": "Anthony",
       "preview": "She hit's the cleaver with her axe, coated in quicksilver, weighing down the str",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:03:44+00:00",
+      "pid": "25059",
+      "msg_id": "199019",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:04:01+00:00",
+      "pid": "25059",
+      "msg_id": "199018",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "I did roll a fail on the save under it.\nIt's just that i couldn't roll on the da",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:04:50+00:00",
+      "pid": "25059",
+      "msg_id": "199024",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "What do i have to roll then?",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:06:46+00:00",
+      "pid": "25059",
+      "msg_id": "199026",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "At least bro has correct traits. The damage is reduced cause of my raging resist",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -4235,15 +4289,17 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 198994,
+      "msg_ids": [
+        199029
+      ],
+      "fingerprint": "2026-12-28 16:06:59",
+      "last_posted_at": "2026-12-28T16:07:43.215204+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:51:26.831175+00:00",
       "pending_delete": []
     }
   },
   "probed": {
-    "198980": "2026-12-28T15:51:26.831175+00:00"
+    "199028": "2026-12-28T16:07:39.998851+00:00"
   }
 }
