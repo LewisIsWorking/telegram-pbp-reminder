@@ -32,7 +32,7 @@ _GID, _TOPIC = -100, 5
 
 
 def _state(code="C11", week_iso="sun2026-04-05", happened=False):
-    """State with one active poll. 2026-04-05 is ISO week 14."""
+    """State with one active poll. 2026-04-05 is a Sunday, so its poll covers week 15."""
     return {"session_poll": {code: {"week_iso": week_iso,
                                     "session_happened": happened}}}
 
@@ -49,11 +49,11 @@ def _texts(tg_mock):
 class TestWeekNumParsing:
     def test_parses_a_sunday_key(self):
         from dispatch.gm_poll_cmds import poll_week_num
-        assert poll_week_num("sun2026-04-05") == 14
+        assert poll_week_num("sun2026-04-05") == 15
 
     def test_parses_a_saturday_key(self):
         from dispatch.gm_poll_cmds import poll_week_num
-        assert poll_week_num("sat2026-04-05") == 14
+        assert poll_week_num("sat2026-04-05") == 15
 
     def test_bad_input_is_zero_not_a_crash(self):
         from dispatch.gm_poll_cmds import poll_week_num
@@ -70,7 +70,7 @@ class TestSessionPlayedAuth:
     def test_non_gm_is_refused_and_changes_nothing(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handled = handle_sessionplayed("C11 14", _PLAYER, "Mallory",
+        handled = handle_sessionplayed("C11 15", _PLAYER, "Mallory",
                                        _CFG, state, _GID, _TOPIC)
         assert handled is True
         assert "GMs only" in _texts(tg_mock)
@@ -82,7 +82,7 @@ class TestSessionPlayedAuth:
         """Counterweight - proves the refusal test can fail."""
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("C11 14", _GM, "Lewis",
+        handle_sessionplayed("C11 15", _GM, "Lewis",
                              _CFG, state, _GID, _TOPIC)
         assert state["session_poll"]["C11"]["session_happened"] is True
         assert "GMs only" not in _texts(tg_mock)
@@ -91,14 +91,14 @@ class TestSessionPlayedAuth:
         """config holds ints, Telegram gives str - the cast must hold."""
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("C11 14", "111", "Lewis",
+        handle_sessionplayed("C11 15", "111", "Lewis",
                              {"gm_user_ids": [111]}, state, _GID, _TOPIC)
         assert state["session_poll"]["C11"]["session_happened"] is True
 
     def test_empty_gm_list_refuses_everyone(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("C11 14", _GM, "Lewis",
+        handle_sessionplayed("C11 15", _GM, "Lewis",
                              {}, state, _GID, _TOPIC)
         assert "GMs only" in _texts(tg_mock)
         assert state["session_poll"]["C11"]["session_happened"] is False
@@ -123,7 +123,7 @@ class TestSessionPlayedValidation:
     def test_unknown_code_lists_the_known_ones(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("C99 14", _GM, "Lewis",
+        handle_sessionplayed("C99 15", _GM, "Lewis",
                              _CFG, state, _GID, _TOPIC)
         text = _texts(tg_mock)
         assert "No active poll" in text
@@ -132,7 +132,7 @@ class TestSessionPlayedValidation:
     def test_code_is_case_insensitive(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("c11 14", _GM, "Lewis",
+        handle_sessionplayed("c11 15", _GM, "Lewis",
                              _CFG, state, _GID, _TOPIC)
         assert state["session_poll"]["C11"]["session_happened"] is True
 
@@ -140,9 +140,9 @@ class TestSessionPlayedValidation:
         """Guards against silencing a week that is not the active one."""
         from dispatch.gm_poll_cmds import handle_sessionplayed
         state = _state()
-        handle_sessionplayed("C11 13", _GM, "Lewis",
+        handle_sessionplayed("C11 14", _GM, "Lewis",
                              _CFG, state, _GID, _TOPIC)
-        assert "not 13" in _texts(tg_mock)
+        assert "not 14" in _texts(tg_mock)
         assert state["session_poll"]["C11"]["session_happened"] is False
 
 
@@ -150,7 +150,7 @@ class TestSwimmingDoneAuth:
     def test_non_gm_is_refused_and_changes_nothing(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_swimmingdone
         state = _swim_state()
-        handled = handle_swimmingdone("14", _PLAYER, "Mallory",
+        handled = handle_swimmingdone("15", _PLAYER, "Mallory",
                                       _CFG, state, _GID, _TOPIC)
         assert handled is True
         assert "GMs only" in _texts(tg_mock)
@@ -159,7 +159,7 @@ class TestSwimmingDoneAuth:
     def test_gm_is_allowed(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_swimmingdone
         state = _swim_state()
-        handle_swimmingdone("14", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
+        handle_swimmingdone("15", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
         assert state["swimming_poll"]["session_happened"] is True
 
 
@@ -174,18 +174,18 @@ class TestSwimmingDoneValidation:
     def test_no_active_poll_is_reported(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_swimmingdone
         state = {"swimming_poll": {}}
-        handle_swimmingdone("14", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
+        handle_swimmingdone("15", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
         assert "No active swimming poll" in _texts(tg_mock)
 
     def test_missing_swimming_poll_key_is_reported(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_swimmingdone
         state = {}
-        handle_swimmingdone("14", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
+        handle_swimmingdone("15", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
         assert "No active swimming poll" in _texts(tg_mock)
 
     def test_wrong_week_is_refused(self, tg_mock):
         from dispatch.gm_poll_cmds import handle_swimmingdone
         state = _swim_state()
-        handle_swimmingdone("13", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
-        assert "not 13" in _texts(tg_mock)
+        handle_swimmingdone("14", _GM, "Lewis", _CFG, state, _GID, _TOPIC)
+        assert "not 14" in _texts(tg_mock)
         assert state["swimming_poll"]["session_happened"] is False

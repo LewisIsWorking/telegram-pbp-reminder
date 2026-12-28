@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.8] - 2026-12-28
+
+### Fixed
+
+**`/sessionplayed` and `/swimmingdone` now take the week number shown on the poll.** They counted one week behind, so the "Week 53" C01 poll only accepted `/sessionplayed C01 52`. It now accepts 53, and next week's poll accepts 1.
+
 ## [4.98.7] - 2026-12-28
 
 ### Fixed
