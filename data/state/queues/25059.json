@@ -1,70 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 199036,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-28T16:08:08+00:00",
-      "preview": "is he in melee range?",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199037,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T16:08:13+00:00",
-      "preview": "No.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199038,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T16:08:17+00:00",
-      "preview": "You are in the pit...",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199039,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-28T16:08:25+00:00",
-      "preview": "if not  one action to teleport back up",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199040,
-      "thread_id": 22566,
-      "user_id": "5443237599",
-      "user_name": "Horia",
-      "time": "2026-12-28T16:08:31+00:00",
-      "preview": "2 actions execute on his ass",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199041,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T16:08:34+00:00",
-      "preview": "Vitality lash him or teleport..",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199084,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T16:28:37+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -843,7 +779,21 @@
     "msg:199086",
     "2026-12-28 16:30:45",
     "msg:199028",
-    "2026-12-28 16:06:59"
+    "2026-12-28 16:06:59",
+    "msg:199036",
+    "2026-12-28 16:08:08",
+    "msg:199037",
+    "2026-12-28 16:08:13",
+    "msg:199038",
+    "2026-12-28 16:08:17",
+    "msg:199039",
+    "2026-12-28 16:08:25",
+    "msg:199040",
+    "2026-12-28 16:08:31",
+    "msg:199041",
+    "2026-12-28 16:08:34",
+    "msg:199084",
+    "2026-12-28 16:28:37"
   ],
   "reply_log": [
     {
@@ -4364,6 +4314,69 @@
       "player": "Anthony",
       "preview": "@Nemesiux KILL HIM",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:35:37+00:00",
+      "pid": "25059",
+      "msg_id": "199036",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "is he in melee range?",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:35:45+00:00",
+      "pid": "25059",
+      "msg_id": "199037",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "No.",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:35:55+00:00",
+      "pid": "25059",
+      "msg_id": "199038",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "You are in the pit...",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:36:05+00:00",
+      "pid": "25059",
+      "msg_id": "199039",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "if not  one action to teleport back up",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:36:12+00:00",
+      "pid": "25059",
+      "msg_id": "199040",
+      "thread_id": 22566,
+      "player": "Horia",
+      "preview": "2 actions execute on his ass",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:36:18+00:00",
+      "pid": "25059",
+      "msg_id": "199041",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Vitality lash him or teleport..",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:36:29+00:00",
+      "pid": "25059",
+      "msg_id": "199084",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -4376,13 +4389,11 @@
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        199109
-      ],
-      "fingerprint": "2026-12-28 16:08:08|2026-12-28 16:08:13|2026-12-28 16:08:17|2026-12-28 16:08:25|2026-12-28 16:08:31|2026-12-28 16:08:34|2026-12-28 16:28:37",
-      "last_posted_at": "2026-12-28T16:35:36.137927+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-28T15:51:26.831175+00:00",
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 199138,
+      "caught_up_at": "2026-12-28T16:39:10.554773+00:00",
       "pending_delete": []
     }
   },
