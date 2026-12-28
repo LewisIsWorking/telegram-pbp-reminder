@@ -11,21 +11,21 @@
       "media_group_id": null
     },
     {
-      "message_id": 199231,
-      "thread_id": 25059,
-      "user_id": "932890043",
-      "user_name": "Marco",
-      "time": "2026-12-28T19:19:31+00:00",
-      "preview": "Vlad reloads his crossbow and steps away from the pit, he does not wanna to end up down there... moves towards the rest of the group tyring to get a good view at the cleaver on the ground but keeping his distance while mending the big wound he just got.",
-      "media_group_id": null
-    },
-    {
       "message_id": 199234,
       "thread_id": 25059,
       "user_id": "6144366145",
       "user_name": "Anthony",
       "time": "2026-12-28T19:20:52+00:00",
       "preview": "Alisee pulls out like 5 vials of holy water and starts pouring 1 on the cleaver to check the reaction.",
+      "media_group_id": null
+    },
+    {
+      "message_id": 199251,
+      "thread_id": 25059,
+      "user_id": "5443237599",
+      "user_name": "Horia",
+      "time": "2026-12-28T19:33:37+00:00",
+      "preview": "Selenor approaches the cleaver and rolls for necromancy lore",
       "media_group_id": null
     }
   ],
@@ -829,7 +829,9 @@
     "msg:199187",
     "2026-12-28 18:03:03",
     "msg:199206",
-    "2026-12-28 18:30:15"
+    "2026-12-28 18:30:15",
+    "msg:199231",
+    "2026-12-28 19:19:31"
   ],
   "reply_log": [
     {
@@ -4449,15 +4451,24 @@
       "player": "Theaitetos",
       "preview": "Melody flies up effortlessly, like a weightless feather floating in a gentle upd",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T19:31:31+00:00",
+      "pid": "25059",
+      "msg_id": "199231",
+      "thread_id": 25059,
+      "player": "Marco",
+      "preview": "Vlad reloads his crossbow and steps away from the pit, he does not wanna to end ",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 18:32:21|2026-12-28 19:19:31|2026-12-28 19:20:52",
+      "fingerprint": "2026-12-28 18:32:21|2026-12-28 19:20:52|2026-12-28 19:33:37",
       "msg_ids": [
-        199246
+        199252
       ],
-      "last_posted_at": "2026-12-28T19:31:34.663371+00:00",
+      "last_posted_at": "2026-12-28T19:34:27.121034+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:59:43.145261+00:00",
       "pending_delete": []
@@ -4473,7 +4484,7 @@
   },
   "probed": {
     "199207": "2026-12-28T18:53:28.457806+00:00",
-    "199231": "2026-12-28T19:23:26.003147+00:00",
-    "199234": "2026-12-28T19:23:26.003147+00:00"
+    "199234": "2026-12-28T19:23:26.003147+00:00",
+    "199251": "2026-12-28T19:34:22.811965+00:00"
   }
 }
