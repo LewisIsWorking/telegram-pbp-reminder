@@ -107,7 +107,8 @@ Each entry shows:
 - Direct Telegram link to the message (where available)
 
 The queue reminder is **pinned** to the bot topic automatically -
-the previous pin is unpinned when a new one is posted.
+the previous pin is unpinned when a new one is posted. The pin is silent, so it
+does not alert the players; the per-campaign queue pins still notify.
 
 ### Age icon legend
 
@@ -232,8 +233,11 @@ bot *has* accepted, so a recent entry there proves the mechanism is working.
 The bot posts the full queue automatically at the hours set in
 `queue_daily_hours` (default `[9, 21]` = 9am and 9pm UTC).
 
-It also posts immediately whenever the queue changes (new unreplied
-messages arrive), so the GM always has an up-to-date view.
+It also sends a new post, and deletes the old one, whenever the queue changes:
+an unreplied message arrives or is answered, a campaign goes silent or wakes
+up, or the **"Post here next" / "Reply to this next" pick moves** (since
+2026-12-28). The pick is compared by which message or campaign it points at
+(`queue_focus.focus_key`), never by its text, because its age ticks.
 
 ⛔ **Until 2026-09-13 it reposted every hour instead, whether or not anything
 changed.** The change fingerprint included the silent-campaign lines, and each

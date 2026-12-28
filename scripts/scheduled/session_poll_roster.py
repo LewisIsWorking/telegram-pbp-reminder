@@ -22,7 +22,8 @@ def _poll_roster(config: dict, state: dict, pid: str, pair: dict) -> dict:
     # who have left/gone inactive are no longer polled or pinged. (A filtered
     # result of [] yields an empty roster - it must NOT fall through to the
     # pbp-topic player scan, which would re-add the dropped players.)
-    if pair.get("poll_user_ids"):
+    # With the flag and no list, active_poll_uids is the active roster itself.
+    if pair.get("poll_user_ids") or pair.get("poll_roster_filter"):
         for uid in active_poll_uids(pair, config, state):
             uid_str = str(uid)
             p = next((p for p in state.get("players", {}).values()

@@ -17,7 +17,7 @@ from dispatch.bot_topic_dice import handle_dice
 # body out must not move the name. See dispatch/campaign_lookup.py for
 # why the whole-string match it used to do was wrong.
 from dispatch.campaign_lookup import resolve_campaign
-from dispatch.gm_poll_cmds import handle_sessionplayed, handle_swimmingdone, poll_week_num as _poll_week_num
+from dispatch.gm_poll_cmds import handle_sessionplayed, handle_swimmingdone
 from set_commands import EVERYONE_COMMANDS, GM_COMMANDS
 
 # Everything this bot puts in the Telegram command menu. Sourced from
@@ -25,15 +25,6 @@ from set_commands import EVERYONE_COMMANDS, GM_COMMANDS
 # disagree - a second copy would drift the moment a command is added.
 _MENU_COMMANDS = frozenset(
     "/" + name for name, _desc in EVERYONE_COMMANDS + GM_COMMANDS)
-
-
-def _poll_week_num(week_iso: str) -> int:
-    """Extract ISO week number from a week_iso string like 'sun2026-03-29'."""
-    try:  # pragma: no cover
-        date_part = week_iso.lstrip("sun").lstrip("sat")  # pragma: no cover
-        return datetime.strptime(date_part, "%Y-%m-%d").isocalendar()[1]  # pragma: no cover
-    except (ValueError, AttributeError):  # pragma: no cover
-        return 0  # pragma: no cover
 
 
 def handle_bot_topic_cmd(msg: dict, config: dict, state: dict,

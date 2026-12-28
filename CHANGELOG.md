@@ -11,11 +11,39 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [4.98.6] - 2026-12-27
+## [4.98.10] - 2026-12-28
 
 ### Fixed
 
 **A player the bot already knows is no longer reported as an "unknown voter" in a session poll.** The alert only looked at the campaign's hand-written poll list, so a C01 player missing from that list was "unknown" and then "identified" again week after week. It now looks at the player records too, and only speaks up for someone it really has never seen. The "Identified" message also shows the player's real @username instead of their display name, and no longer promises a promotion that did not happen.
+
+**Every active C01 player is now in C01's session poll.** The poll reminded and counted only the two players on a hand-written list, so the other four were never asked to vote. The list is gone: the poll now follows the campaign's active roster, so new players join it by themselves and players who leave drop out.
+
+## [4.98.9] - 2026-12-28
+
+### Fixed
+
+**A new "Post here next" pick now sends a new GM queue and deletes the old one.** Before, if you posted in a quiet campaign and only the pick moved, the bot edited the existing queue message, so nothing new appeared. When nothing has changed, the queue is still edited in place.
+
+## [4.98.8] - 2026-12-28
+
+### Fixed
+
+**`/sessionplayed` and `/swimmingdone` now take the week number shown on the poll.** They counted one week behind, so the "Week 53" C01 poll only accepted `/sessionplayed C01 52`. It now accepts 53, and next week's poll accepts 1.
+
+## [4.98.7] - 2026-12-28
+
+### Fixed
+
+**Polls no longer say "Week 53/52".** The total was always written as 52, but some years, 2026 included, have 53 weeks. Polls, vote reminders and results now show the real number of weeks in the year: 53/53 this week, then 1/52 when 2027's first week starts.
+
+**The Sunday "Welcome to Week" post now names the week that is starting**, the same week as the polls that go up beside it. On Sunday 3 January it says Week 1/2027, not Week 53/2027.
+
+## [4.98.6] - 2026-12-27
+
+### Fixed
+
+**Pins in the GM Queue topic are now silent.** Telegram can alert every member about a pin, even in a muted group, and the GM queue was re-pinned with an alert each time it changed. That queue is only for the GM. The queue pins in campaign topics have not changed.
 
 ## [4.98.5] - 2026-12-26
 

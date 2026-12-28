@@ -1390,7 +1390,17 @@
     "msg:197718",
     "2026-12-26 01:23:15",
     "msg:197702",
-    "2026-12-26 01:21:41"
+    "2026-12-26 01:21:41",
+    "msg:198688",
+    "2026-12-28 00:47:36",
+    "msg:198689",
+    "2026-12-28 00:50:02",
+    "msg:198730",
+    "2026-12-28 01:30:11",
+    "msg:198738",
+    "2026-12-28 01:54:37",
+    "msg:198737",
+    "2026-12-28 01:54:12"
   ],
   "reply_log": [
     {
@@ -7717,6 +7727,51 @@
       "player": "Ryo",
       "preview": "Leopard forces himself to retch to try and clear the nauseating sensation caused",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T00:52:10+00:00",
+      "pid": "40585",
+      "msg_id": "198688",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "Actions:\n1: Tandem Movement (Zerius Flying 4 SE + 2E, Little Dread 1E, 3 SE)\n2,3",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T00:52:22+00:00",
+      "pid": "40585",
+      "msg_id": "198689",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T01:34:51+00:00",
+      "pid": "40585",
+      "msg_id": "198730",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T01:56:26+00:00",
+      "pid": "40585",
+      "msg_id": "198738",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T02:01:18+00:00",
+      "pid": "40585",
+      "msg_id": "198737",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "Hero Point it",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -7726,9 +7781,9 @@
       "fingerprint": "",
       "msg_ids": [],
       "last_posted_at": null,
-      "caught_up_msg_id": null,
+      "caught_up_msg_id": 198755,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2026-12-28T02:04:26.499860+00:00"
     },
     "40585": {
       "fingerprint": "",
@@ -7740,6 +7795,6 @@
     }
   },
   "probed": {
-    "197702": "2026-12-26T01:22:59.448852+00:00"
+    "198737": "2026-12-28T01:56:30.037316+00:00"
   }
 }

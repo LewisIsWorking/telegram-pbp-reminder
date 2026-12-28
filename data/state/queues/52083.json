@@ -1,43 +1,6 @@
 {
   "pid": "52083",
-  "unreplied": [
-    {
-      "message_id": 195670,
-      "thread_id": 52083,
-      "user_id": "8097377199",
-      "user_name": "Terra",
-      "time": "2026-12-10T10:03:26+00:00",
-      "preview": "Lai squints \"So it does check it, or atleast records it rats, is rune ready?\"",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195671,
-      "thread_id": 52083,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-10T10:20:09+00:00",
-      "preview": "Rune, standing there and observing the chaos unfolding just puts a paw to his forehead and drags it down his muzzle. Taking a deep breath he puts out his keycard with one paw as he walks over to Nikk-Nakk and pokes him on the shoulder to get his attention.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195801,
-      "thread_id": 52083,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-11T14:16:46+00:00",
-      "preview": "\"I was \u2605WAITING FOR THAT!\u2605.\"\nAs rune swipes his card Livy connects to the card reader through her \u2605SUPER IDOL WAVES\u2605.\nShe will try to hack the reader so that either:\n\n- It DOESN'T LOG the card used\n- It logs a different, probably inexistant random ID\n- She can track the log's path through the network and pinpoint where the logs are so that she can go physically delete it if it's in this building (unlikely)\n\nWhichever she can manage\n\nIMO this should be an easier DC than straight up opening the do",
-      "media_group_id": null
-    },
-    {
-      "message_id": 195802,
-      "thread_id": 52083,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-11T14:19:10+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -537,7 +500,21 @@
     "msg:194496",
     "2026-12-04 03:51:17",
     "msg:195046",
-    "2026-12-06 15:26:25"
+    "2026-12-06 15:26:25",
+    "msg:195670",
+    "2026-12-10 10:03:26",
+    "msg:195671",
+    "2026-12-10 10:20:09",
+    "msg:195801",
+    "2026-12-11 14:16:46",
+    "msg:195802",
+    "2026-12-11 14:19:10",
+    "msg:198532",
+    "2026-12-27 22:23:18",
+    "msg:198544",
+    "2026-12-27 22:28:22",
+    "msg:198597",
+    "2026-12-27 22:58:01"
   ],
   "reply_log": [
     {
@@ -2812,19 +2789,80 @@
       "player": "Felix",
       "preview": "*you notice a tallish android in medium armor making his way towards the door. H",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:11:25+00:00",
+      "pid": "52083",
+      "msg_id": "195670",
+      "thread_id": 52083,
+      "player": "Terra",
+      "preview": "Lai squints \"So it does check it, or atleast records it rats, is rune ready?\"",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:16:13+00:00",
+      "pid": "52083",
+      "msg_id": "195671",
+      "thread_id": 52083,
+      "player": "Ryo",
+      "preview": "Rune, standing there and observing the chaos unfolding just puts a paw to his fo",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:21:12+00:00",
+      "pid": "52083",
+      "msg_id": "195801",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "\"I was \u2605WAITING FOR THAT!\u2605.\"\nAs rune swipes his card Livy connects to the card r",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:21:33+00:00",
+      "pid": "52083",
+      "msg_id": "195802",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:25:32+00:00",
+      "pid": "52083",
+      "msg_id": "198532",
+      "thread_id": "52083",
+      "player": "?",
+      "preview": "",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:30:31+00:00",
+      "pid": "52083",
+      "msg_id": "198544",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "If I can manage I'll try making them play the footage from 3 hours ago to the ro",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T02:54:30+00:00",
+      "pid": "52083",
+      "msg_id": "198597",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-12-10 10:03:26|2026-12-10 10:20:09|2026-12-11 14:16:46|2026-12-11 14:19:10",
-      "msg_ids": [
-        197809
-      ],
-      "last_posted_at": "2026-12-26T17:51:54.055302+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198782,
+      "caught_up_at": "2026-12-28T02:58:22.313255+00:00"
     },
     "145045": {
       "msg_ids": [],
@@ -2841,9 +2879,6 @@
     }
   },
   "probed": {
-    "195670": "2026-12-27T14:48:27.361539+00:00",
-    "195671": "2026-12-27T14:48:27.361539+00:00",
-    "195801": "2026-12-27T14:48:27.361539+00:00",
-    "195802": "2026-12-27T15:13:51.362654+00:00"
+    "198597": "2026-12-27T23:11:21.160858+00:00"
   }
 }
