@@ -23,6 +23,7 @@ _LABEL_OF = {
     "post_schedule": "Schedule post",
     "post_queue_reminder": "Queue reminder",
     "check_queue_nudge": "Queue nudge",
+    "mirror_trackers": "Discord trackers",
     "post_daily_tip": "Daily tip",
     "player_of_the_week": "Player of the Week",
     "post_campaign_leaderboard": "Leaderboard",

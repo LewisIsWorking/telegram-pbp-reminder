@@ -43,6 +43,8 @@ def track_message(parsed: dict, state: dict, config: dict,
     if user_id in gm_ids:
         from scheduled.gm_silence import record_gm_post
         record_gm_post(config, state, pid, msg_time_iso)
+        from combat.tracker_discord import note
+        note(parsed, state)  # ⚔️ a turn tracker goes to Discord too (2026-12-27)
 
     # Post timestamps (for POTW gap calculation)
     state["post_timestamps"].setdefault(pid, {}).setdefault(user_id, []).append(msg_time_iso)

@@ -88,6 +88,7 @@ def parse_message(msg: dict, maps) -> dict | None:
         "msg_time_iso": msg_time_iso,
         "text": _lower,
         "raw_text": raw_text,
+        "entities": msg.get("entities", []),
         "media_type": media_type,
         "media_file_id": _media_file_id(msg),
         "caption": caption,

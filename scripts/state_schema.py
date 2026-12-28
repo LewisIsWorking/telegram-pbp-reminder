@@ -153,6 +153,9 @@ PARTITIONS: dict[str, list[str]] = {
         # 🎭 When each campaign's scene was last checked for default tokens, and when each character was last named
         # (players/token_nudge.py). Undeclared, every run would read every scene and name everyone again.
         "token_nudges",
+        # ⚔️ 2026-12-27: turn trackers not yet on Discord (combat/tracker_discord.py). Undeclared, one the server
+        # was away for would never be sent.
+        "discord_trackers",
     ],
 }
 

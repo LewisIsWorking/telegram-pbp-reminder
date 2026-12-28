@@ -7,5 +7,6 @@
 # a :00/:30 cadence and shows a countdown to the next run - if it only
 # refreshed hourly its timer would read as expired for half of every
 # hour. It is one message replace, so it stays cheap enough for the
-# lightweight pass.
-QUEUE_CHECKS = ("Queue reminder", "Queue nudge", "Schedule post")
+# lightweight pass. "Discord trackers" (2026-12-27) is a no-op unless the
+# GM just posted one, and players are waiting on it.
+QUEUE_CHECKS = ("Queue reminder", "Queue nudge", "Discord trackers", "Schedule post")

@@ -97,11 +97,8 @@ def process_updates(updates: list, config: dict, state: dict) -> int:
             # not a new post, so nothing else below may see it.
             edited = update.get("edited_message")
             if edited:
-                parsed_edit = parse_message(edited, maps)
-                if parsed_edit:
-                    from transcript.edits import apply_edit
-                    apply_edit(parsed_edit, helpers.gm_ids_for_campaign(
-                        config, parsed_edit["pid"]), config)
+                from dispatch.edited import handle_edit
+                handle_edit(edited, config, state, maps)
                 continue
 
             if update.get("message_reaction"):
