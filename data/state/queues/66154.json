@@ -1,34 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 198071,
-      "thread_id": 66154,
-      "user_id": "138025700",
-      "user_name": "Ryo",
-      "time": "2026-12-27T10:18:48+00:00",
-      "preview": "Rax had spent most of the evening since his arrival wandering the floor, keeping an eye on things and scoping out places he could slip out of view if needed. Seeing Marlo's movement from his placement above drew his attention just like many others in the casino. He quickly glanced at the one-eyed woman, her gaze fixed on Marlo as he departed. And in that moment he dipped out of sight himself, preparing to trail anyone that might make a move to follow the crimelord.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198702,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-28T01:02:00+00:00",
-      "preview": "Rin sits down. His shadow lags behind him, having seemingly been distracted by something else, before following up. He avoids glancing at the old man, looking at his own knees.\n\n\"I don't know. I think the coin wants to make its own decisions, and I'm not sure how to help it do what it wants.\"\n\nHe does glance away for a moment, to try to look at the thin man.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198713,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-28T01:04:09+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -386,7 +358,13 @@
     "msg:197123",
     "2026-12-21 06:51:19",
     "msg:197996",
-    "2026-12-27 01:04:45"
+    "2026-12-27 01:04:45",
+    "msg:198071",
+    "2026-12-27 10:18:48",
+    "msg:198702",
+    "2026-12-28 01:02:00",
+    "msg:198713",
+    "2026-12-28 01:04:09"
   ],
   "reply_log": [
     {
@@ -2020,20 +1998,45 @@
       "player": "Loren",
       "preview": "Shakes his head, \"I'm working for me.\"\n\nMax gives Jorrik a little grin, adjusts ",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T02:45:33+00:00",
+      "pid": "66154",
+      "msg_id": "198071",
+      "thread_id": 66154,
+      "player": "Ryo",
+      "preview": "Rax had spent most of the evening since his arrival wandering the floor, keeping",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T02:48:29+00:00",
+      "pid": "66154",
+      "msg_id": "198702",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "Rin sits down. His shadow lags behind him, having seemingly been distracted by s",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T02:49:28+00:00",
+      "pid": "66154",
+      "msg_id": "198713",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-27 10:18:48|2026-12-28 01:02:00|2026-12-28 01:04:09",
-      "msg_ids": [
-        198715
-      ],
-      "last_posted_at": "2026-12-28T01:05:35.278889+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198770,
       "pending_delete": [],
-      "caught_up_at": "2026-12-27T01:53:33.345174+00:00"
+      "caught_up_at": "2026-12-28T02:50:53.264505+00:00"
     }
   },
   "probed": {
