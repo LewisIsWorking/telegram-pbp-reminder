@@ -2,21 +2,12 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198970,
-      "thread_id": 22566,
+      "message_id": 198980,
+      "thread_id": 25059,
       "user_id": "6144366145",
       "user_name": "Anthony",
-      "time": "2026-12-28T15:43:01+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198971,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T15:43:14+00:00",
-      "preview": "[media]",
+      "time": "2026-12-28T15:45:09+00:00",
+      "preview": "She hit's the cleaver with her axe, coated in quicksilver, weighing down the strike and bludgeoning the Cleaver even more.",
       "media_group_id": null
     }
   ],
@@ -774,7 +765,15 @@
     "msg:198894",
     "2026-12-28 14:50:58",
     "msg:198895",
-    "2026-12-28 14:53:03"
+    "2026-12-28 14:53:03",
+    "msg:198970",
+    "2026-12-28 15:43:01",
+    "msg:198971",
+    "2026-12-28 15:43:14",
+    "msg:198979",
+    "2026-12-28 15:43:43",
+    "msg:198986",
+    "2026-12-28 15:47:48"
   ],
   "reply_log": [
     {
@@ -4187,30 +4186,65 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:47:23+00:00",
+      "pid": "25059",
+      "msg_id": "198970",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:47:35+00:00",
+      "pid": "25059",
+      "msg_id": "198971",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:47:45+00:00",
+      "pid": "25059",
+      "msg_id": "198979",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:48:25+00:00",
+      "pid": "25059",
+      "msg_id": "198986",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "Yes it's the spell hit from the spellstrike (attack roll spell).",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 198931,
+      "fingerprint": "2026-12-28 15:45:09",
+      "msg_ids": [
+        198992
+      ],
+      "last_posted_at": "2026-12-28T15:51:31.269291+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:31:36.228917+00:00",
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [
-        198972
-      ],
-      "fingerprint": "2026-12-28 15:43:01|2026-12-28 15:43:14",
-      "last_posted_at": "2026-12-28T15:43:25.741697+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-28T10:13:22.428567+00:00",
+      "msg_ids": [],
+      "fingerprint": "",
+      "last_posted_at": null,
+      "caught_up_msg_id": 198994,
+      "caught_up_at": "2026-12-28T15:51:26.831175+00:00",
       "pending_delete": []
     }
   },
   "probed": {
-    "198970": "2026-12-28T15:43:21.576413+00:00",
-    "198971": "2026-12-28T15:43:21.576413+00:00"
+    "198980": "2026-12-28T15:51:26.831175+00:00"
   }
 }
