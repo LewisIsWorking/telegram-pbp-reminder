@@ -1,16 +1,6 @@
 {
   "pid": "66154",
-  "unreplied": [
-    {
-      "message_id": 198820,
-      "thread_id": 66154,
-      "user_id": "1358791105",
-      "user_name": "Alastair",
-      "time": "2026-12-28T07:14:04+00:00",
-      "preview": "Rin holds the chip to his ear. He gives a look to the thin man like he's on a metaphorical phone call, before saying, \"I'm sorry, sir, but I have to insist if you're not using the privy for privy-related purposes, you need to get your own room, sir, for your own glowing scroll related business, sir.\"\n\nHe asks, softly, to the chip, \"What do you say, sir?\"",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -380,7 +370,9 @@
     "msg:198812",
     "2026-12-28 03:54:05",
     "msg:198777",
-    "2026-12-28 02:54:48"
+    "2026-12-28 02:54:48",
+    "msg:198820",
+    "2026-12-28 07:14:04"
   ],
   "reply_log": [
     {
@@ -2068,20 +2060,27 @@
       "player": "Ryo",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T16:20:54+00:00",
+      "pid": "66154",
+      "msg_id": "198820",
+      "thread_id": 66154,
+      "player": "Alastair",
+      "preview": "Rin holds the chip to his ear. He gives a look to the thin man like he's on a me",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-28 07:14:04",
-      "msg_ids": [
-        199057
-      ],
-      "last_posted_at": "2026-12-28T16:15:40.991326+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199073,
       "pending_delete": [],
-      "caught_up_at": "2026-12-28T02:50:53.264505+00:00"
+      "caught_up_at": "2026-12-28T16:23:45.009824+00:00"
     }
   },
   "probed": {
