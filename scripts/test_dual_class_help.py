@@ -58,11 +58,23 @@ def test_chatter_answers_and_the_sheet_check_do_not_match():
         assert not dch.is_dual_class_question(text), text
 
 
-def test_bots_and_other_chats_are_ignored_but_gms_are_answered():
+def test_bots_and_other_chats_are_ignored():
     assert not _send({}, _msg(bot=True))[0]
     assert not _send({}, _msg(chat=-555))[0]
-    # Lewis tested it as a GM with exactly this, 2026-11-27
-    assert _send({}, _msg("How to Dual class", user=99))[0]
+
+
+def test_the_group_gm_never_sets_it_off_but_a_one_campaign_gm_does():
+    # Lewis helping a new player, 2026-12-28: the bot sent him the guide
+    helping = ("I can't find a sheet for Tater in Foundry. Have you already "
+               "made one somewhere, like Pathbuilder? Both should be level 2 "
+               "& dual class, same as the rest of the party.")
+    state = {}
+    sent, send = _send(state, _msg(helping, user=99))
+    assert not sent and not send.called
+    # and it does not use up the topic's cooldown for a player who asks next
+    assert _send(state, _msg())[0]
+    # the GM of one campaign is a player in the others
+    assert _send({}, _msg(user=98))[0]
 
 
 def test_one_reply_per_topic_per_six_hours_and_per_player_per_day():
