@@ -34,6 +34,15 @@
       "time": "2026-12-26T00:11:54+00:00",
       "preview": "[media]",
       "media_group_id": null
+    },
+    {
+      "message_id": 198737,
+      "thread_id": 137075,
+      "user_id": "1358791105",
+      "user_name": "Alastair",
+      "time": "2026-12-28T01:54:12+00:00",
+      "preview": "Hero Point it",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -1396,7 +1405,9 @@
     "msg:198689",
     "2026-12-28 00:50:02",
     "msg:198730",
-    "2026-12-28 01:30:11"
+    "2026-12-28 01:30:11",
+    "msg:198738",
+    "2026-12-28 01:54:37"
   ],
   "reply_log": [
     {
@@ -7750,15 +7761,26 @@
       "player": "Alastair",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T01:56:26+00:00",
+      "pid": "40585",
+      "msg_id": "198738",
+      "thread_id": 137075,
+      "player": "Alastair",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
+      "fingerprint": "2026-12-28 01:54:12",
+      "msg_ids": [
+        198741
+      ],
+      "last_posted_at": "2026-12-28T01:56:35.957773+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": null
@@ -7773,6 +7795,6 @@
     }
   },
   "probed": {
-    "197702": "2026-12-26T01:22:59.448852+00:00"
+    "198737": "2026-12-28T01:56:30.037316+00:00"
   }
 }
