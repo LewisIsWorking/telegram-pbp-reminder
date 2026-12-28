@@ -1,6 +1,70 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 198888,
+      "thread_id": 25059,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:38:36+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198889,
+      "thread_id": 25059,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:43:34+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198890,
+      "thread_id": 25059,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:44:03+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198891,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:44:47+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198892,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:45:15+00:00",
+      "preview": "A2 & 3: Spellstrike probably.\nI'll spellstrike with my quicksilver(water) blast",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198894,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:50:58+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 198895,
+      "thread_id": 22566,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T14:53:03+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -4084,23 +4148,33 @@
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
+      "fingerprint": "2026-12-28 14:38:36|2026-12-28 14:43:34|2026-12-28 14:44:03",
+      "msg_ids": [
+        198896
+      ],
+      "last_posted_at": "2026-12-28T14:53:36.774394+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": null,
       "pending_delete": []
     },
     "22566": {
-      "msg_ids": [],
-      "fingerprint": "",
-      "last_posted_at": null,
-      "caught_up_msg_id": 198853,
+      "msg_ids": [
+        198898
+      ],
+      "fingerprint": "2026-12-28 14:44:47|2026-12-28 14:45:15|2026-12-28 14:50:58|2026-12-28 14:53:03",
+      "last_posted_at": "2026-12-28T14:53:40.526718+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T10:13:22.428567+00:00",
       "pending_delete": []
     }
   },
   "probed": {
-    "198827": "2026-12-28T07:26:23.128269+00:00"
+    "198888": "2026-12-28T14:53:28.944564+00:00",
+    "198889": "2026-12-28T14:53:28.944564+00:00",
+    "198890": "2026-12-28T14:53:28.944564+00:00",
+    "198891": "2026-12-28T14:53:28.944564+00:00",
+    "198892": "2026-12-28T14:53:28.944564+00:00",
+    "198894": "2026-12-28T14:53:28.944564+00:00",
+    "198895": "2026-12-28T14:53:28.944564+00:00"
   }
 }
