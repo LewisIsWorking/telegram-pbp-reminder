@@ -2,15 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 199206,
-      "thread_id": 25059,
-      "user_id": "8255519522",
-      "user_name": "Theaitetos",
-      "time": "2026-12-28T18:30:15+00:00",
-      "preview": "Melody flies up effortlessly, like a weightless feather floating in a gentle updraft.",
-      "media_group_id": null
-    },
-    {
       "message_id": 199207,
       "thread_id": 25059,
       "user_id": "6482311444",
@@ -836,7 +827,9 @@
     "msg:199165",
     "2026-12-28 17:09:54",
     "msg:199187",
-    "2026-12-28 18:03:03"
+    "2026-12-28 18:03:03",
+    "msg:199206",
+    "2026-12-28 18:30:15"
   ],
   "reply_log": [
     {
@@ -4447,15 +4440,24 @@
       "player": "Moss",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T19:30:48+00:00",
+      "pid": "25059",
+      "msg_id": "199206",
+      "thread_id": 25059,
+      "player": "Theaitetos",
+      "preview": "Melody flies up effortlessly, like a weightless feather floating in a gentle upd",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 18:30:15|2026-12-28 18:32:21|2026-12-28 19:19:31|2026-12-28 19:20:52",
+      "fingerprint": "2026-12-28 18:32:21|2026-12-28 19:19:31|2026-12-28 19:20:52",
       "msg_ids": [
-        199235
+        199246
       ],
-      "last_posted_at": "2026-12-28T19:23:30.549329+00:00",
+      "last_posted_at": "2026-12-28T19:31:34.663371+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:59:43.145261+00:00",
       "pending_delete": []
@@ -4470,7 +4472,6 @@
     }
   },
   "probed": {
-    "199206": "2026-12-28T18:53:28.457806+00:00",
     "199207": "2026-12-28T18:53:28.457806+00:00",
     "199231": "2026-12-28T19:23:26.003147+00:00",
     "199234": "2026-12-28T19:23:26.003147+00:00"
