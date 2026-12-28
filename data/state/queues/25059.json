@@ -1,16 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 198980,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T15:45:09+00:00",
-      "preview": "She hit's the cleaver with her axe, coated in quicksilver, weighing down the strike and bludgeoning the Cleaver even more.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -773,7 +763,9 @@
     "msg:198979",
     "2026-12-28 15:43:43",
     "msg:198986",
-    "2026-12-28 15:47:48"
+    "2026-12-28 15:47:48",
+    "msg:198980",
+    "2026-12-28 15:45:09"
   ],
   "reply_log": [
     {
@@ -4222,17 +4214,24 @@
       "player": "Anthony",
       "preview": "Yes it's the spell hit from the spellstrike (attack roll spell).",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:54:58+00:00",
+      "pid": "25059",
+      "msg_id": "198980",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "She hit's the cleaver with her axe, coated in quicksilver, weighing down the str",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 15:45:09",
-      "msg_ids": [
-        198992
-      ],
-      "last_posted_at": "2026-12-28T15:51:31.269291+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-28T15:31:36.228917+00:00",
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199010,
+      "caught_up_at": "2026-12-28T15:59:43.145261+00:00",
       "pending_delete": []
     },
     "22566": {
