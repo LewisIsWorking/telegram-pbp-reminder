@@ -2,38 +2,20 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 198891,
+      "message_id": 198970,
       "thread_id": 22566,
       "user_id": "6144366145",
       "user_name": "Anthony",
-      "time": "2026-12-28T14:44:47+00:00",
+      "time": "2026-12-28T15:43:01+00:00",
       "preview": "[media]",
       "media_group_id": null
     },
     {
-      "message_id": 198892,
+      "message_id": 198971,
       "thread_id": 22566,
       "user_id": "6144366145",
       "user_name": "Anthony",
-      "time": "2026-12-28T14:45:15+00:00",
-      "preview": "A2 & 3: Spellstrike probably.\nI'll spellstrike with my quicksilver(water) blast",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198894,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T14:50:58+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198895,
-      "thread_id": 22566,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T14:53:03+00:00",
+      "time": "2026-12-28T15:43:14+00:00",
       "preview": "[media]",
       "media_group_id": null
     }
@@ -784,7 +766,15 @@
     "msg:198890",
     "2026-12-28 14:44:03",
     "msg:198939",
-    "2026-12-28 15:33:55"
+    "2026-12-28 15:33:55",
+    "msg:198891",
+    "2026-12-28 14:44:47",
+    "msg:198892",
+    "2026-12-28 14:45:15",
+    "msg:198894",
+    "2026-12-28 14:50:58",
+    "msg:198895",
+    "2026-12-28 14:53:03"
   ],
   "reply_log": [
     {
@@ -4161,6 +4151,42 @@
       "player": "Anthony",
       "preview": "Alissee then charges a spellstrike but misses the Cleaver, it still explodes aga",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:41:22+00:00",
+      "pid": "25059",
+      "msg_id": "198891",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:41:31+00:00",
+      "pid": "25059",
+      "msg_id": "198892",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "A2 & 3: Spellstrike probably.\nI'll spellstrike with my quicksilver(water) blast",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:41:40+00:00",
+      "pid": "25059",
+      "msg_id": "198894",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:41:52+00:00",
+      "pid": "25059",
+      "msg_id": "198895",
+      "thread_id": 22566,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
     }
   ],
   "topic_queues": {
@@ -4174,19 +4200,17 @@
     },
     "22566": {
       "msg_ids": [
-        198898
+        198972
       ],
-      "fingerprint": "2026-12-28 14:44:47|2026-12-28 14:45:15|2026-12-28 14:50:58|2026-12-28 14:53:03",
-      "last_posted_at": "2026-12-28T14:53:40.526718+00:00",
+      "fingerprint": "2026-12-28 15:43:01|2026-12-28 15:43:14",
+      "last_posted_at": "2026-12-28T15:43:25.741697+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T10:13:22.428567+00:00",
       "pending_delete": []
     }
   },
   "probed": {
-    "198891": "2026-12-28T14:53:28.944564+00:00",
-    "198892": "2026-12-28T14:53:28.944564+00:00",
-    "198894": "2026-12-28T14:53:28.944564+00:00",
-    "198895": "2026-12-28T14:53:28.944564+00:00"
+    "198970": "2026-12-28T15:43:21.576413+00:00",
+    "198971": "2026-12-28T15:43:21.576413+00:00"
   }
 }

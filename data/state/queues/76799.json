@@ -1,16 +1,6 @@
 {
   "pid": "76799",
-  "unreplied": [
-    {
-      "message_id": 198879,
-      "thread_id": 144765,
-      "user_id": "9231217046",
-      "user_name": "Joseph",
-      "time": "2026-12-28T12:36:25+00:00",
-      "preview": "I'm good to end there",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137670",
     "2026-03-16 20:06:25",
@@ -702,7 +692,9 @@
     "msg:195604",
     "2026-12-09 20:58:39",
     "msg:198639",
-    "2026-12-27 23:20:22"
+    "2026-12-27 23:20:22",
+    "msg:198879",
+    "2026-12-28 12:36:25"
   ],
   "reply_log": [
     {
@@ -3859,6 +3851,15 @@
       "player": "Felix",
       "preview": "Tekuam ends their turn with one unused action",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:42:47+00:00",
+      "pid": "76799",
+      "msg_id": "198879",
+      "thread_id": 144765,
+      "player": "Joseph",
+      "preview": "I'm good to end there",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -3873,14 +3874,12 @@
       "caught_up_at": null
     },
     "144765": {
-      "fingerprint": "2026-12-28 12:36:25",
-      "msg_ids": [
-        198881
-      ],
-      "last_posted_at": "2026-12-28T12:53:32.865682+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198974,
       "pending_delete": [],
-      "caught_up_at": "2026-12-27T22:04:34.672233+00:00"
+      "caught_up_at": "2026-12-28T15:43:21.576413+00:00"
     }
   },
   "probed": {
