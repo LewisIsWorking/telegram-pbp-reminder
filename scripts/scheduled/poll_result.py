@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 import telegram as tg
 from helpers_pkg.groups import group_id_for_campaign
-from scheduled.session_poll_build import poll_options_for, option_tally
+from scheduled.session_poll_build import poll_options_for, poll_week_label, option_tally
 
 
 def announce_poll_result(config: dict, state: dict, *,
@@ -15,7 +15,8 @@ def announce_poll_result(config: dict, state: dict, *,
         return
 
     polls = state.get("session_poll", {})
-    week_num = now.isocalendar()[1]
+    iso_year, week_num, _ = now.isocalendar()
+    week_label = poll_week_label(now)
 
     for pair in config.get("topic_pairs", []):
         if not pair.get("hybrid_live") or pair.get("session_poll_disabled"):
@@ -48,11 +49,11 @@ def announce_poll_result(config: dict, state: dict, *,
             w_label = options[winners[0]].split()[0]
             camp_hist["wins"][str(winners[0])] = camp_hist["wins"].get(str(winners[0]), 0) + 1
             msg = (f"━━━━━━━━━━━━━━━━\n"
-                   f"🎲 {code} Week {week_num}/52 - {w_label} wins!\n"
+                   f"🎲 {code} Week {week_label} - {w_label} wins!\n"
                    f"{tally_str}")
         else:
             msg = (f"━━━━━━━━━━━━━━━━\n"
-                   f"🎲 {code} Week {week_num}/52 - It's a tie!\n"
+                   f"🎲 {code} Week {week_label} - It's a tie!\n"
                    f"{tally_str}\nGM's call!")
 
         # All-time summary
@@ -65,7 +66,7 @@ def announce_poll_result(config: dict, state: dict, *,
 
         archive = state.setdefault("poll_results", [])
         archive.append({
-            "week": f"{now.year}-W{week_num:02d}", "code": code,
+            "week": f"{iso_year}-W{week_num:02d}", "code": code,
             "date": now.strftime("%Y-%m-%d"),
             "votes": {options[int(i)]: len(uids)
                       for i, uids in votes.items()},

@@ -36,16 +36,31 @@ def build_streak(state: dict, now) -> str:
     return streak
 
 
-def queue_fingerprint(scanned: dict) -> str:
-    """One string per queue state: changes exactly when an entry comes or goes.
+def queue_fingerprint(scanned: dict, silent: list | None = None,
+                      pick: str | None = None) -> str:
+    """One string per queue state. A different one means a new queue post.
 
-    Extracted from ``queue_reminder`` on 2026-10-20 to make room there for
-    the GM posting-rate lines (``scheduled/gm_post_rate.py``).
+    It changes when an entry comes or goes, when a campaign joins or leaves
+    ``silent`` (``queue_silence.silent_ids``), or when ``pick`` moves
+    (``queue_focus.focus_key``).
+
+    ``pick`` was added on 2026-12-28. Queue #2610 pointed at C11, then C09,
+    then C10 as Lewis posted in each. None had an unreplied post or was
+    silent, so nothing here changed and one old message was edited each time.
+    Lewis expected a new post, with the old one deleted.
+
+    ⛔ Only identities belong here, never rendered text. Text carries ages,
+    which tick, and that reposts the queue every hour.
     """
     parts = [f"{pid}:{entry['time']}"
              for pid in sorted(scanned.keys())
              for entry in scanned[pid]["entries"]]
-    return "|".join(parts) if parts else "empty"
+    fingerprint = "|".join(parts) if parts else "empty"
+    if silent:
+        fingerprint += "|silent:" + "|".join(silent)
+    if pick:
+        fingerprint += f"|pick:{pick}"
+    return fingerprint
 
 
 def build_summary(scanned: dict, sorted_pids: list) -> str:

@@ -103,7 +103,7 @@ def test_build_history_str_with_wins():
 
 def test_build_ping_message():
     pair = {"code": "C01"}
-    result = build_ping_message(pair, ["@Alice", "@Bob"], 3, 5, 14,
+    result = build_ping_message(pair, ["@Alice", "@Bob"], 3, 5, "14/52",
                                 "https://t.me/x")
     assert "C01" in result
     assert "3/5" in result
@@ -113,12 +113,12 @@ def test_build_ping_message():
 
 def test_build_ping_message_no_link():
     pair = {"code": "C01"}
-    result = build_ping_message(pair, ["@Alice"], 1, 5, 14, "")
+    result = build_ping_message(pair, ["@Alice"], 1, 5, "14/52", "")
     assert "🔗" not in result
 
 
 def test_build_all_voted_message():
-    result = build_all_voted_message("C01", 6, 14)
+    result = build_all_voted_message("C01", 6, "14/52")
     assert "All 6" in result
     assert "C01" in result
 

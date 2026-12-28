@@ -214,11 +214,6 @@
       "2026-12-26T21:14:55.020730+00:00"
     ],
     "40585": [
-      "2026-04-25T13:34:56.784510+00:00",
-      "2026-04-25T13:34:56.786734+00:00",
-      "2026-04-25T13:34:56.788945+00:00",
-      "2026-04-25T13:34:56.791119+00:00",
-      "2026-04-25T13:34:56.793357+00:00",
       "2026-04-25T13:34:56.795543+00:00",
       "2026-04-25T13:34:56.797693+00:00",
       "2026-04-25T13:34:56.799844+00:00",
@@ -713,7 +708,12 @@
       "2026-12-26T01:21:32.141003+00:00",
       "2026-12-26T01:21:33.214298+00:00",
       "2026-12-26T01:27:10.020437+00:00",
-      "2026-12-26T01:27:10.028409+00:00"
+      "2026-12-26T01:27:10.028409+00:00",
+      "2026-12-28T01:03:00.739299+00:00",
+      "2026-12-28T01:03:00.744370+00:00",
+      "2026-12-28T01:36:40.022224+00:00",
+      "2026-12-28T01:56:30.037059+00:00",
+      "2026-12-28T02:04:26.499272+00:00"
     ],
     "107171": [
       "2026-03-21T21:07:13.858338+00:00",
@@ -1381,7 +1381,23 @@
       "2026-12-27T21:41:41.523148+00:00",
       "2026-12-27T21:41:41.526823+00:00",
       "2026-12-27T21:49:40.429829+00:00",
-      "2026-12-27T21:49:41.727173+00:00"
+      "2026-12-27T21:49:41.727173+00:00",
+      "2026-12-27T22:15:03.388269+00:00",
+      "2026-12-27T22:20:38.400390+00:00",
+      "2026-12-27T22:20:40.058394+00:00",
+      "2026-12-27T22:20:40.062536+00:00",
+      "2026-12-27T22:23:12.046433+00:00",
+      "2026-12-27T22:23:13.023834+00:00",
+      "2026-12-27T22:23:13.477605+00:00",
+      "2026-12-27T22:23:13.481302+00:00",
+      "2026-12-27T23:03:21.643458+00:00",
+      "2026-12-27T23:03:21.646161+00:00",
+      "2026-12-27T23:03:21.648745+00:00",
+      "2026-12-27T23:11:21.155843+00:00",
+      "2026-12-28T03:24:38.277604+00:00",
+      "2026-12-28T03:24:39.525335+00:00",
+      "2026-12-28T03:48:23.073641+00:00",
+      "2026-12-28T10:13:19.655384+00:00"
     ],
     "76799": [
       "2026-03-22T16:07:31.369661+00:00",
@@ -1731,7 +1747,9 @@
       "2026-12-08T08:41:02.240736+00:00",
       "2026-12-27T21:57:40.359848+00:00",
       "2026-12-27T21:57:41.253053+00:00",
-      "2026-12-27T22:01:46.060244+00:00"
+      "2026-12-27T22:01:46.060244+00:00",
+      "2026-12-27T22:04:33.821609+00:00",
+      "2026-12-27T23:38:24.935912+00:00"
     ],
     "66154": [
       "2026-03-23T11:18:51.030037+00:00",
@@ -1905,7 +1923,12 @@
       "2026-12-26T19:59:52.583639+00:00",
       "2026-12-26T20:03:59.675362+00:00",
       "2026-12-26T20:14:57.099794+00:00",
-      "2026-12-27T01:53:32.256710+00:00"
+      "2026-12-27T01:53:32.256710+00:00",
+      "2026-12-28T02:50:51.545048+00:00",
+      "2026-12-28T02:50:53.260160+00:00",
+      "2026-12-28T02:50:53.262864+00:00",
+      "2026-12-28T03:48:24.684240+00:00",
+      "2026-12-28T04:18:28.210561+00:00"
     ],
     "52083": [
       "2026-03-24T10:19:47.990308+00:00",
@@ -2152,7 +2175,14 @@
       "2026-12-03T10:13:22.804418+00:00",
       "2026-12-08T06:34:46.125907+00:00",
       "2026-12-08T06:34:46.128735+00:00",
-      "2026-12-08T06:34:46.131363+00:00"
+      "2026-12-08T06:34:46.131363+00:00",
+      "2026-12-27T22:12:42.170416+00:00",
+      "2026-12-27T22:20:39.692777+00:00",
+      "2026-12-27T22:23:13.026571+00:00",
+      "2026-12-27T22:23:13.030118+00:00",
+      "2026-12-27T22:28:04.428593+00:00",
+      "2026-12-27T22:34:57.605493+00:00",
+      "2026-12-28T02:58:20.279747+00:00"
     ],
     "1242": [
       "2026-03-31T01:36:15.010934+00:00",
@@ -2333,251 +2363,6 @@
     ]
   },
   "queue_archive": [
-    {
-      "pid": "107171",
-      "time": "2026-12-01T09:43:25.090982+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "193902"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-12-01T09:43:25.096782+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "193904"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-01T17:19:39.994148+00:00",
-      "player": "Cannon",
-      "preview": "Nadya half coughs, half chuckles and looks off towards the V",
-      "msg_id": "193448"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-01T17:27:24.780893+00:00",
-      "player": "Anthony",
-      "preview": "?\nWhat are we fighting?",
-      "msg_id": "193981"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-01T17:35:11.844413+00:00",
-      "player": "Ryo",
-      "preview": "\"Everyone, please. We are wasting time and as much as I am n",
-      "msg_id": "193588"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-01T17:35:11.849407+00:00",
-      "player": "Anthony",
-      "preview": "So another Haunt.",
-      "msg_id": "193990"
-    },
-    {
-      "pid": "52083",
-      "time": "2026-12-01T22:43:19.232049+00:00",
-      "player": "Terra",
-      "preview": "\"I...feel something\" i said feeling the laser pistol hidden ",
-      "msg_id": "193589"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-01T23:02:26.448942+00:00",
-      "player": "Joseph",
-      "preview": "\"Agreed! It sounds like Doopa thinks Kitt would be a good op",
-      "msg_id": "193604"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-01T23:02:26.454118+00:00",
-      "player": "Ryo",
-      "preview": "Kitt makes their way over to stand closer to the entrance as",
-      "msg_id": "193793"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-01T23:07:44.192982+00:00",
-      "player": "John",
-      "preview": "Is there a battle map in foundry?",
-      "msg_id": "194047"
-    },
-    {
-      "pid": "66154",
-      "time": "2026-12-01T23:40:50.619857+00:00",
-      "player": "Ryo",
-      "preview": "[media]",
-      "msg_id": "193850"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-02T00:43:23.988776+00:00",
-      "player": "Buffet",
-      "preview": "Tarsus will move into the room, feeling the distortion at th",
-      "msg_id": "194070"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-02T00:43:24.003047+00:00",
-      "player": "Buffet",
-      "preview": "[media]",
-      "msg_id": "194078"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-12-02T10:47:27.440736+00:00",
-      "player": "Laetheron",
-      "preview": "With swift movements, they log the professor's last words an",
-      "msg_id": "194115"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-02T23:13:26.708755+00:00",
-      "player": "Anthony",
-      "preview": "Fuck the letter maker I use recall knowledge(occultism) to f",
-      "msg_id": "194225"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-03T07:13:29.618772+00:00",
-      "player": "Buffet",
-      "preview": "Tarsus pushes through the distortion in the doorway.\n\"Better",
-      "msg_id": "194071"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-03T07:43:26.859360+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "194238"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-12-03T07:43:26.870240+00:00",
-      "player": "Laetheron",
-      "preview": "Arktos' body language seems to show some kind of sorrow at t",
-      "msg_id": "194114"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-03T08:14:00.353369+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "194349"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-03T08:14:00.872090+00:00",
-      "player": "Anthony",
-      "preview": "[media]",
-      "msg_id": "194236"
-    },
-    {
-      "pid": "107171",
-      "time": "2026-12-03T08:14:00.874835+00:00",
-      "player": "Salaezar",
-      "preview": "Trinity dives for cover, reaching for a weapon.",
-      "msg_id": "194234"
-    },
-    {
-      "pid": "66154",
-      "time": "2026-12-03T08:14:00.878478+00:00",
-      "player": "Loren",
-      "preview": "Miracle Max notices the woman's attention settle on him. He ",
-      "msg_id": "194004"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-03T08:16:16.392426+00:00",
-      "player": "Joseph",
-      "preview": "Avelik whispers very quietly with much concern drowning his ",
-      "msg_id": "194093"
-    },
-    {
-      "pid": "76799",
-      "time": "2026-12-03T08:56:20.768322+00:00",
-      "player": "Cannon",
-      "preview": "\"Hells.\"\n\nNadya mutters under her breath and checks the fast",
-      "msg_id": "194214"
-    },
-    {
-      "pid": "52083",
-      "time": "2026-12-03T10:13:19.585836+00:00",
-      "player": "Terra",
-      "preview": "\"I...yes yes, Forgive me, instinct I guess\" lai nods at the ",
-      "msg_id": "194162"
-    },
-    {
-      "pid": "52083",
-      "time": "2026-12-03T10:13:22.804418+00:00",
-      "player": "Salaezar",
-      "preview": "\"Sorry for the surprise but I thought you all would have bee",
-      "msg_id": "194233"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-05T22:13:20.484366+00:00",
-      "player": "Marco",
-      "preview": "Vlad and Camilla are standing right in front of the Greywall",
-      "msg_id": "194663"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-05T22:21:16.036935+00:00",
-      "player": "Anthony",
-      "preview": "Daichi enters arcane cascade for his 2nd action.\nAnd takes c",
-      "msg_id": "194694"
-    },
-    {
-      "pid": "40585",
-      "time": "2026-12-05T22:21:18.085230+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "194716"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-05T23:13:23.271177+00:00",
-      "player": "Anthony",
-      "preview": "Alisee will scramble the letters",
-      "msg_id": "194455"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-05T23:13:23.624637+00:00",
-      "player": "Anthony",
-      "preview": "[media]",
-      "msg_id": "194646"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-06T03:13:18.631764+00:00",
-      "player": "Rat",
-      "preview": "Yeah",
-      "msg_id": "194686"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-06T03:13:19.126554+00:00",
-      "player": "Theaitetos",
-      "preview": "Lock us up!",
-      "msg_id": "194690"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-06T03:21:10.927400+00:00",
-      "player": "",
-      "preview": "",
-      "msg_id": "194795"
-    },
-    {
-      "pid": "25059",
-      "time": "2026-12-06T03:43:17.883132+00:00",
-      "player": "Moss",
-      "preview": "PROFESSOR HAROLD VERMIN THE LETTER MAKER",
-      "msg_id": "194733"
-    },
     {
       "pid": "25059",
       "time": "2026-12-06T03:43:18.770067+00:00",
@@ -3732,9 +3517,268 @@
       "player": "Chase",
       "preview": "[media]",
       "msg_id": "195543"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-27T22:04:33.821609+00:00",
+      "player": "Felix",
+      "preview": "*Tekuam gets into a better position to see everything and ca",
+      "msg_id": "195604"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:12:42.170416+00:00",
+      "player": "Terra",
+      "preview": "Lai squints \"So it does check it, or atleast records it rats",
+      "msg_id": "195670"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:15:03.388269+00:00",
+      "player": "Horia",
+      "preview": "yeah",
+      "msg_id": "198481"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:20:38.400390+00:00",
+      "player": "Horia",
+      "preview": "the dread aura is always on",
+      "msg_id": "198482"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:20:39.692777+00:00",
+      "player": "Ryo",
+      "preview": "Rune, standing there and observing the chaos unfolding just ",
+      "msg_id": "195671"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:20:40.058394+00:00",
+      "player": "Horia",
+      "preview": "what do you mean stance?",
+      "msg_id": "198506"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:20:40.062536+00:00",
+      "player": "Horia",
+      "preview": "it is an aura",
+      "msg_id": "198507"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:23:12.046433+00:00",
+      "player": "Horia",
+      "preview": "I always have it on",
+      "msg_id": "198508"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:23:13.023834+00:00",
+      "player": "Horia",
+      "preview": "it is a champion thing",
+      "msg_id": "198509"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:23:13.026571+00:00",
+      "player": "Anthony",
+      "preview": "\"I was \u2605WAITING FOR THAT!\u2605.\"\nAs rune swipes his card Livy co",
+      "msg_id": "195801"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:23:13.030118+00:00",
+      "player": "Anthony",
+      "preview": "[media]",
+      "msg_id": "195802"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:23:13.477605+00:00",
+      "player": "Horia",
+      "preview": "[media]",
+      "msg_id": "198524"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T22:23:13.481302+00:00",
+      "player": "Horia",
+      "preview": "then I have no clue what you are talking about",
+      "msg_id": "198526"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:28:04.428593+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "198532"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-27T22:34:57.605493+00:00",
+      "player": "Anthony",
+      "preview": "If I can manage I'll try making them play the footage from 3",
+      "msg_id": "198544"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T23:03:21.643458+00:00",
+      "player": "Horia",
+      "preview": "no clue",
+      "msg_id": "198579"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T23:03:21.646161+00:00",
+      "player": "Horia",
+      "preview": "either I am not activating any stance forget about it",
+      "msg_id": "198580"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T23:03:21.648745+00:00",
+      "player": "Anthony",
+      "preview": "No Vlad has that and it's an aura that applies to everyone i",
+      "msg_id": "198581"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-27T23:11:21.155843+00:00",
+      "player": "Horia",
+      "preview": "Then that means he gets fear 1 if that is active",
+      "msg_id": "198604"
+    },
+    {
+      "pid": "76799",
+      "time": "2026-12-27T23:38:24.935912+00:00",
+      "player": "Felix",
+      "preview": "Tekuam ends their turn with one unused action",
+      "msg_id": "198639"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-28T01:03:00.739299+00:00",
+      "player": "Alastair",
+      "preview": "Actions:\n1: Tandem Movement (Zerius Flying 4 SE + 2E, Little",
+      "msg_id": "198688"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-28T01:03:00.744370+00:00",
+      "player": "Alastair",
+      "preview": "[media]",
+      "msg_id": "198689"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-28T01:36:40.022224+00:00",
+      "player": "Alastair",
+      "preview": "[media]",
+      "msg_id": "198730"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-28T01:56:30.037059+00:00",
+      "player": "Alastair",
+      "preview": "[media]",
+      "msg_id": "198738"
+    },
+    {
+      "pid": "40585",
+      "time": "2026-12-28T02:04:26.499272+00:00",
+      "player": "Alastair",
+      "preview": "Hero Point it",
+      "msg_id": "198737"
+    },
+    {
+      "pid": "66154",
+      "time": "2026-12-28T02:50:51.545048+00:00",
+      "player": "Ryo",
+      "preview": "Rax had spent most of the evening since his arrival wanderin",
+      "msg_id": "198071"
+    },
+    {
+      "pid": "66154",
+      "time": "2026-12-28T02:50:53.260160+00:00",
+      "player": "Alastair",
+      "preview": "Rin sits down. His shadow lags behind him, having seemingly ",
+      "msg_id": "198702"
+    },
+    {
+      "pid": "66154",
+      "time": "2026-12-28T02:50:53.262864+00:00",
+      "player": "Alastair",
+      "preview": "[media]",
+      "msg_id": "198713"
+    },
+    {
+      "pid": "52083",
+      "time": "2026-12-28T02:58:20.279747+00:00",
+      "player": "Anthony",
+      "preview": "[media]",
+      "msg_id": "198597"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-28T03:24:38.277604+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "198797"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-28T03:24:39.525335+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "198799"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-28T03:48:23.073641+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "198803"
+    },
+    {
+      "pid": "66154",
+      "time": "2026-12-28T03:48:24.684240+00:00",
+      "player": "",
+      "preview": "",
+      "msg_id": "198780"
+    },
+    {
+      "pid": "66154",
+      "time": "2026-12-28T04:18:28.210561+00:00",
+      "player": "Alastair",
+      "preview": "Rin follows the chip like an nervous child, before stopping ",
+      "msg_id": "198812"
+    },
+    {
+      "pid": "25059",
+      "time": "2026-12-28T10:13:19.655384+00:00",
+      "player": "Theaitetos",
+      "preview": "Interposing Earth absorbs 4 points of damage.",
+      "msg_id": "198827"
     }
   ],
-  "pending_potw_boons": {},
+  "pending_potw_boons": {
+    "25059": {
+      "message_id": 198837,
+      "winner_user_id": "6482311444",
+      "campaign_name": "Doomsday Funtime",
+      "boons": [
+        "The pirate's hidden stash was never found because everyone looked in the wrong cave.",
+        "The summer heat has made the guards lazy. Shift changes take longer.",
+        "The guard dog that should have barked at you falls asleep seconds before you arrive.",
+        "Your next Recall Knowledge check gains a +2 circumstance bonus."
+      ],
+      "base_message": "Player of the Week for Doomsday Funtime: Moss (@Mossssssssssssssssssssssssss)!\n(2026-12-21 (W52) to 2026-12-28 (W53))\n\n5 posts this week with an average gap of 0.6h between posts. The most consistent driver of the story.",
+      "posted_at": "2026-12-28T09:28:27.884710+00:00"
+    }
+  },
   "pending_hero_points": {
     "138025700": {
       "name": "Ryo Yamakawa"

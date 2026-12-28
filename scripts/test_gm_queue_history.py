@@ -116,7 +116,8 @@ class TestPostAndPersist:
     """post_and_persist orchestrates send (via posting.sender) + unpin/pin
     (some via posting.sender, unpin-previous via scheduled.gm_queue_history)."""
 
-    def test_sends_and_pins_first(self):
+    def test_sends_and_pins_first_silently(self):
+        """The pin is silent: the GM queue must not alert every player."""
         from scheduled.gm_queue_history import post_and_persist
         state = {"gm_queue_history": [], "last_queue_pin_id": None}
         with patch("posting.sender.tg") as sender_tg, \
@@ -126,7 +127,7 @@ class TestPostAndPersist:
             assert sent is True
             assert first == 501
             sender_tg.pin_message.assert_called_once_with(
-                -100, 501, disable_notification=False)
+                -100, 501, disable_notification=True)
             assert state["last_queue_pin_id"] == 501
             assert state["gm_queue_history"] == [
                 {"msg_ids": [501, 502], "pin_id": 501},

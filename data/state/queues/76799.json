@@ -1,16 +1,6 @@
 {
   "pid": "76799",
-  "unreplied": [
-    {
-      "message_id": 195604,
-      "thread_id": 144765,
-      "user_id": "1281212645",
-      "user_name": "Felix",
-      "time": "2026-12-09T20:58:39+00:00",
-      "preview": "*Tekuam gets into a better position to see everything and casts Guidance on Kitt*",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137670",
     "2026-03-16 20:06:25",
@@ -698,7 +688,11 @@
     "msg:195542",
     "2026-12-08 20:20:27",
     "msg:195543",
-    "2026-12-08 20:21:07"
+    "2026-12-08 20:21:07",
+    "msg:195604",
+    "2026-12-09 20:58:39",
+    "msg:198639",
+    "2026-12-27 23:20:22"
   ],
   "reply_log": [
     {
@@ -3837,6 +3831,24 @@
       "player": "Chase",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-27T22:03:06+00:00",
+      "pid": "76799",
+      "msg_id": "195604",
+      "thread_id": 144765,
+      "player": "Felix",
+      "preview": "*Tekuam gets into a better position to see everything and casts Guidance on Kitt",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-27T23:21:57+00:00",
+      "pid": "76799",
+      "msg_id": "198639",
+      "thread_id": 144765,
+      "player": "Felix",
+      "preview": "Tekuam ends their turn with one unused action",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -3851,14 +3863,12 @@
       "caught_up_at": null
     },
     "144765": {
-      "fingerprint": "2026-12-09 20:58:39",
-      "msg_ids": [
-        198456
-      ],
-      "last_posted_at": "2026-12-27T22:01:51.280240+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 198467,
       "pending_delete": [],
-      "caught_up_at": "2026-12-08T08:41:02.241615+00:00"
+      "caught_up_at": "2026-12-27T22:04:34.672233+00:00"
     }
   },
   "probed": {

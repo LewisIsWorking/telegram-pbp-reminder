@@ -101,7 +101,7 @@ def track_message(parsed: dict, state: dict, config: dict,
     for _code, _uids in unknown_polls.items():
         if user_id in _uids:
             from dispatch.poll_notify import identify_unknown_voter
-            identify_unknown_voter(user_id, user_name,
+            identify_unknown_voter(user_id, parsed.get("username", ""),
                                    parsed.get("first_name", user_name),
                                    _code, config, state)
             break

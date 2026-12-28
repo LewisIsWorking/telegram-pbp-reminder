@@ -98,13 +98,19 @@ def active_poll_uids(pair: dict, config: dict, state: dict) -> list[str]:
       so players who have left or gone inactive stop being pinged and stop
       counting toward the vote total.
 
+    With the flag set and no ``poll_user_ids`` at all, the poll simply follows
+    the active roster (C01 since 2026-12-28: its hand-written list named two of
+    six players, so the other four were never reminded or counted).
+
     Returns user ids as strings to match the rest of the poll code.
     """
     uids = [str(u) for u in pair.get("poll_user_ids", [])]
     if not pair.get("poll_roster_filter"):
         return uids
     pid = str(pair["pbp_topic_ids"][0])
-    active = {str(p.get("user_id")) for p in _active_players(pid, state, config)}
+    active = [str(p.get("user_id")) for p in _active_players(pid, state, config)]
+    if not uids:
+        return active
     return [u for u in uids if u in active]
 
 

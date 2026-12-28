@@ -100,3 +100,19 @@ def latest_due_slot(now: datetime, hours: list, posted_slots) -> str | None:
         return None
     slot = f"{today}:{max(due):02d}"
     return None if slot in (posted_slots or []) else slot
+
+
+def record_daily_slot(state: dict, slot_key: str, now: datetime) -> None:
+    """Remember that the GM queue's daily slot ``slot_key`` has been posted.
+
+    ⚠️ Takes the slot from ``latest_due_slot``, not now.hour. A catch-up post
+    at 14:00 fills the 09:00 slot; keying the record on the wall clock would
+    file it as a 14:00 slot that nothing ever asked for, and 09:00 would stay
+    due forever.
+    """
+    slots = state.setdefault("last_queue_daily_slots", [])
+    if slot_key not in slots:
+        slots.append(slot_key)
+    # Keep only last 14 slots (7 days × 2 posts/day)
+    state["last_queue_daily_slots"] = slots[-14:]
+    state["last_queue_daily"] = now.date().isoformat()  # backwards compat

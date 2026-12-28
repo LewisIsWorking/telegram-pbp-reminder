@@ -51,7 +51,7 @@ Fields set inside each entry in `topic_pairs`:
 | `tracked_since`          | `YYYY-MM-DD`: the day the bot started (or restarted) seeing the campaign. Silence and unreplied entries are not counted from before it (e.g. C11) |
 | `roster_target`          | Target player count; overrides the default used by `/roster` and the roster nudge |
 | `nudge_topic_id`         | Topic to send session-poll nudges to (defaults to the poll topic) |
-| `poll_roster_filter`     | `true` - opt in to poll-roster filtering (see `commands/roster.py`) |
+| `poll_roster_filter`     | `true` - opt in to poll-roster filtering (see `commands/roster.py`). With no `poll_user_ids`, the poll follows the active roster |
 | `created`                | Campaign start date `YYYY-MM-DD`, used by `/campaign` and the timeline |
 | `recruit_tier`           | Which recruitment queue this campaign draws from. See [Recruitment tiers](#recruitment-tiers) |
 | `discord_ad`             | Path of the campaign's Discord ad under PathWarsWiki `Writerside/topics/`, linked by the [weekly recruitment DM](behaviour.md#weekly-recruitment-dm-gm-only) |

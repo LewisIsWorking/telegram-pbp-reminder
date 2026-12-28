@@ -120,7 +120,7 @@ def test_tracking_identifies_unknown_poll_voter():
         track_message(parsed, state, config, set(), MagicMock())
     identify.assert_called_once()
     args = identify.call_args.args
-    assert args[0] == "V9" and args[1] == "Vicky" and args[3] == "C06"
+    assert args[0] == "V9" and args[1] == "vicky" and args[3] == "C06"
     assert state["poll_unknown_voters"]["C06"] == ["V9", "OTHER"]
 
 

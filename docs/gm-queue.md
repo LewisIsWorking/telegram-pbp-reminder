@@ -107,7 +107,8 @@ Each entry shows:
 - Direct Telegram link to the message (where available)
 
 The queue reminder is **pinned** to the bot topic automatically -
-the previous pin is unpinned when a new one is posted.
+the previous pin is unpinned when a new one is posted. The pin is silent, so it
+does not alert the players; the per-campaign queue pins still notify.
 
 ### Age icon legend
 
@@ -232,8 +233,11 @@ bot *has* accepted, so a recent entry there proves the mechanism is working.
 The bot posts the full queue automatically at the hours set in
 `queue_daily_hours` (default `[9, 21]` = 9am and 9pm UTC).
 
-It also posts immediately whenever the queue changes (new unreplied
-messages arrive), so the GM always has an up-to-date view.
+It also sends a new post, and deletes the old one, whenever the queue changes:
+an unreplied message arrives or is answered, a campaign goes silent or wakes
+up, or the **"Post here next" / "Reply to this next" pick moves** (since
+2026-12-28). The pick is compared by which message or campaign it points at
+(`queue_focus.focus_key`), never by its text, because its age ticks.
 
 ⛔ **Until 2026-09-13 it reposted every hour instead, whether or not anything
 changed.** The change fingerprint included the silent-campaign lines, and each
@@ -378,11 +382,13 @@ Selection rule (`scheduled/queue_focus.py`):
 3. Between prioritised campaigns, lower rank number wins first, then age.
    So C10 (rank 1) beats C01/C06 (rank 2) whenever C10 is waiting, and when
    C10 is caught up the rank-2 pair take over.
-4. A campaign with nothing unreplied becomes "🎯 Post here next" when it has
-   gone longer without a post than the winning reply has waited. A silent one
-   (5 days or more) also keeps its `queue_priority` rank, so it competes on
-   exactly the same footing as a campaign owed a reply (2026-11-19). See
-   `scheduled/queue_idle_focus.py`.
+4. A **silent** campaign (nothing unreplied, no post for 5 days or more)
+   competes on the same footing as a campaign owed a reply: `queue_priority`
+   rank, then the longer wait (2026-11-19). When it wins, the line reads
+   "🎯 Post here next". A caught-up campaign quiet for less than 5 days never
+   goes before an owed reply (2026-12-28). See `scheduled/queue_idle_focus.py`.
+5. Before all of these, a `queue_always_first` campaign quiet for 48 hours or
+   more goes first. See `scheduled/queue_always_first.py`.
 
 The follow-up is appended to the queue's own message batch, so it is deleted
 together with that queue on the next post. That is deliberate: a focus message
