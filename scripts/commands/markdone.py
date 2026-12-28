@@ -8,15 +8,27 @@ Usage (in any PBP topic or bot topic):
                               sequential single commands will renumber)
   /markdone 140368          - clear by Telegram message ID
   /markdone all             - clear ALL entries for this campaign
+  /markdone combat          - clear one topic or one player (also: here,
+  /markdone @Handle           from Name); see commands/markdone_select.py
 
 Each cleared entry is written to gm_reply_log for audit purposes.
 """
 
 from datetime import datetime, timezone
-from commands.markdone_audit import record_clear
+from commands import markdone_select
+from commands.markdone_clear import _clear_by_msg_id, _clear_entries
 
 import telegram as tg
 from commands.queue_scan import scan_transcripts
+
+_USAGE = (
+    "Usage: /markdone 3  /markdone 2 3 5  /markdone <msg_id>\n"
+    "One topic: /markdone combat  /markdone here\n"
+    "One player: /markdone @username  /markdone from Name\n"
+    "Everything in this campaign: /markdone all\n"
+    "Tip: use /markdone 2 3 to clear multiple at once - "
+    "sequential commands renumber the queue."
+)
 
 
 def handle_markdone(ctx: dict) -> bool:
@@ -102,92 +114,19 @@ def handle_markdone(ctx: dict) -> bool:
             tg.send_message(gid, tid, f"Message ID {arg} not found in {name} queue.")
         return True
 
-    # No arg - require explicit target, never clear silently
-    if not arg:
-        tg.send_message(gid, tid,
-                        "Usage: /markdone 3  /markdone 2 3 5  /markdone <msg_id>  /markdone all\n"
-                        "Tip: use /markdone 2 3 to clear multiple at once - "
-                        "sequential commands renumber the queue.")
+    # One topic, one player, or both
+    wider = markdone_select.parse(arg)
+    if wider:
+        chosen, problem = markdone_select.select(
+            *wider, entries, tid, config, pid)
+        if chosen:
+            _clear_entries(chosen, pid, state, now)
+            problem = (f"✅ Cleared {len(chosen)} from {name} queue: "
+                       f"{markdone_select.tally(chosen)}. "
+                       f"Still waiting: {len(entries) - len(chosen)}.")
+        tg.send_message(gid, tid, problem)
         return True
 
-    tg.send_message(gid, tid,
-                    "Usage: /markdone 3  /markdone 2 3 5  /markdone <msg_id>  /markdone all\n"
-                    "Tip: use /markdone 2 3 to clear multiple at once.")
-    return True
-
-
-def _clear_entries(entries: list[dict], pid: str,
-                   state: dict, now: datetime) -> int:
-    """Mark entries as replied in per-campaign queue file."""
-    from commands.queue_io import load as _load, save as _save
-    cq = _load(pid)
-    cleared = 0
-
-    for e in entries:
-        mid    = e.get("message_id")
-        ts     = e.get("time", "")[:19].replace("T", " ")
-        mid_str = str(mid) if mid is not None else None
-        mid_key = f"msg:{mid_str}" if mid_str else None
-
-        replied = cq.setdefault("replied", [])
-        # Idempotent: only append to reply_log if this is a new clear.
-        # (replied[] dedup-checked the same way, but we also gate the
-        # audit-trail write so re-runs don't produce duplicate entries.)
-        is_new_clear = bool(mid_key) and mid_key not in replied
-        if is_new_clear:
-            replied.append(mid_key)
-        if ts and ts not in replied:
-            replied.append(ts)
-
-        if is_new_clear:
-            record_clear(cq, pid, state,
-                         mid_str=mid_str or "",
-                         thread_id=e.get("thread_id", pid),
-                         player_name=e.get("name", "?"),
-                         preview=e.get("preview", ""),
-                         now=now)
-
-        # Remove from unreplied - compare as strings to handle int/str mismatch
-        cq["unreplied"] = [
-            q for q in cq.get("unreplied", [])
-            if str(q.get("message_id", "")) != mid_str
-        ]
-        cleared += 1
-
-    _save(pid, cq)
-    return cleared
-
-
-def _clear_by_msg_id(msg_id: str, pid: str, state: dict, now: datetime) -> bool:
-    """Directly clear a message ID from queue_io even if not in transcript scan.
-
-    Fallback for recent messages not yet in transcript, or scan misses.
-    Returns True if found and cleared.
-    """
-    from commands.queue_io import load as _load, save as _save
-    cq = _load(pid)
-    mid_key = f"msg:{msg_id}"
-    match = [e for e in cq.get("unreplied", [])
-             if str(e.get("message_id", "")) == msg_id]
-    if not match:
-        return False
-    e = match[0]
-    ts = e.get("time", "")[:19].replace("T", " ")
-    replied = cq.setdefault("replied", [])
-    # Idempotent guard: only append to reply_log if this clear is new.
-    is_new_clear = mid_key not in replied
-    if is_new_clear:
-        replied.append(mid_key)
-    if ts and ts not in replied:
-        replied.append(ts)
-    if is_new_clear:
-        record_clear(cq, pid, state,
-                     mid_str=msg_id,
-                     thread_id=e.get("thread_id", pid),
-                     player_name=e.get("user_name", "?"),
-                     preview=e.get("preview", ""),
-                     now=now)
-    cq["unreplied"] = [q for q in cq.get("unreplied", [])
-                       if str(q.get("message_id", "")) != msg_id]
-    _save(pid, cq)
+    # No arg, or not understood - never clear on a guess
+    tg.send_message(gid, tid, _USAGE)
     return True

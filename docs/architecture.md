@@ -39,6 +39,8 @@ scripts/
   commands/               # All /command output builders
     queue_io.py           #   Per-campaign queue load/save (data/state/queues/{pid}.json)
     markdone.py           #   /markdone - manual queue entry clearing
+    markdone_select.py    #   /markdone by topic or player - picks the entries
+    markdone_clear.py     #   /markdone - marks the picked entries as replied
     campaign.py           #   /campaign, roster blocks
     catchup.py            #   /catchup
     dashboard.py          #   /gm, /activity

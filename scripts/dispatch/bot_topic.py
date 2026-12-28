@@ -16,7 +16,7 @@ from dispatch.bot_topic_dice import handle_dice
 # 2026-09-02 and is imported from here by name elsewhere, so moving the
 # body out must not move the name. See dispatch/campaign_lookup.py for
 # why the whole-string match it used to do was wrong.
-from dispatch.campaign_lookup import resolve_campaign
+from dispatch.campaign_lookup import resolve_campaign, strip_campaign
 from dispatch.gm_poll_cmds import handle_sessionplayed, handle_swimmingdone
 from set_commands import EVERYONE_COMMANDS, GM_COMMANDS
 
@@ -130,8 +130,7 @@ def handle_bot_topic_cmd(msg: dict, config: dict, state: dict,
                             f"Specify a campaign: {cmd_word} <name>\n\nCampaigns: {names}")
             return
         # Strip campaign name from args for commands that use remaining text
-        for word in campaign_name.lower().split():
-            args = args.replace(word, "", 1).strip()
+        args = strip_campaign(args, campaign_name)
         text = f"{cmd_word} {args}".strip() if args else cmd_word
     elif cmd_word in _MENU_COMMANDS:
         # A command this bot advertises, used somewhere it does not work.

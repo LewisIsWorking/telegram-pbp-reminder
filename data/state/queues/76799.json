@@ -692,7 +692,9 @@
     "msg:195604",
     "2026-12-09 20:58:39",
     "msg:198639",
-    "2026-12-27 23:20:22"
+    "2026-12-27 23:20:22",
+    "msg:198879",
+    "2026-12-28 12:36:25"
   ],
   "reply_log": [
     {
@@ -3849,6 +3851,15 @@
       "player": "Felix",
       "preview": "Tekuam ends their turn with one unused action",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T15:42:47+00:00",
+      "pid": "76799",
+      "msg_id": "198879",
+      "thread_id": 144765,
+      "player": "Joseph",
+      "preview": "I'm good to end there",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
@@ -3866,12 +3877,12 @@
       "fingerprint": "",
       "msg_ids": [],
       "last_posted_at": null,
-      "caught_up_msg_id": 198467,
+      "caught_up_msg_id": 198974,
       "pending_delete": [],
-      "caught_up_at": "2026-12-27T22:04:34.672233+00:00"
+      "caught_up_at": "2026-12-28T15:43:21.576413+00:00"
     }
   },
   "probed": {
-    "195604": "2026-12-27T21:03:31.191046+00:00"
+    "198879": "2026-12-28T12:53:28.023697+00:00"
   }
 }
