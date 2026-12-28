@@ -9,6 +9,15 @@
       "time": "2026-12-28T02:54:48+00:00",
       "preview": "[media]",
       "media_group_id": null
+    },
+    {
+      "message_id": 198820,
+      "thread_id": 66154,
+      "user_id": "1358791105",
+      "user_name": "Alastair",
+      "time": "2026-12-28T07:14:04+00:00",
+      "preview": "Rin holds the chip to his ear. He gives a look to the thin man like he's on a metaphorical phone call, before saying, \"I'm sorry, sir, but I have to insist if you're not using the privy for privy-related purposes, you need to get your own room, sir, for your own glowing scroll related business, sir.\"\n\nHe asks, softly, to the chip, \"What do you say, sir?\"",
+      "media_group_id": null
     }
   ],
   "replied": [
@@ -2063,17 +2072,18 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "2026-12-28 02:54:48",
+      "fingerprint": "2026-12-28 02:54:48|2026-12-28 07:14:04",
       "msg_ids": [
-        198780
+        198821
       ],
-      "last_posted_at": "2026-12-28T02:58:27.568114+00:00",
+      "last_posted_at": "2026-12-28T07:18:31.305906+00:00",
       "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-28T02:50:53.264505+00:00"
     }
   },
   "probed": {
-    "198777": "2026-12-28T02:58:22.313255+00:00"
+    "198777": "2026-12-28T02:58:22.313255+00:00",
+    "198820": "2026-12-28T07:18:26.879865+00:00"
   }
 }
