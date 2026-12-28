@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.99.0] - 2026-12-28
+
+### Added
+
+**The GM can clear one topic or one player from the queue.** Until now the choice was one entry at a time or `/markdone all`, which takes a campaign's RP posts along with its combat chatter. `/markdone combat` clears only the COMBAT topic, `/markdone here` only the topic it is typed in, and `/markdone @Handle` every waiting post from one player in that campaign (`/markdone from Name` for a player with no username). They combine: `/markdone combat @Handle`. The bot answers with how many it cleared per player and how many are still waiting. Nothing is deleted from Telegram or the transcripts.
+
+**Campaign codes work in the bot topic**, so `/markdone C01 combat` and `/party C06` find the campaign. The code has to be written in full.
+
 ## [4.98.12] - 2026-12-28
 
 ### Fixed

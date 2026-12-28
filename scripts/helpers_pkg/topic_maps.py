@@ -18,7 +18,7 @@ class TopicMaps:
         self.to_chat = to_chat            # canonical pid -> chat_topic_id
         self.to_name = to_name            # canonical pid -> campaign name
         self.all_pbp_ids = all_pbp_ids    # set of all pbp topic id strings
-        self.name_to_pid = name_to_pid    # lowercased name -> canonical pid
+        self.name_to_pid = name_to_pid    # lowercased name, word or code -> canonical pid
         self.to_group = to_group          # canonical pid -> group_id
 
 
@@ -53,6 +53,9 @@ def build_topic_maps(config: dict) -> TopicMaps:
         for word in name.lower().split():
             if len(word) >= 3 and word not in name_to_pid:
                 name_to_pid[word] = canonical
+        # "C01" too: it is how everyone writes a campaign (2026-12-28)
+        if pair.get("code"):
+            name_to_pid.setdefault(pair["code"].lower(), canonical)
         for tid in ids:
             tid_str = str(tid)
             to_canonical[tid_str] = canonical
