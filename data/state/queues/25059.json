@@ -2,15 +2,6 @@
   "pid": "25059",
   "unreplied": [
     {
-      "message_id": 199207,
-      "thread_id": 25059,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-28T18:32:21+00:00",
-      "preview": "Carnon will take a couple steps back, and announce that to the group \"Alright this isn't over yet, that weapon is still gathering more energy, it might still attack us\"",
-      "media_group_id": null
-    },
-    {
       "message_id": 199234,
       "thread_id": 25059,
       "user_id": "6144366145",
@@ -840,7 +831,9 @@
     "msg:199206",
     "2026-12-28 18:30:15",
     "msg:199231",
-    "2026-12-28 19:19:31"
+    "2026-12-28 19:19:31",
+    "msg:199207",
+    "2026-12-28 18:32:21"
   ],
   "reply_log": [
     {
@@ -4469,15 +4462,24 @@
       "player": "Marco",
       "preview": "Vlad reloads his crossbow and steps away from the pit, he does not wanna to end ",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T19:42:29+00:00",
+      "pid": "25059",
+      "msg_id": "199207",
+      "thread_id": 25059,
+      "player": "Moss",
+      "preview": "Carnon will take a couple steps back, and announce that to the group \"Alright th",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 18:32:21|2026-12-28 19:20:52|2026-12-28 19:33:37|2026-12-28 19:35:01",
+      "fingerprint": "2026-12-28 19:20:52|2026-12-28 19:33:37|2026-12-28 19:35:01",
       "msg_ids": [
-        199259
+        199267
       ],
-      "last_posted_at": "2026-12-28T19:39:41.567637+00:00",
+      "last_posted_at": "2026-12-28T19:46:42.739258+00:00",
       "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T15:59:43.145261+00:00",
       "pending_delete": []
@@ -4492,7 +4494,6 @@
     }
   },
   "probed": {
-    "199207": "2026-12-28T18:53:28.457806+00:00",
     "199234": "2026-12-28T19:23:26.003147+00:00",
     "199251": "2026-12-28T19:34:22.811965+00:00",
     "199258": "2026-12-28T19:39:36.837403+00:00"
