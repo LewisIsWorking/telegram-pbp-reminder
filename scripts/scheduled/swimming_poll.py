@@ -8,7 +8,7 @@ a regular swim session. Pings 7 players weekly to find the best day.
 from datetime import datetime, timezone
 
 import telegram as tg
-from scheduled.session_poll_build import sunday_week_key
+from scheduled.session_poll_build import poll_week_label, sunday_week_key
 
 # Dark Pockets group - main chat is thread_id 1
 _GROUP_ID  = -1003496373617
@@ -51,8 +51,8 @@ def post_swimming_poll(config: dict, state: dict, *,
     if swim_state.get("week_iso") == week_key:
         return
 
-    week_num = now.isocalendar()[1]
-    question = f"🏊 Week {week_num}/52 - Swimming this week?"
+    week_label = poll_week_label(now)
+    question = f"🏊 Week {week_label} - Swimming this week?"
 
     # topic_id=1 is the main chat - send without thread_id
     result = tg.send_poll(
@@ -75,7 +75,7 @@ def post_swimming_poll(config: dict, state: dict, *,
         "voted_uids":     [],
         "last_ping_day":  -1,
     })
-    print(f"Swimming poll posted + pinned (W{week_num})")
+    print(f"Swimming poll posted + pinned (week {week_label})")
 
     # Daily ping next day onwards handled by post_swimming_ping
 
@@ -114,11 +114,11 @@ def post_swimming_ping(config: dict, state: dict, *,
     if msg_id:
         link = f"\n🔗 https://t.me/c/3496373617/{msg_id}"
 
-    week_num = now.isocalendar()[1]
+    week_label = poll_week_label(now)
     msg = (f"━━━━━━━━━━━━━━━━\n"
-           f"🏊 Week {week_num}/52 - Vote in the swimming poll!{link}\n\n"
+           f"🏊 Week {week_label} - Vote in the swimming poll!{link}\n\n"
            f"Waiting on:\n" + "\n".join(unvoted))
 
     if tg.send_message(_GROUP_ID, None, msg):
         swim_state["last_ping_day"] = today_ord
-        print(f"Swimming poll ping sent (W{week_num})")
+        print(f"Swimming poll ping sent (week {week_label})")

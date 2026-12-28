@@ -11,6 +11,14 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.7] - 2026-12-28
+
+### Fixed
+
+**Polls no longer say "Week 53/52".** The total was always written as 52, but some years, 2026 included, have 53 weeks. Polls, vote reminders and results now show the real number of weeks in the year: 53/53 this week, then 1/52 when 2027's first week starts.
+
+**The Sunday "Welcome to Week" post now names the week that is starting**, the same week as the polls that go up beside it. On Sunday 3 January it says Week 1/2027, not Week 53/2027.
+
 ## [4.98.6] - 2026-12-27
 
 ### Fixed

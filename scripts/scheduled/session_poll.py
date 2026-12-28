@@ -6,13 +6,13 @@ Poll message is pinned. Daily pings include a link to the poll.
 State stored per-code: state["session_poll"][code].
 """
 
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 
 import helpers
 import telegram as tg
 from helpers_pkg.groups import group_id_for_campaign
 from scheduled.session_poll_build import (
-    sunday_week_key, poll_options_for, build_history_str,
+    sunday_week_key, poll_week_label, poll_options_for, build_history_str,
     build_ping_message, build_all_voted_message,
 )
 
@@ -44,8 +44,7 @@ def _post_one(config: dict, state: dict, pair: dict, now: datetime) -> None:
     polls = state.setdefault("session_poll", {})
     poll = polls.get(code, {})
     week_key = sunday_week_key(now)
-    # Poll posted Sunday covers the upcoming week; use Monday's ISO week number
-    week_num = (now + timedelta(days=1)).isocalendar()[1] if now.weekday() == 6 else now.isocalendar()[1]
+    week_label = poll_week_label(now)
 
     # New week starts Sunday at or after poll_post_hour
     is_sunday = (weekday == 6)
@@ -55,7 +54,7 @@ def _post_one(config: dict, state: dict, pair: dict, now: datetime) -> None:
             state.get("poll_history", {}).get(code, {}), options
         )
         emoji = pair.get("emoji", "🗳️")
-        question = f"{emoji} {code} Week {week_num}/52 - When are we playing?"
+        question = f"{emoji} {code} Week {week_label} - When are we playing?"
         multi = pair.get("allows_multiple_answers", False)
         # open_period: 6 days (518400s) - poll auto-closes Saturday night
         result = tg.send_poll(gid, poll_tid, question, options,
@@ -124,7 +123,7 @@ def _post_one(config: dict, state: dict, pair: dict, now: datetime) -> None:
     if not unvoted:
         if not poll.get("all_voted_posted"):
             tg.send_message(gid, nudge_tid,
-                            build_all_voted_message(code, len(roster), week_num))
+                            build_all_voted_message(code, len(roster), week_label))
             poll["all_voted_posted"] = True
         return
 
@@ -132,7 +131,7 @@ def _post_one(config: dict, state: dict, pair: dict, now: datetime) -> None:
     roster_voted = sum(1 for uid in roster if uid in set(str(v) for v in voted_uids))
     link = _poll_link(config, pair, poll_msg_id)
     msg = build_ping_message(pair, unvoted, roster_voted,
-                             len(roster), week_num, link)
+                             len(roster), week_label, link)
     if tg.send_message(gid, nudge_tid, msg):
         poll["last_ping_day"] = today_ord
         print(f"Session poll ping: {code} day {weekday}")
