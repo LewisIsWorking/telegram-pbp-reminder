@@ -1,6 +1,34 @@
 {
   "pid": "25059",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 199318,
+      "thread_id": 25059,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T23:00:30+00:00",
+      "preview": "[media]",
+      "media_group_id": null
+    },
+    {
+      "message_id": 199320,
+      "thread_id": 25059,
+      "user_id": "6144366145",
+      "user_name": "Anthony",
+      "time": "2026-12-28T23:03:20+00:00",
+      "preview": "After that if we don't gain any relevant information, i'll try some letters:\n-A\n-E\n-I\n-L",
+      "media_group_id": null
+    },
+    {
+      "message_id": 199321,
+      "thread_id": 25059,
+      "user_id": "6482311444",
+      "user_name": "Moss",
+      "time": "2026-12-28T23:18:11+00:00",
+      "preview": "One at a time though.",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -4491,10 +4519,12 @@
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 199286,
+      "fingerprint": "2026-12-28 23:00:30|2026-12-28 23:03:20|2026-12-28 23:18:11",
+      "msg_ids": [
+        199322
+      ],
+      "last_posted_at": "2026-12-28T23:18:33.105996+00:00",
+      "caught_up_msg_id": null,
       "caught_up_at": "2026-12-28T20:01:10.327160+00:00",
       "pending_delete": []
     },
@@ -4508,8 +4538,8 @@
     }
   },
   "probed": {
-    "199234": "2026-12-28T19:23:26.003147+00:00",
-    "199251": "2026-12-28T19:34:22.811965+00:00",
-    "199258": "2026-12-28T19:39:36.837403+00:00"
+    "199318": "2026-12-28T23:18:29.838277+00:00",
+    "199320": "2026-12-28T23:18:29.838277+00:00",
+    "199321": "2026-12-28T23:18:29.838277+00:00"
   }
 }
