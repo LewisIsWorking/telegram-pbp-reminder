@@ -9,13 +9,19 @@ Both stop poll pings for the rest of the week and reset on Sunday.
 from datetime import datetime
 
 import telegram as tg
+from scheduled.session_poll_build import poll_week_monday
 
 
 def poll_week_num(week_iso: str) -> int:
-    """Extract ISO week number from a week_iso string like 'sun2026-03-29'."""
+    """Return the week number the poll shows, from a key like 'sun2026-03-29'.
+
+    The key holds the Sunday the poll went up; the poll is labelled with
+    the week starting the next day, so this must count the same way.
+    """
     try:
         date_part = week_iso.lstrip("sun").lstrip("sat")
-        return datetime.strptime(date_part, "%Y-%m-%d").isocalendar()[1]
+        posted = datetime.strptime(date_part, "%Y-%m-%d")
+        return poll_week_monday(posted).isocalendar()[1]
     except (ValueError, AttributeError):
         return 0
 

@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
+from dispatch import gm_poll_cmds
 from scheduled import poll_result, session_poll, week_welcome
 from scheduled.session_poll_build import poll_week_label
 
@@ -53,3 +54,14 @@ def test_welcome_names_the_week_that_is_starting():
     with patch.object(week_welcome, "tg") as tg:
         week_welcome.post_week_welcome(_CONFIG, {}, now=_at(2027, 1, 3))
     assert "Welcome to Week 1/2027!" in tg.send_message.call_args[0][2]
+
+
+@pytest.mark.parametrize("posted, week", [
+    ("sun2026-12-27", 53), ("sun2027-01-03", 1)])
+def test_sessionplayed_takes_the_number_the_poll_shows(posted, week):
+    """Lewis, 2026-12-28: the "Week 53" poll only accepted 52."""
+    state = {"session_poll": {"C01": {"week_iso": posted}}}
+    with patch.object(gm_poll_cmds, "tg"):
+        gm_poll_cmds.handle_sessionplayed(
+            f"C01 {week}", "1", "Lewis", {"gm_user_ids": [1]}, state, -100, 9)
+    assert state["session_poll"]["C01"]["session_happened"] is True
