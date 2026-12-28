@@ -1,25 +1,6 @@
 {
   "pid": "52083",
-  "unreplied": [
-    {
-      "message_id": 198909,
-      "thread_id": 52083,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T15:06:40+00:00",
-      "preview": "\"UNIT IS TIRED AND TAKING A BREAK, NO ASSISTANCE REQUIRED\"",
-      "media_group_id": null
-    },
-    {
-      "message_id": 198910,
-      "thread_id": 52083,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T15:09:55+00:00",
-      "preview": "\"Well guys!! I might have abused of my \u2605SUPER IDOL WAVES\u2605, but we should have a 3 hour window before the cameras start recording again, since right now they're playing the footage from 3 hours ago. So let's \u2605GET RICH QUICK\u2605 and \u2605SLIP AWAY\u2605 before we're found out... Also... maybe... We can repair the poor cleaning bot... He didn't deserve to \u2605DIE\u2605 i think... \"",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:52083",
     "msg:137496",
@@ -533,7 +514,11 @@
     "msg:198544",
     "2026-12-27 22:28:22",
     "msg:198597",
-    "2026-12-27 22:58:01"
+    "2026-12-27 22:58:01",
+    "msg:198909",
+    "2026-12-28 15:06:40",
+    "msg:198910",
+    "2026-12-28 15:09:55"
   ],
   "reply_log": [
     {
@@ -2871,19 +2856,35 @@
       "player": "Anthony",
       "preview": "[media]",
       "via": "reply"
+    },
+    {
+      "t": "2026-12-28T20:24:34+00:00",
+      "pid": "52083",
+      "msg_id": "198909",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "\"UNIT IS TIRED AND TAKING A BREAK, NO ASSISTANCE REQUIRED\"",
+      "via": "reply"
+    },
+    {
+      "t": "2026-12-28T20:24:34+00:00",
+      "pid": "52083",
+      "msg_id": "198910",
+      "thread_id": 52083,
+      "player": "Anthony",
+      "preview": "\"Well guys!! I might have abused of my \u2605SUPER IDOL WAVES\u2605, but we should have a ",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "52083": {
-      "fingerprint": "2026-12-28 15:06:40|2026-12-28 15:09:55",
-      "msg_ids": [
-        198911
-      ],
-      "last_posted_at": "2026-12-28T15:23:46.031514+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-28T02:58:22.313255+00:00"
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199304,
+      "caught_up_at": "2026-12-28T20:33:36.877567+00:00"
     },
     "145045": {
       "msg_ids": [],
