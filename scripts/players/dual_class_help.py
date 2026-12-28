@@ -6,8 +6,9 @@ explaining it by hand. Lewis: have the bot link the guide instead.
 
 A message gets the reply when it:
   - is from a human (never a bot, so the sheet check's "not dual class"
-    lines can never set it off). GMs are answered too (Lewis, 2026-11-27,
-    tested it with "How to Dual class");
+    lines can never set it off) and never from a group GM in the top-level
+    ``gm_user_ids`` (Lewis, 2026-12-28: his own help to a new player set it
+    off). A GM of just one campaign is a player elsewhere, so still counts;
   - mentions dual class AND reads like a how-to question or a "can't";
   - does not already point at the wiki, a guide or a link (someone
     answering it, like "there's a guide on the wiki", is left alone).
@@ -26,6 +27,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import telegram as tg
+from helpers_pkg.config import gm_id_set
 from helpers_pkg.groups import all_group_ids
 
 STATE_KEY = "dual_class_help"
@@ -92,6 +94,8 @@ def maybe_answer(msg: dict, config: dict, state: dict,
     if chat_id not in all_group_ids(config):
         return False
     user_id = str(sender["id"])
+    if user_id in gm_id_set(config):
+        return False
     if not is_dual_class_question(msg.get("text") or msg.get("caption") or ""):
         return False
 

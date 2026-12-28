@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.98.12] - 2026-12-28
+
+### Fixed
+
+**The GM no longer gets sent the dual class guide.** Lewis told a new player their sheets should be "level 2 & dual class" in a message that also asked a question, and the bot answered him with the how-to guide. The guide now ignores anyone in the top-level `gm_user_ids`. Players, including the GM of a single campaign, still get it.
+
 ## [4.98.11] - 2026-12-28
 
 ### Fixed
