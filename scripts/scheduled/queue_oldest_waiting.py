@@ -17,7 +17,7 @@ Also home to the two small entry helpers the focus pick uses, so both read
 from datetime import datetime, timezone
 
 import helpers
-from commands.queue_format import age_str
+from commands.queue_format import age_str, author_name
 
 
 def oldest_entry(entries: list) -> dict:
@@ -100,7 +100,7 @@ def oldest_waiting_lines(config: dict, scanned: dict, now: datetime,
     if focus_entry is not None and entry is focus_entry:
         return [SAME_POST_LINE]
     lines = [f"{OLDEST_LABEL} {campaign_label(config, scanned[pid])}, "
-             f"{entry.get('name', '?')}, {age_str(wait_hours(entry, now))}"]
+             f"{author_name(entry)}, {age_str(wait_hours(entry, now))}"]
     link = entry.get("link", "")
     if link:
         lines.append(f"🔗 {link}")

@@ -19,6 +19,7 @@ from commands import markdone_select
 from commands.markdone_clear import _clear_by_msg_id, _clear_entries
 
 import telegram as tg
+from commands.queue_format import author_name, without_pings
 from commands.queue_scan import scan_transcripts
 
 _USAGE = (
@@ -92,10 +93,10 @@ def handle_markdone(ctx: dict) -> bool:
             _clear_entries(to_clear, pid, state, now)
             if len(to_clear) == 1:
                 tg.send_message(gid, tid,
-                                f"✅ Marked done: {to_clear[0].get('name','?')} - "
-                                f"{to_clear[0].get('preview','')[:60]}")
+                                f"✅ Marked done: {author_name(to_clear[0])} - "
+                                f"{without_pings(to_clear[0].get('preview',''))[:60]}")
             else:
-                names = ", ".join(e.get("name", "?") for e in to_clear)  # pragma: no cover
+                names = ", ".join(author_name(e) for e in to_clear)  # pragma: no cover
                 tg.send_message(gid, tid,  # pragma: no cover
                                 f"✅ Marked {len(to_clear)} entries done: {names}")
         return True

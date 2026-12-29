@@ -32,7 +32,7 @@ message the GM has already answered.
 
 from datetime import datetime
 
-from commands.queue_format import age_str, short_preview
+from commands.queue_format import age_str, author_name, short_preview
 from scheduled.queue_idle_focus import (idle_focus_message, pick_idle_row,
                                       won_on_rank)
 from scheduled.queue_pick_reason import oldest_reply_reason, priority_reply_reason
@@ -154,7 +154,7 @@ def focus_parts(config: dict, scanned: dict, priority_map: dict,
 
     waiting = age_str(_wait_hours(entry, now))
     count = len(data["entries"])
-    who = entry.get("name", "?")
+    who = author_name(entry)
     preview = short_preview(entry.get("preview", ""), words=18)
 
     lines = ["━━━━━━━━━━━━━━━━",
