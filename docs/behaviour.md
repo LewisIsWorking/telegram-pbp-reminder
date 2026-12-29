@@ -59,6 +59,10 @@ a campaign's own topic is a different thing: it marks the transition from having
 unreplied entries to having none, so a campaign that has never had an entry does
 not get one.
 
+It @s the campaign's active players at most once per UK day, on the first notice
+of the day in any of its topics. Later notices that day list the same names
+without the @.
+
 ---
 
 ## Session Polls (C01 Doomsday Funtime & C11 Dark Pockets)
