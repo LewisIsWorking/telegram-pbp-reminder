@@ -4,6 +4,12 @@ Shared formatting helpers for GM reply queue display.
 Used by commands/queue.py and scheduled/queue_reminder.py.
 """
 
+import re
+
+# An @ that starts a Telegram mention, not the one inside an email address.
+_MENTION_RE = re.compile(r"(?<!\w)@(?=\w)")
+_HANDLE_SUFFIX_RE = re.compile(r"\s*\(@\w+\)$")
+
 # Sort rank given to campaigns with no ``queue_priority``. Must stay above
 # every rank anyone would plausibly assign, so unprioritised campaigns always
 # sort last.
@@ -101,8 +107,28 @@ def age_str(hours: float) -> str:
     return f"{h}h"
 
 
+def without_pings(text: str) -> str:
+    """Drop the @ from every ``@handle``, so quoting a post pings nobody."""
+    return _MENTION_RE.sub("", text)
+
+
+def author_name(entry: dict) -> str:
+    """The author of a queue entry, as a name that pings nobody.
+
+    ⚠️ Transcripts write authors as ``Name (@handle)``. Printed as is, every
+    new queue post notified each waiting player (Horia, 2026-12-28). The raw
+    ``entry["name"]`` stays the key for matching (``/markdone @Handle``).
+    """
+    raw = entry.get("name", "?")
+    return without_pings(_HANDLE_SUFFIX_RE.sub("", raw) or raw)
+
+
 def short_preview(text: str, words: int = 15) -> str:
-    """Return the first N words of text, with '...' if truncated."""
+    """Return the first N words of text, with '...' if truncated.
+
+    Any @ in the quoted text is dropped, so a preview never pings anyone.
+    """
+    text = without_pings(text)
     w = text.replace("\n", " ").split()[:words]
     result = " ".join(w)
     if len(text.split()) > words:
@@ -113,7 +139,7 @@ def format_queue_line(entry_num: int, entry: dict, hours: float) -> str:
     """Format a single GM queue entry line with message ID prefix."""
     icon = entry_age_icon(hours)
     age = age_str(hours)
-    user = entry.get("name", "?")
+    user = author_name(entry)
     preview = short_preview(entry.get("preview", ""))
     mid = entry.get("message_id") or ""
     # Fallback: extract ID from link if transcript didn't have msg# tag

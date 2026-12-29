@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 import helpers
 import telegram as tg
+from commands.queue_format import author_name
 from commands.queue_scan import scan_transcripts
 
 
@@ -65,7 +66,7 @@ def check_queue_nudge(config: dict, state: dict, *, now: datetime | None = None,
             tg.send_message(
                 group_id, bot_topic,
                 f"━━━━━━━━━━━━━━━━\n"
-                f"⚠️ {gm} - {user}'s message in {label} "
+                f"⚠️ {gm} - {author_name(entry)}'s message in {label} "
                 f"is {int(hours)}h old!{count_str}{link_str}")
             nudged[player_key] = now.isoformat()
             print(f"Queue nudge: {user} in {name} ({int(hours)}h)")

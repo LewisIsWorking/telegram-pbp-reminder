@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.100.1] - 2026-12-29
+
+### Fixed
+
+**The GM queue no longer @s players.** It wrote each waiting player as "Name (@handle)", so every new queue post notified all of them, and the "Reply to this next" message pinged the first one again. Players now show by name only, and an @ inside a quoted post is dropped as well. The same goes for the "message is 48h old" alert, `/queue` and the `/markdone` answers. The GM's own @ stays, and `/markdone @Handle` still works.
+
 ## [4.100.0] - 2026-12-28
 
 ### Added

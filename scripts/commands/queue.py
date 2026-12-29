@@ -6,7 +6,7 @@ import helpers
 from commands.queue_scan import scan_transcripts
 from commands.queue_prune import drop_deleted
 from commands.queue_format import (
-    entry_age_icon, age_str, short_preview, NO_PRIORITY, build_priority_map,
+    entry_age_icon, age_str, author_name, short_preview, NO_PRIORITY, build_priority_map,
 )
 
 
@@ -54,7 +54,7 @@ def build_queue(config: dict, state: dict) -> str:
             except (ValueError, KeyError):
                 pass
             icon = entry_age_icon(hours)
-            user = entry.get("name", "?")
+            user = author_name(entry)
             preview = short_preview(entry.get("preview", ""))
             link = entry.get("link", "")
             line = f"{icon} {age_str(hours)}. {user}: {preview}"
