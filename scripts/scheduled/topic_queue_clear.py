@@ -9,7 +9,8 @@ that cannot win.**
 
 import telegram as tg
 from posting import SinglePin
-from scheduled.per_topic_caught_up import build_caught_up_text
+from scheduled.per_topic_caught_up import (
+    build_caught_up_text, may_ping_today, record_ping)
 from scheduled.topic_queue_signpost import retire_signpost
 from scheduled.topic_queue_age import can_still_delete, caught_up_is_stale
 from scheduled.topic_queue_state import queue_pending_deletes, retry_pending_deletes
@@ -79,8 +80,9 @@ def _clear_thread_queue(group_id: int, thread_id: str, slot: dict,
     # edit. One message per thread, reused forever, nothing abandoned.
     # It stays pinned, which is arguably better than the unpin-delete-
     # repost churn anyway.
-    caught_up_text = build_caught_up_text(pid, state, config)
     if not can_still_delete(slot, now):
+        # An edit notifies nobody, so it must not use up the day's ping.
+        caught_up_text = build_caught_up_text(pid, state, config, ping=False)
         if existing.edit_all(group_id, [caught_up_text]):
             kept = existing.msg_ids[0]
             SinglePin.clear(slot)
@@ -101,7 +103,12 @@ def _clear_thread_queue(group_id: int, thread_id: str, slot: dict,
     prev_caught_up = slot.get("caught_up_msg_id")
     if prev_caught_up and not tg.delete_message(group_id, prev_caught_up):
         queue_pending_deletes(slot, [prev_caught_up])
-    new_caught_up = tg.send_message_id(group_id, int(thread_id), caught_up_text)
+    ping = may_ping_today(pid, state, now)
+    new_caught_up = tg.send_message_id(
+        group_id, int(thread_id),
+        build_caught_up_text(pid, state, config, ping=ping))
+    if ping and new_caught_up:
+        record_ping(pid, state, now)
     # Unpin only the first message (the pinned one); delete every tracked id.
     if existing.pin_id is not None:
         tg.unpin_message(group_id, existing.pin_id)

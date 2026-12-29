@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.100.2] - 2026-12-29
+
+### Fixed
+
+**"All caught up. Time for players to post!" @s a party at most once a day.** It tagged every player in the campaign each time the GM cleared one of its topics, several times on a busy evening. The first notice of the day (UK time) in each campaign still tags everyone; later ones that day list the same names without the @.
+
 ## [4.100.1] - 2026-12-29
 
 ### Fixed
