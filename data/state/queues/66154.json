@@ -1,6 +1,16 @@
 {
   "pid": "66154",
-  "unreplied": [],
+  "unreplied": [
+    {
+      "message_id": 199453,
+      "thread_id": 66154,
+      "user_id": "7437909735",
+      "user_name": "Loren",
+      "time": "2026-12-30T02:42:19+00:00",
+      "preview": "Max eyes the boat, then glances back toward the hall.\n\n\"Well, friend, I do believe someone's making a generous offer.\"\n\nHe approaches the riverbank, keeping an eye on the boat.\n\n\"Question is, who's paying the fare?\"\n\nHe takes out his big book of miracles and asks it, \"What happens if I take the boat?\" The book doesn't respond.\n\n\"Fine, be that way!  See if I care!  If you ask me, the real miracle is knowing what to ask.\"\n\n\"Does the boat seem to be associated with any groups I'm aware of?\" This ti",
+      "media_group_id": null
+    }
+  ],
   "replied": [
     "msg:137732",
     "2026-03-17 02:03:01",
@@ -2086,15 +2096,17 @@
   "topic_fingerprint": "",
   "topic_queues": {
     "66154": {
-      "fingerprint": "",
-      "msg_ids": [],
-      "last_posted_at": null,
-      "caught_up_msg_id": 199073,
+      "fingerprint": "2026-12-30 02:42:19",
+      "msg_ids": [
+        199458
+      ],
+      "last_posted_at": "2026-12-30T02:43:31.988191+00:00",
+      "caught_up_msg_id": null,
       "pending_delete": [],
       "caught_up_at": "2026-12-28T16:23:45.009824+00:00"
     }
   },
   "probed": {
-    "198820": "2026-12-28T13:23:34.941204+00:00"
+    "199453": "2026-12-30T02:43:25.730360+00:00"
   }
 }
