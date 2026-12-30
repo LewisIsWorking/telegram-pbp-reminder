@@ -1,15 +1,5 @@
 [
   {
-    "timestamp": "2026-11-23T07:51:07.912510+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 192256,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
     "timestamp": "2026-11-23T09:13:36.178159+00:00",
     "action": "pin",
     "chat_id": -1001661053273,
@@ -29994,6 +29984,16 @@
     "action": "delete",
     "chat_id": -1001661053273,
     "message_id": 198974,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "topic_queue_clear.py:47"
+  },
+  {
+    "timestamp": "2026-12-30T04:43:33.639899+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 199138,
     "ok": true,
     "refused": false,
     "bot_owned": true,
