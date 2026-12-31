@@ -1,45 +1,5 @@
 [
   {
-    "timestamp": "2026-11-23T14:13:23.698373+00:00",
-    "action": "pin",
-    "chat_id": -1001661053273,
-    "message_id": 192295,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "sender.py:53"
-  },
-  {
-    "timestamp": "2026-11-23T14:13:28.271603+00:00",
-    "action": "pin",
-    "chat_id": -1001661053273,
-    "message_id": 192297,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "sender.py:53"
-  },
-  {
-    "timestamp": "2026-11-23T14:13:28.666617+00:00",
-    "action": "unpin",
-    "chat_id": -1001661053273,
-    "message_id": 192289,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "gm_queue_history.py:135"
-  },
-  {
-    "timestamp": "2026-11-23T14:13:29.036191+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 192289,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
     "timestamp": "2026-11-23T14:13:29.648593+00:00",
     "action": "delete",
     "chat_id": -1001661053273,
@@ -29998,5 +29958,45 @@
     "refused": false,
     "bot_owned": true,
     "site": "session_poll.py:121"
+  },
+  {
+    "timestamp": "2026-12-31T09:08:37.723946+00:00",
+    "action": "pin",
+    "chat_id": -1001661053273,
+    "message_id": 199703,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-12-31T09:08:38.231553+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 199653,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "gm_queue_history.py:139"
+  },
+  {
+    "timestamp": "2026-12-31T09:08:38.823025+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 199653,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-31T09:08:39.753106+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 199654,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
   }
 ]
