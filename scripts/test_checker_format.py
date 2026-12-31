@@ -69,6 +69,8 @@ def test_format_leaderboard():
     assert "Bravo" in result
     assert "Alice B" in result
     assert "Fastest player response gaps" in result
+    # Names only: an @handle would notify every player listed.
+    assert "@" not in result
 
 def test_format_log_entry_text():
     parsed = {

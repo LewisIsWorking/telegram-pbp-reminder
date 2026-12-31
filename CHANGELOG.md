@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.100.3] - 2026-12-31
+
+### Fixed
+
+**The weekly campaign leaderboard no longer @s players.** It wrote each player's @handle under their name, so everyone listed was notified. Players now show by name only.
+
 ## [4.100.2] - 2026-12-29
 
 ### Fixed
