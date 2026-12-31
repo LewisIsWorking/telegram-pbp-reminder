@@ -1,45 +1,5 @@
 [
   {
-    "timestamp": "2026-11-23T16:13:29.770440+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 192298,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
-    "timestamp": "2026-11-23T16:13:30.101738+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 192299,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
-    "timestamp": "2026-11-23T16:43:27.274937+00:00",
-    "action": "unpin",
-    "chat_id": -1001661053273,
-    "message_id": 192295,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "topic_queue_write.py:105"
-  },
-  {
-    "timestamp": "2026-11-23T16:43:27.642947+00:00",
-    "action": "delete",
-    "chat_id": -1001661053273,
-    "message_id": 192295,
-    "ok": true,
-    "refused": false,
-    "bot_owned": true,
-    "site": "message_batch.py:60"
-  },
-  {
     "timestamp": "2026-11-23T16:43:28.922626+00:00",
     "action": "pin",
     "chat_id": -1001661053273,
@@ -29998,5 +29958,45 @@
     "refused": false,
     "bot_owned": true,
     "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-12-31T21:03:29.295979+00:00",
+    "action": "pin",
+    "chat_id": -1001661053273,
+    "message_id": 199738,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "sender.py:53"
+  },
+  {
+    "timestamp": "2026-12-31T21:03:29.671135+00:00",
+    "action": "unpin",
+    "chat_id": -1001661053273,
+    "message_id": 199703,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "gm_queue_history.py:139"
+  },
+  {
+    "timestamp": "2026-12-31T21:03:30.031750+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 199703,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
+  },
+  {
+    "timestamp": "2026-12-31T21:03:30.579308+00:00",
+    "action": "delete",
+    "chat_id": -1001661053273,
+    "message_id": 199704,
+    "ok": true,
+    "refused": false,
+    "bot_owned": true,
+    "site": "message_batch.py:60"
   }
 ]
