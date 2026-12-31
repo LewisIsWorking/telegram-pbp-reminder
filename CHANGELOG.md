@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.100.4] - 2026-12-31
+
+### Fixed
+
+**The "posted after 70d of silence!" alert no longer @s the player.** It tagged both the GM and the player who had just posted. It still names the player, and only the GM is tagged.
+
 ## [4.100.3] - 2026-12-31
 
 ### Fixed

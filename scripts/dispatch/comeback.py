@@ -1,4 +1,7 @@
-"""Comeback alert: notify when a player breaks a long silence."""
+"""Comeback alert: notify the GM when a player breaks a long silence.
+
+The player is named but not @-mentioned: the alert is for the GM.
+"""
 
 from datetime import datetime, timezone
 
@@ -41,13 +44,12 @@ def check_comeback(parsed: dict, old_player: dict, state: dict,
         tag = f" ({char})" if char else ""
 
         gm_at = _find_gm_mention(state, gm_ids)
-        player_at = _find_player_mention(parsed)
 
         tg.send_message(
             group_id, bot_topic,
             f"━━━━━━━━━━━━━━━━\n"
             f"👀 {user_name}{tag} posted in {campaign_name} "
-            f"after {int(gap)}d of silence!\n{gm_at}{player_at}")
+            f"after {int(gap)}d of silence!\n{gm_at}")
 
         print(f"Comeback: {user_name} in {campaign_name} ({int(gap)}d)")
 
@@ -64,9 +66,3 @@ def _find_gm_mention(state: dict, gm_ids: set) -> str:
          and p.get("username")),
         "@PathWars"
     )
-
-
-def _find_player_mention(parsed: dict) -> str:
-    """Build the player's @mention string."""
-    username = parsed.get("username", "")
-    return f" @{username}" if username else ""

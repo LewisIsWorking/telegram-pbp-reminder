@@ -98,17 +98,19 @@ def test_parsing_message_document():
     assert result is not None
     assert "map.pdf" in result
 
-def test_dispatch_comeback_username():
-    from dispatch.comeback import _find_player_mention
-    parsed = {"username": "alice"}
-    result = _find_player_mention(parsed)
-    assert "@alice" in result
-
-def test_dispatch_comeback_no_username():
-    from dispatch.comeback import _find_player_mention
-    parsed = {}
-    result = _find_player_mention(parsed)
-    assert result == ""
+def test_dispatch_comeback_tags_the_gm_not_the_player():
+    from dispatch.comeback import check_comeback
+    parsed = {"user_id": "U1", "username": "alice", "user_name": "Alice",
+              "campaign_name": "Kibwe", "pid": "100", "text": "Hi!",
+              "msg_time_iso": "2026-04-13T12:00:00+00:00"}
+    old = {"last_post_time": "2026-04-03T12:00:00+00:00"}
+    config = {"group_id": -1, "bot_topic_id": 999, "topic_pairs": []}
+    with patch("dispatch.comeback.tg.send_message") as send:
+        check_comeback(parsed, old, {}, config, set())
+    text = send.call_args.args[2]
+    assert "Alice posted in Kibwe after 10d of silence!" in text
+    assert "@PathWars" in text
+    assert "@alice" not in text
 
 def test_commands_session_set_number():
     from commands.session import set_session
