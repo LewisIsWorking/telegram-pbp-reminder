@@ -11,7 +11,10 @@ import telegram as tg
 def _format_leaderboard(campaign_stats: list, global_player_posts: dict,
                         now: datetime, streaks: list | None = None,
                         state: dict | None = None) -> str:
-    """Format the leaderboard message from collected stats."""
+    """Format the leaderboard message from collected stats.
+
+    Players are shown by name only: an @ here would notify every one of them.
+    """
     # Named rather than a bare 7 so the "report the window you post at"
     # rule in helpers_pkg.constants is checkable, not merely stated. It
     # was 3 vs 7 from an unknown date until 2026-08-19 and nothing noticed.
@@ -52,11 +55,7 @@ def _format_leaderboard(campaign_stats: list, global_player_posts: dict,
         player_blocks = []
         for j, p in enumerate(c["top_players"]):
             medal = helpers.rank_icon(j)
-            block = f"{medal} {p['full_name']}\n"
-            uname = p.get("username", "")
-            if uname:
-                block += f"- @{uname}\n"
-            block += f"- {posts_str(p['count'])}"
+            block = f"{medal} {p['full_name']}\n- {posts_str(p['count'])}"
             player_blocks.append(block)
 
         lines.append("\n━━━━━━━━━━━━━━━━\n\n" + campaign_block + "\n\n" + "\n".join(player_blocks))
@@ -87,8 +86,6 @@ def _format_leaderboard(campaign_stats: list, global_player_posts: dict,
             icon = helpers.rank_icon(i)
             campaign_word = "campaign" if pdata["campaigns"] == 1 else "campaigns"
             block = f"{icon} {pdata['full_name']}\n"
-            if pdata["username"]:
-                block += f"- @{pdata['username']}\n"
             block += f"- {posts_str(pdata['count'])} across {pdata['campaigns']} {campaign_word}"
             player_blocks.append(block)
         lines.append("\n⭐ Top Players of the Week:\n\n" + "\n\n".join(player_blocks))
@@ -180,8 +177,6 @@ def post_campaign_leaderboard(config: dict, state: dict, *, now: datetime | None
         if global_player_posts:
             top = max(global_player_posts.items(), key=lambda x: x[1]["count"])
             winner_uid, winner_data = top
-            uname = winner_data.get("username", "")
-            mention = f"@{uname}" if uname else winner_data["full_name"]
             from boons.hero_point import post_hero_point_picker
             post_hero_point_picker(winner_uid, winner_data["full_name"],
                                    config, state)
