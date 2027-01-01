@@ -50,6 +50,14 @@ def test_a_name_telegram_tied_to_a_user_wins_past_the_emoji():
     assert td.players_in(text, entities, {}, "10") == [{"name": "Zally", "telegramUserId": "8"}]
 
 
+def test_a_player_dropped_for_going_quiet_is_still_known():
+    """30 Dec 2026: Ji Yun's player was off the roster, so the real tracker went out without the @."""
+    state = {"players": PLAYERS, "removed_players": {
+        "10:9": {"username": "Slab000000", "first_name": "Slab"}, "20:6": {"username": "Salaezar_PW"}}}
+    found = td.players_in(TRACKER, [], state, "10")
+    assert [p["telegramUserId"] for p in found] == ["7", "8", "9"], "a current player's @username wins"
+
+
 def test_an_edit_before_it_goes_out_is_the_one_sent():
     state = {}
     td.note(_parsed(), state)

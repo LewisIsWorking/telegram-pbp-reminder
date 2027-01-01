@@ -43,11 +43,19 @@ def _entity_ids(text: str, entities: list) -> dict[str, str]:
             for e in entities if e.get("type") == "text_mention"}
 
 
+def _everyone(state: dict) -> list[dict]:
+    """Players the bot dropped for going quiet, then the current ones. A tracker keeps a character until the
+    fight ends, so a dropped player is still @'d (Ji Yun's player, 30 Dec 2026)."""
+    dropped = [{**p, "pbp_topic_id": key.split(":")[0], "user_id": key.split(":")[1]}
+               for key, p in state.get("removed_players", {}).items()]
+    return dropped + list(state.get("players", {}).values())
+
+
 def players_in(text: str, entities: list, state: dict, pid: str) -> list[dict]:
     """Everyone the text @s, with their Telegram id when known: by entity, @username, or a first name only
     one player of this campaign has."""
     tied = _entity_ids(text, entities)
-    everyone = list(state.get("players", {}).values())
+    everyone = _everyone(state)  # current players last, so their @username wins
     by_username = {p["username"].lower(): str(p["user_id"]) for p in everyone if p.get("username")}
     found = []
     for name in dict.fromkeys([*tied, *_HANDLE.findall(text)]):
