@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.100.5] - 2027-01-01
+
+### Fixed
+
+**Turn trackers on Discord @ a player the bot dropped for going quiet.** A character stays on the tracker until the fight ends, but the bot only looked up players on its current roster. The first tracker copied to Discord (C06, 30 December) therefore named Ji Yun's player without an @.
+
 ## [4.100.4] - 2026-12-31
 
 ### Fixed
