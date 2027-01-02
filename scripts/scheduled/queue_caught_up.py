@@ -56,4 +56,7 @@ def post_caught_up(state: dict, group_id: int, bot_topic: int,
         text += "\n".join(age_lines)
     if oldest_line:
         text += "\n\n" + oldest_line
-    post_and_persist(state, group_id, bot_topic, [text], pin=False)
+    sent, _ = post_and_persist(state, group_id, bot_topic, [text], pin=False)
+    if sent:
+        # The queue as it now reads, for the website (queue_run_log.py).
+        state["gm_queue_texts"] = [text]
