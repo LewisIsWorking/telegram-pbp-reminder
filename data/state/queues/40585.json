@@ -34,33 +34,6 @@
       "time": "2026-12-26T00:11:54+00:00",
       "preview": "[media]",
       "media_group_id": null
-    },
-    {
-      "message_id": 199790,
-      "thread_id": 137075,
-      "user_id": "7130942567",
-      "user_name": "Buffet",
-      "time": "2027-01-01T18:37:22+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199798,
-      "thread_id": 40585,
-      "user_id": "7130942567",
-      "user_name": "Buffet",
-      "time": "2027-01-01T19:00:19+00:00",
-      "preview": "slight retcon, read aura has a cast time of 1 minute. So it's just 3 actions recalling knowledge.",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199799,
-      "thread_id": 137075,
-      "user_id": "7130942567",
-      "user_name": "Buffet",
-      "time": "2027-01-01T19:00:52+00:00",
-      "preview": "[media]",
-      "media_group_id": null
     }
   ],
   "replied": [
@@ -1429,7 +1402,13 @@
     "msg:198737",
     "2026-12-28 01:54:12",
     "msg:199627",
-    "2026-12-30 20:52:26"
+    "2026-12-30 20:52:26",
+    "msg:199790",
+    "2027-01-01 18:37:22",
+    "msg:199799",
+    "2027-01-01 19:00:52",
+    "msg:199798",
+    "2027-01-01 19:00:19"
   ],
   "reply_log": [
     {
@@ -7810,29 +7789,52 @@
       "player": "Horia",
       "preview": "Lorn accept's his surrender",
       "via": "reply"
+    },
+    {
+      "t": "2027-01-02T01:30:43+00:00",
+      "pid": "40585",
+      "msg_id": "199790",
+      "thread_id": 137075,
+      "player": "Buffet",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2027-01-02T01:31:58+00:00",
+      "pid": "40585",
+      "msg_id": "199799",
+      "thread_id": 137075,
+      "player": "Buffet",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2027-01-02T01:32:38+00:00",
+      "pid": "40585",
+      "msg_id": "199798",
+      "thread_id": 40585,
+      "player": "Buffet",
+      "preview": "slight retcon, read aura has a cast time of 1 minute. So it's just 3 actions rec",
+      "via": "reply"
     }
   ],
   "topic_msg_id": null,
   "topic_fingerprint": "",
   "topic_queues": {
     "137075": {
-      "fingerprint": "2027-01-01 18:37:22|2027-01-01 19:00:52",
-      "msg_ids": [
-        199800
-      ],
-      "last_posted_at": "2027-01-01T19:01:43.015499+00:00",
-      "caught_up_msg_id": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199861,
       "pending_delete": [],
-      "caught_up_at": null
+      "caught_up_at": "2027-01-02T01:33:42.019354+00:00"
     },
     "40585": {
-      "fingerprint": "2027-01-01 19:00:19",
-      "msg_ids": [
-        199802
-      ],
-      "last_posted_at": "2027-01-01T19:01:45.751465+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": null,
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199863,
+      "caught_up_at": "2027-01-02T01:33:42.019354+00:00",
       "pending_delete": []
     }
   },
