@@ -1,34 +1,6 @@
 {
   "pid": "25059",
-  "unreplied": [
-    {
-      "message_id": 199318,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T23:00:30+00:00",
-      "preview": "[media]",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199320,
-      "thread_id": 25059,
-      "user_id": "6144366145",
-      "user_name": "Anthony",
-      "time": "2026-12-28T23:03:20+00:00",
-      "preview": "After that if we don't gain any relevant information, i'll try some letters:\n-A\n-E\n-I\n-L\n-W",
-      "media_group_id": null
-    },
-    {
-      "message_id": 199321,
-      "thread_id": 25059,
-      "user_id": "6482311444",
-      "user_name": "Moss",
-      "time": "2026-12-28T23:18:11+00:00",
-      "preview": "One at a time though.",
-      "media_group_id": null
-    }
-  ],
+  "unreplied": [],
   "replied": [
     "msg:137625",
     "2026-03-16 17:53:18",
@@ -841,7 +813,13 @@
     "msg:199258",
     "2026-12-28 19:35:01",
     "msg:199290",
-    "2026-12-28 20:02:08"
+    "2026-12-28 20:02:08",
+    "msg:199318",
+    "2026-12-28 23:00:30",
+    "msg:199320",
+    "2026-12-28 23:03:20",
+    "msg:199321",
+    "2026-12-28 23:18:11"
   ],
   "reply_log": [
     {
@@ -4515,17 +4493,42 @@
       "player": "Horia",
       "preview": "can you roll for me please",
       "via": "reply"
+    },
+    {
+      "t": "2027-01-02T03:05:35+00:00",
+      "pid": "25059",
+      "msg_id": "199318",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "[media]",
+      "via": "reply"
+    },
+    {
+      "t": "2027-01-02T03:08:55+00:00",
+      "pid": "25059",
+      "msg_id": "199320",
+      "thread_id": 25059,
+      "player": "Anthony",
+      "preview": "After that if we don't gain any relevant information, i'll try some letters:\n-A\n",
+      "via": "reply"
+    },
+    {
+      "t": "2027-01-02T03:10:54+00:00",
+      "pid": "25059",
+      "msg_id": "199321",
+      "thread_id": 25059,
+      "player": "Moss",
+      "preview": "One at a time though.",
+      "via": "reply"
     }
   ],
   "topic_queues": {
     "25059": {
-      "fingerprint": "2026-12-28 23:00:30|2026-12-28 23:03:20|2026-12-28 23:18:11",
-      "msg_ids": [
-        199745
-      ],
-      "last_posted_at": "2026-12-31T23:53:30.035045+00:00",
-      "caught_up_msg_id": null,
-      "caught_up_at": "2026-12-28T20:01:10.327160+00:00",
+      "fingerprint": "",
+      "msg_ids": [],
+      "last_posted_at": null,
+      "caught_up_msg_id": 199890,
+      "caught_up_at": "2027-01-02T03:11:06.839789+00:00",
       "pending_delete": []
     },
     "22566": {
