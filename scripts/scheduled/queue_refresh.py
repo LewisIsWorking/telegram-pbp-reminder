@@ -66,6 +66,20 @@ def next_check_line(now) -> str:
     return f"⏭ Next check by {local_time.fmt(next_check(now))}"
 
 
+def record_clock(state: dict, now) -> None:
+    """Save both times, in UTC, for the countdown on the Path Wars tool.
+
+    Lewis, 2027-01-02, asked for a page that ticks down to the next check.
+    The website reads them from ``data/state/live.json``, so MAX_GAP is stated
+    only here. Called on EVERY check, an empty queue included: the page must
+    not call the bot late because there was nothing to post.
+    """
+    state["gm_queue_clock"] = {
+        "checked_at": now.isoformat(timespec="seconds"),
+        "next_check_by": next_check(now).isoformat(timespec="seconds"),
+    }
+
+
 def refresh_in_place(state: dict, group_id: int, msgs: list[str], *,
                      edit) -> bool:
     """Edit the current queue batch to match ``msgs``. True if it now does.

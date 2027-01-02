@@ -35,6 +35,9 @@ PARTITIONS: dict[str, list[str]] = {
         # and repost: the hourly-repost bug back again, with all the unit
         # tests passing because they never save.
         "gm_queue_texts",
+        # When the queue was last checked and is next due, for the website's
+        # countdown (scheduled/queue_refresh.py: record_clock).
+        "gm_queue_clock",
         # 👀/✍ the bot has set on each queued post (scheduled/queue_reactions.py).
         # Undeclared, every run would re-send every reaction.
         "queue_reactions",
@@ -181,7 +184,7 @@ DEFAULT_STATE: dict = {
     "last_queue_daily_slots": [], "swimming_poll": {},
     "queue_scan_floor": None, "last_diagnostic": None,
     "last_queue_pin_id": None, "queue_post_count": 0,
-    "gm_queue_history": [], "gm_queue_texts": [], "queue_refire_chain": 0, "caught_up_pings": {},
+    "gm_queue_history": [], "gm_queue_texts": [], "gm_queue_clock": {}, "queue_refire_chain": 0, "caught_up_pings": {},
     "potw_week": {}, "last_potw_roundup": None,
     "last_potw_countdown": None, "schedule_post_msg_id": None,
     "schedule_post_chat_id": None,
