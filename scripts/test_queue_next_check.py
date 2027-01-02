@@ -19,6 +19,7 @@ from scheduled.queue_refresh import MAX_GAP, next_check, next_check_line
 # ⚠️ The module, not the class: a Test class imported by name is collected
 # again here, and every one of its tests would run twice.
 import test_queue_refreshes_in_place as refresh_tests
+from telegram_utils import COUNTDOWN_URL, without_site_card
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), "tools"))
@@ -56,10 +57,12 @@ def test_posted_and_refreshed_heads_carry_the_next_check():
     t1 = datetime(2026, 4, 3, 10, 0, tzinfo=timezone.utc)
     posted, _edits = real._run(state, t1)
     head = posted.call_args.args[3][0]
-    assert "🕒 Checked 11:00 BST\n⏭ Next check by 11:32 BST" in head, head
+    assert ("🕒 Checked 11:00 BST\n⏭ Next check by 11:32 BST\n"
+            f"⏳ Live countdown: {COUNTDOWN_URL}\n") in head, head
     _posted, edits = real._run(state, t1.replace(minute=20))
     heads = [c.args[2] for c in edits.call_args_list if "GM Queue" in c.args[2]]
     assert heads and "⏭ Next check by 11:52 BST" in heads[0], heads
+    assert COUNTDOWN_URL in heads[0], heads
 
 
 def test_every_check_saves_the_times_the_website_counts_to():
@@ -84,3 +87,17 @@ def test_an_empty_queue_still_counts_as_checked():
          patch("scheduled.queue_reminder.silent_rows", return_value=[]):
         post_queue_reminder(refresh_tests._qr_config(), state, now=_utc(20, 24))
     assert state["gm_queue_clock"]["next_check_by"] == "2026-09-15T20:56:00+00:00"
+
+
+def test_the_countdown_link_brings_no_website_card():
+    """Posting and editing alike; any other message keeps its preview."""
+    linked = {"chat_id": 1, "text": f"queue\n{COUNTDOWN_URL}\nmore"}
+    assert without_site_card(linked) == {
+        **linked, "link_preview_options": {"is_disabled": True}}
+    for other in ({"text": "https://t.me/Path_Wars/1"}, {"message_id": 5}):
+        assert without_site_card(other) is other
+
+
+def test_an_empty_queue_links_the_countdown_too():
+    from scheduled.queue_caught_up import CAUGHT_UP_TEXT
+    assert CAUGHT_UP_TEXT.endswith(COUNTDOWN_URL)

@@ -2,7 +2,7 @@
 
 import time
 import requests
-from telegram_utils import fetch_updates, message_link  # noqa: F401 - re-exported
+from telegram_utils import fetch_updates, message_link, without_site_card  # noqa: F401
 
 TELEGRAM_API = ""
 
@@ -31,7 +31,7 @@ def _post(method: str, payload: dict, label: str = "request",
     """
     for attempt in range(2):
         try:
-            resp = requests.post(f"{TELEGRAM_API}/{method}", json=payload, timeout=30)
+            resp = requests.post(f"{TELEGRAM_API}/{method}", json=without_site_card(payload), timeout=30)
             if resp.status_code == 200:
                 data = resp.json()
                 if data.get("ok"):

@@ -10,6 +10,23 @@ import requests
 # shape that took the bot down earlier that day.
 PAGE_LIMIT = 100
 
+# The Path Wars tool's live countdown to the next GM queue check. ⚠️ The
+# website owns "#next-check" (PathWarsTool.razor, ClockFragment).
+COUNTDOWN_URL = "https://comeonover.netlify.app/tools/pathwars#next-check"
+
+
+def without_site_card(payload: dict) -> dict:
+    """The payload, with no website preview card if it links the countdown.
+
+    Telegram adds a preview of the first link that has one, which would hang
+    a ComeOnOver advert under every GM queue. An edit puts the card back
+    unless it says so too, so ``telegram._post`` passes everything through
+    here. Messages without the countdown link are left alone.
+    """
+    if COUNTDOWN_URL not in (payload.get("text") or ""):
+        return payload
+    return {**payload, "link_preview_options": {"is_disabled": True}}
+
 
 def fetch_updates(api_base: str, offset: int) -> list:
     """Fetch new updates from Telegram Bot API. Returns list of updates."""

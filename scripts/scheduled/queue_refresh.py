@@ -33,6 +33,7 @@ exact reason never has to be known:
 from datetime import timedelta
 
 from scheduled import local_time
+from telegram_utils import COUNTDOWN_URL
 
 # The longest normal gap between runs. The VPS heartbeat
 # (tools/external_heartbeat.py) looks every 5 minutes and starts a run once
@@ -64,6 +65,11 @@ def next_check(now):
 def next_check_line(now) -> str:
     """The line under "Checked": when the queue is next looked at."""
     return f"⏭ Next check by {local_time.fmt(next_check(now))}"
+
+
+def countdown_line() -> str:
+    """The link under "Next check by" (Lewis, 2027-01-02)."""
+    return f"⏳ Live countdown: {COUNTDOWN_URL}"
 
 
 def record_clock(state: dict, now) -> None:
