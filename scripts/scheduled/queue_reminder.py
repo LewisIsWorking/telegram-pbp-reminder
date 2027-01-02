@@ -20,7 +20,7 @@ from scheduled.queue_caught_up import post_caught_up as _post_caught_up
 from scheduled.queue_followup import build_followup, followup_messages
 from scheduled.queue_focus import focus_key
 from scheduled.queue_focus_dm import send_focus_dm
-from scheduled.queue_refresh import (checked_line, next_check_line,
+from scheduled.queue_refresh import (checked_line, countdown_line, next_check_line,
                                      record_clock, refresh_in_place)
 from scheduled.queue_render import (
     build_streak, build_summary, build_momentum_map, build_header,
@@ -138,7 +138,7 @@ def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = Non
         would renumber a queue that has not changed, on every run.
         """
         lines = [build_header(queue_num, total, streak, summary),
-                 checked_line(now), next_check_line(now)]
+                 checked_line(now), next_check_line(now), countdown_line()]
         lines.extend(rate_lines(config, state, total, now))
         # Silent campaigns are body sections now, not a section of their own.
         lines.extend(build_body_lines(config, state, scanned, body_pids,

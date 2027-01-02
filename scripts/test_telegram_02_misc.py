@@ -11,6 +11,7 @@ import os
 import importlib.util
 from unittest.mock import patch, MagicMock
 import requests as _req
+from telegram_utils import COUNTDOWN_URL
 
 # Load the real telegram.py by path - bypasses sys.modules mock from conftest
 _spec = importlib.util.spec_from_file_location(
@@ -42,6 +43,15 @@ def test_edit_message_remove_keyboard():
     with patch.object(_tg.requests, "post", return_value=_ok(True)) as mp:
         _tg.edit_message(-1, 5, "x", remove_keyboard=True)
         assert mp.call_args[1]["json"]["reply_markup"] == {"inline_keyboard": []}
+
+def test_the_countdown_link_is_sent_and_edited_without_a_card():
+    _tg.init("t")
+    text = f"queue {COUNTDOWN_URL}"
+    with patch.object(_tg.requests, "post", return_value=_ok({"message_id": 5})) as mp:
+        _tg._post("sendMessage", {"text": text})
+        _tg.edit_message(-1, 5, text)
+    for call in mp.call_args_list:
+        assert call[1]["json"]["link_preview_options"] == {"is_disabled": True}
 
 def test_edit_message_fail():
     _tg.init("t")

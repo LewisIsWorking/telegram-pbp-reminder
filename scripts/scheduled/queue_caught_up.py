@@ -23,11 +23,13 @@ pin-param contract and the eviction semantics.
 """
 
 from scheduled.gm_queue_history import post_and_persist
+from scheduled.queue_refresh import countdown_line
 
 
 CAUGHT_UP_TEXT = (
     "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n"
-    "\U0001f4cb All caught up! No unreplied messages."
+    "\U0001f4cb All caught up! No unreplied messages.\n"
+    + countdown_line()
 )
 
 

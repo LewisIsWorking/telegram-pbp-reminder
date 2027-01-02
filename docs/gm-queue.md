@@ -286,6 +286,10 @@ rather than left alone (`scheduled/queue_refresh.py`):
 - **Both times are saved** in `gm_queue_clock` (`data/state/live.json`, UTC) on
   every check, an empty queue included. The Path Wars tool on ComeOnOver counts
   down to them, so keep the names `checked_at` and `next_check_by`.
+- Under that, **"⏳ Live countdown:"** links to the page that does tick, on the
+  Path Wars tool (`COUNTDOWN_URL` in `telegram_utils.py`). "All caught up!" has
+  the link too. Messages that carry it are sent and edited with link previews
+  off, or every queue would end in a website card.
 - **Ages are current** again, instead of frozen until the next real change.
 - **Nothing is posted and nobody is notified**, because Telegram edits don't
   notify. It stays quiet.

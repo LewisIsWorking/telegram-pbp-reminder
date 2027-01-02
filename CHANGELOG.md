@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.102.0] - 2027-01-02
+
+### Added
+
+**The GM queue links to the live countdown.** Under "Next check by" there is now a link to the page on the Path Wars tool that ticks down to the next check. "All caught up!" has it too.
+
 ## [4.101.0] - 2027-01-02
 
 ### Added
