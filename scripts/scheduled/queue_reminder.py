@@ -21,7 +21,7 @@ from scheduled.queue_followup import build_followup, followup_messages
 from scheduled.queue_focus import focus_key
 from scheduled.queue_focus_dm import send_focus_dm
 from scheduled.queue_refresh import (checked_line, next_check_line,
-                                     refresh_in_place)
+                                     record_clock, refresh_in_place)
 from scheduled.queue_render import (
     build_streak, build_summary, build_momentum_map, build_header,
     chunk_messages, build_body_lines, queue_fingerprint,
@@ -34,6 +34,7 @@ def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = Non
     if not bot_topic:
         return  # pragma: no cover
     now = now or datetime.now(timezone.utc)
+    record_clock(state, now)  # for the website's countdown
     scanned = drop_deleted(config, state, scan_transcripts(config, state), now)
 
     # Per-topic pinned queues and the 👀/✍ reactions: always run.

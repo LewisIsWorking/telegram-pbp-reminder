@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.101.0] - 2027-01-02
+
+### Added
+
+**The GM queue's "Checked" and "Next check by" times are now saved for the website.** A Telegram message can't tick, so the Path Wars tool on ComeOnOver is getting a live countdown to the next check, and it reads the same two times the queue shows. Nothing in the queue itself changes.
+
 ## [4.100.5] - 2027-01-01
 
 ### Fixed

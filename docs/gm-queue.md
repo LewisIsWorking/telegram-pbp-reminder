@@ -283,6 +283,9 @@ rather than left alone (`scheduled/queue_refresh.py`):
   looking every 5 minutes) starts a run once none has landed for about 25
   minutes. A changed queue is checked sooner. `test_queue_next_check.py` fails
   if `MAX_GAP` no longer covers the heartbeat's timing.
+- **Both times are saved** in `gm_queue_clock` (`data/state/live.json`, UTC) on
+  every check, an empty queue included. The Path Wars tool on ComeOnOver counts
+  down to them, so keep the names `checked_at` and `next_check_by`.
 - **Ages are current** again, instead of frozen until the next real change.
 - **Nothing is posted and nobody is notified**, because Telegram edits don't
   notify. It stays quiet.

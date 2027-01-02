@@ -60,3 +60,27 @@ def test_posted_and_refreshed_heads_carry_the_next_check():
     _posted, edits = real._run(state, t1.replace(minute=20))
     heads = [c.args[2] for c in edits.call_args_list if "GM Queue" in c.args[2]]
     assert heads and "⏭ Next check by 11:52 BST" in heads[0], heads
+
+
+def test_every_check_saves_the_times_the_website_counts_to():
+    """Posted or only refreshed: the page shows what the queue shows."""
+    real = refresh_tests.TestThroughTheRealQueuePost()
+    state = real._fresh()
+    t1 = datetime(2026, 4, 3, 10, 0, tzinfo=timezone.utc)
+    real._run(state, t1)
+    assert state["gm_queue_clock"] == {
+        "checked_at": "2026-04-03T10:00:00+00:00",
+        "next_check_by": "2026-04-03T10:32:00+00:00"}
+    real._run(state, t1.replace(minute=20))
+    assert state["gm_queue_clock"]["next_check_by"] == "2026-04-03T10:52:00+00:00"
+
+
+def test_an_empty_queue_still_counts_as_checked():
+    from unittest.mock import patch
+    from scheduled.queue_reminder import post_queue_reminder
+    state = {"last_queue_fingerprint": "empty"}
+    with patch("scheduled.queue_reminder.scan_transcripts", return_value={}), \
+         patch("scheduled.queue_reminder.post_topic_queues"), \
+         patch("scheduled.queue_reminder.silent_rows", return_value=[]):
+        post_queue_reminder(refresh_tests._qr_config(), state, now=_utc(20, 24))
+    assert state["gm_queue_clock"]["next_check_by"] == "2026-09-15T20:56:00+00:00"
