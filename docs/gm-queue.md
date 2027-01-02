@@ -286,6 +286,12 @@ rather than left alone (`scheduled/queue_refresh.py`):
 - **Both times are saved** in `gm_queue_clock` (`data/state/live.json`, UTC) on
   every check, an empty queue included. The Path Wars tool on ComeOnOver counts
   down to them, so keep the names `checked_at` and `next_check_by`.
+- **The last eight checks are saved** in `gm_queue_runs` (`scheduled/queue_run_log.py`),
+  newest last, for the same page. `result` is `changed`, `unchanged`,
+  `reposted` (the daily post, or an edit Telegram refused) or `failed`;
+  `changes` says what is different in words; `texts` holds the queue as posted,
+  empty when nothing new was posted. `gm_queue_texts` is the queue as it reads
+  now, "All caught up!" included.
 - Under that, **"⏳ Live countdown:"** links to the page that does tick, on the
   Path Wars tool (`COUNTDOWN_URL` in `telegram_utils.py`). "All caught up!" has
   the link too. Messages that carry it are sent and edited with link previews

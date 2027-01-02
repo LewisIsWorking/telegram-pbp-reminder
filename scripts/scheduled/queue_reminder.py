@@ -27,8 +27,10 @@ from scheduled.queue_render import (
     chunk_messages, build_body_lines, queue_fingerprint,
 )
 from scheduled.gm_post_rate import rate_lines, record_queue_size
+from scheduled.queue_run_log import logged_run
 
 
+@logged_run
 def post_queue_reminder(config: dict, state: dict, *, now: datetime | None = None, **_kw) -> None:
     bot_topic = config.get("gm_queue_topic_id") or config.get("bot_topic_id")
     if not bot_topic:

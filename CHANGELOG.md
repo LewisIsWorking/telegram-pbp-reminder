@@ -11,6 +11,16 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.103.0] - 2027-01-02
+
+### Added
+
+**The last eight GM queue checks are saved for the website.** For each one: when it ran, whether the queue changed, what changed ("C00 Riddleport: 1 new post waiting"), and the whole queue when a new one was posted. The countdown page on the Path Wars tool shows them.
+
+### Fixed
+
+**A picture no longer fills its queue line with a long file id.** The preview of a post with an image showed the hidden tag after it.
+
 ## [4.102.0] - 2027-01-02
 
 ### Added

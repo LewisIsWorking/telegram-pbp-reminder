@@ -6,6 +6,8 @@ Used by commands/queue.py and scheduled/queue_reminder.py.
 
 import re
 
+from transcript.formatting import strip_file_tags
+
 # An @ that starts a Telegram mention, not the one inside an email address.
 _MENTION_RE = re.compile(r"(?<!\w)@(?=\w)")
 _HANDLE_SUFFIX_RE = re.compile(r"\s*\(@\w+\)$")
@@ -126,9 +128,10 @@ def author_name(entry: dict) -> str:
 def short_preview(text: str, words: int = 15) -> str:
     """Return the first N words of text, with '...' if truncated.
 
-    Any @ in the quoted text is dropped, so a preview never pings anyone.
+    Any @ in the quoted text is dropped, so a preview never pings anyone. A
+    picture's hidden file tag goes too: it filled the line with its id.
     """
-    text = without_pings(text)
+    text = without_pings(strip_file_tags(text))
     w = text.replace("\n", " ").split()[:words]
     result = " ".join(w)
     if len(text.split()) > words:
